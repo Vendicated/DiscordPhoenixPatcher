@@ -6,7 +6,7 @@ Run with `pnpm dev`. Only supports Android
 
 ## Node CLI
 
-Use Node.js 24 or newer. 
+Use Node.js 24 or newer.
 
 ### Desktop
 
@@ -20,6 +20,8 @@ Linux and Windows
 - Run `node scripts/patchDesktop.ts` to patch in-place
 - Replace the actual binary with the patched one
 - You should be able to login
+
+On macOS, the CLI expects a copy of the single-architecture executable named `Discord`. Patching invalidates Discord's code signature, and macOS may refuse to run the modified app. An ad-hoc signature can verify the modified code locally, but only Discord can sign it with its Developer ID. The CLI leaves re-signing to the user.
 
 ### Android
 

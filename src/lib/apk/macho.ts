@@ -2,6 +2,9 @@ import { type Bytes, text, view } from "./binary.ts";
 
 type CodeRange = { start: number; end: number };
 
+// S_ZEROFILL, S_GB_ZEROFILL and S_THREAD_LOCAL_ZEROFILL have no file contents.
+const zeroFillTypes = new Set([0x1, 0xc, 0x12]);
+
 export function readMachO(bytes: Bytes) {
     const data = view(bytes);
     if (data.byteLength < 32 || data.getUint32(0, true) !== 0xfeedfacf) {
@@ -44,6 +47,10 @@ export function readMachO(bytes: Bytes) {
             }
             for (let section = 0; section < data.getUint32(command + 64, true); section++) {
                 const header = command + 72 + section * 80;
+                const flags = data.getUint32(header + 64, true);
+                if (zeroFillTypes.has(flags & 0xff)) {
+                    continue;
+                }
                 const sectionOffset = data.getUint32(header + 48, true);
                 const sectionSize = Number(data.getBigUint64(header + 40, true));
                 if (sectionOffset + sectionSize > bytes.length) {
@@ -51,7 +58,7 @@ export function readMachO(bytes: Bytes) {
                 }
                 sections.set(name(header + 16) + "," + name(header), {
                     address: Number(data.getBigUint64(header + 32, true)),
-                    executable: (data.getUint32(header + 64, true) & 0x80000400) !== 0,
+                    executable: (flags & 0x80000400) !== 0,
                     bytes: bytes.subarray(sectionOffset, sectionOffset + sectionSize)
                 });
             }

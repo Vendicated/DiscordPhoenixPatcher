@@ -2,6 +2,22 @@ import { type Bytes, text, view } from "./binary.ts";
 
 type CodeRange = { start: number; end: number };
 
+function arm64UnwindOpcodeSize(opcode: number) {
+    if (opcode === 0xe0) {
+        return 4;
+    }
+    if (opcode === 0xe7) {
+        return 3;
+    }
+    if ((opcode >= 0xc0 && opcode <= 0xdf) || opcode === 0xe2) {
+        return 2;
+    }
+    if (opcode <= 0xec || opcode === 0xfc) {
+        return 1;
+    }
+    throw new Error("Unsupported ARM64 unwind opcode.");
+}
+
 export function readPe(bytes: Bytes) {
     const data = view(bytes);
     if (data.byteLength < 64 || data.getUint16(0, true) !== 0x5a4d) {
@@ -73,33 +89,62 @@ export function readPe(bytes: Bytes) {
             return table.getUint32(index * entrySize, true);
         }
 
-        // ARM64 entries store the length in packed unwind data or in the first .xdata word.
-        function endAt(index: number, begin: number) {
-            if (entrySize === 12) {
-                return table.getUint32(index * entrySize + 4, true);
+        function arm64FunctionLength(unwind: number) {
+            const flag = unwind & 3;
+            if (flag === 1) {
+                return ((unwind >>> 2) & 0x7ff) * 4;
             }
-            const unwind = table.getUint32(index * entrySize + 4, true);
-            if (unwind & 3) {
-                return begin + ((unwind >>> 2) & 0x7ff) * 4;
+            if (flag !== 0) {
+                throw new Error("Cannot patch an ARM64 function fragment or jump island.");
             }
-            return begin + (mapped(unwind, 4).getUint32(0, true) & 0x3ffff) * 4;
+
+            const header = mapped(unwind, 4).getUint32(0, true);
+            if (((header >>> 18) & 3) !== 0) {
+                throw new Error("Unsupported ARM64 unwind version.");
+            }
+            let epilogs = (header >>> 22) & 31;
+            let codeWords = header >>> 27;
+            let codesRva = unwind + 4;
+            if (epilogs === 0 && codeWords === 0) {
+                const extended = mapped(codesRva, 4).getUint32(0, true);
+                epilogs = extended & 0xffff;
+                codeWords = (extended >>> 16) & 0xff;
+                codesRva += 4;
+            }
+            if ((header & (1 << 21)) === 0) {
+                codesRva += epilogs * 4;
+            }
+
+            // A prologue ending in end_c belongs to a fragment with a parent frame.
+            const codes = mapped(codesRva, codeWords * 4);
+            for (let offset = 0; offset < codes.byteLength;) {
+                const opcode = codes.getUint8(offset);
+                if (opcode === 0xe4) {
+                    return (header & 0x3ffff) * 4;
+                }
+                if (opcode === 0xe5) {
+                    throw new Error("Cannot patch an ARM64 function fragment.");
+                }
+                offset += arm64UnwindOpcodeSize(opcode);
+            }
+            throw new Error("Unterminated ARM64 unwind prologue.");
         }
 
         // x64 chained unwind info points back to the entry that holds the function's prologue.
-        function primary(index: number) {
-            let begin = beginAt(index);
-            let end = endAt(index, begin);
-            for (let unwind = table.getUint32(index * entrySize + 8, true); entrySize === 12;) {
+        function primaryX64(begin: number, end: number, unwind: number) {
+            const visited = new Set<number>();
+            while (!visited.has(unwind)) {
+                visited.add(unwind);
                 const info = mapped(unwind, 4);
                 if (info.getUint8(0) >>> 3 !== 4) {
-                    break;
+                    return { begin, end };
                 }
                 const chained = mapped(unwind + 4 + ((info.getUint8(2) + 1) & ~1) * 2, 12);
                 begin = chained.getUint32(0, true);
                 end = chained.getUint32(4, true);
                 unwind = chained.getUint32(8, true);
             }
-            return { begin, end };
+            throw new Error("Cyclic x64 unwind chain.");
         }
 
         return (reference: CodeRange, patchSize: number) => {
@@ -116,10 +161,18 @@ export function readPe(bytes: Bytes) {
             }
 
             const index = low - 1;
-            if (index < 0 || reference.end - imageBase > endAt(index, beginAt(index))) {
+            if (index < 0) {
                 throw new Error("Phoenix host experiment reference has no function boundary.");
             }
-            const { begin, end } = primary(index);
+            let begin = beginAt(index);
+            const unwindOrEnd = table.getUint32(index * entrySize + 4, true);
+            let end = machine === 0xaa64 ? begin + arm64FunctionLength(unwindOrEnd) : unwindOrEnd;
+            if (reference.end - imageBase > end) {
+                throw new Error("Phoenix host experiment reference has no function boundary.");
+            }
+            if (machine === 0x8664) {
+                ({ begin, end } = primaryX64(begin, end, table.getUint32(index * entrySize + 8, true)));
+            }
             const start = imageBase + begin;
             if (start < code.address || imageBase + end > codeEnd || begin + patchSize > end) {
                 throw new Error("Phoenix host experiment reference is outside a patchable function.");
