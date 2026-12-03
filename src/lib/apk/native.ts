@@ -1,17 +1,20 @@
 import { type Bytes, utf8, view } from "./binary.ts";
 import { relativeRelocations } from "./elf-relocations.ts";
 import { readElf } from "./elf.ts";
+import { readMachO } from "./macho.ts";
 import { thumbFunctionLookup, thumbReferences } from "./native-thumb.ts";
+import { readPe } from "./pe.ts";
 
-type Elf = ReturnType<typeof readElf>;
-type Section = ReturnType<Elf["section"]>;
+type Elf = Pick<ReturnType<typeof readElf>, "is64Bit" | "dataSegments" | "relocations"> & {
+    decodePointer?: (value: bigint) => number;
+};
+type Section = ReturnType<ReturnType<typeof readElf>["section"]>;
 type CodeRange = { start: number; end: number };
 
 const experiment = "2026-11-phoenix-app-access";
 
-function experimentSlots(elf: Elf, relativeType: number | undefined, relocationLimit: number) {
+function experimentSlots(elf: Elf, rodata: Section, relativeType: number | undefined, relocationLimit: number) {
     const name = utf8.encode(experiment);
-    const rodata = elf.section(".rodata");
     const strings = new Set<number>();
     for (let index = rodata.bytes.indexOf(name[0]); index >= 0; index = rodata.bytes.indexOf(name[0], index + 1)) {
         if (name.every((byte, offset) => rodata.bytes[index + offset] === byte)) {
@@ -39,7 +42,8 @@ function experimentSlots(elf: Elf, relativeType: number | undefined, relocationL
             if (!hasExperimentLength(data, offset)) {
                 continue;
             }
-            const pointer = elf.is64Bit ? Number(data.getBigUint64(offset, true)) : data.getUint32(offset, true);
+            const value = elf.is64Bit ? data.getBigUint64(offset, true) : BigInt(data.getUint32(offset, true));
+            const pointer = elf.decodePointer ? elf.decodePointer(value) : Number(value);
             if (strings.has(pointer)) {
                 slots.add(address + offset);
             }
@@ -123,7 +127,7 @@ function* x64References({ address, bytes }: Section, slots: Set<number>) {
     }
 }
 
-function unwindFunctionLookup(elf: Elf, code: Section) {
+function unwindFunctionLookup(elf: ReturnType<typeof readElf>, code: Section) {
     const table = elf.section(".eh_frame_hdr");
     const entries = view(table.bytes);
     const codeEnd = code.address + code.bytes.length;
@@ -189,6 +193,8 @@ const patches = new Map([
         "arm64-v8a",
         {
             machine: 0xb7,
+            peMachine: 0xaa64,
+            machOMachine: 0x0100000c,
             is64Bit: true,
             relativeType: 1027,
             references: arm64References,
@@ -199,6 +205,8 @@ const patches = new Map([
         "armeabi-v7a",
         {
             machine: 0x28,
+            peMachine: undefined,
+            machOMachine: undefined,
             is64Bit: false,
             relativeType: undefined,
             references: thumbReferences,
@@ -209,6 +217,8 @@ const patches = new Map([
         "x86_64",
         {
             machine: 0x3e,
+            peMachine: 0x8664,
+            machOMachine: 0x01000007,
             is64Bit: true,
             relativeType: 8,
             references: x64References,
@@ -223,17 +233,38 @@ export function patchPhoenixHost(bytes: Bytes, abi: string) {
         throw new Error("Unsupported Phoenix host architecture: " + abi);
     }
 
-    const elf = readElf(bytes);
-    if (elf.machine !== patch.machine || elf.is64Bit !== patch.is64Bit) {
-        throw new Error("Phoenix host ELF architecture does not match " + abi + ".");
+    let code: Section;
+    let slots: Set<number>;
+    let findFunction: (reference: CodeRange, patchSize: number) => number;
+    if (bytes[0] === 0x4d && bytes[1] === 0x5a) {
+        const pe = readPe(bytes);
+        if (pe.machine !== patch.peMachine) {
+            throw new Error("Phoenix host PE architecture does not match " + abi + ".");
+        }
+        code = pe.section(".text", true);
+        // PE stores absolute pointers in the image, so no relocation addends are needed.
+        slots = experimentSlots({ ...pe, relocations: [] }, pe.section(".rdata"), undefined, 0);
+        findFunction = pe.functionLookup(code);
+    } else if (view(bytes).getUint32(0, true) === 0xfeedfacf) {
+        const macho = readMachO(bytes);
+        if (macho.machine !== patch.machOMachine) {
+            throw new Error("Phoenix host Mach-O architecture does not match " + abi + ".");
+        }
+        code = macho.section("__TEXT,__text", true);
+        slots = experimentSlots({ ...macho, relocations: [] }, macho.section("__TEXT,__const"), undefined, 0);
+        findFunction = macho.functionLookup(code);
+    } else {
+        const elf = readElf(bytes);
+        if (elf.machine !== patch.machine || elf.is64Bit !== patch.is64Bit) {
+            throw new Error("Phoenix host ELF architecture does not match " + abi + ".");
+        }
+        code = elf.section(".text", true);
+        // Bound packed relocations to one entry per four bytes of the host file.
+        slots = experimentSlots(elf, elf.section(".rodata"), patch.relativeType, Math.floor(bytes.byteLength / 4));
+        findFunction = elf.is64Bit
+            ? unwindFunctionLookup(elf, code)
+            : thumbFunctionLookup(elf.section(".ARM.exidx"), code);
     }
-
-    const code = elf.section(".text", true);
-    // Bound packed relocations to one entry per four bytes of the host file.
-    const slots = experimentSlots(elf, patch.relativeType, Math.floor(bytes.byteLength / 4));
-    const findFunction = elf.is64Bit
-        ? unwindFunctionLookup(elf, code)
-        : thumbFunctionLookup(elf.section(".ARM.exidx"), code);
     let evaluator: number | undefined;
     for (const reference of patch.references(code, slots)) {
         const offset = findFunction(reference, patch.returnTrue.length);

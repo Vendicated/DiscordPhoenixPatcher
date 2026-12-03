@@ -9,6 +9,7 @@ const arch = (() => {
 	}
 })();
 
-const bytes = await readFile("./discord-phoenix");
+const file = process.platform === "win32" ? "./Discord.exe" : process.platform === "darwin" ? "./Discord" : "./discord-phoenix";
+const bytes = await readFile(file);
 patchPhoenixHost(bytes, arch);
-await writeFile("./discord-phoenix", bytes);
+await writeFile(file, bytes);

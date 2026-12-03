@@ -10,13 +10,13 @@ Use Node.js 24 or newer.
 
 ### Desktop
 
-This is Linux only rn
+Linux and Windows
 
 - Go to https://updates.discord.com/distributions/phoenix/manifests/latest?channel=development&platform=linux&arch=x64
-- Change platform and arch in the link to yours.
+- Change platform (`linux` or `win`) and arch in the link to yours.
 - Download the `full.distro`, which is a brotli'd tarball
 - Run `brotli -d full.distro -o full.tar` then `tar -xvf full.tar` to extract it. Or 7zip can probably do it too
-- Put the bin/discord-phoenix in this directory
+- Put `bin/discord-phoenix` (Linux) or `Discord.exe` (Windows) in this directory
 - Run `node scripts/patchDesktop.ts` to patch in-place
 - Replace the actual binary with the patched one
 - You should be able to login
