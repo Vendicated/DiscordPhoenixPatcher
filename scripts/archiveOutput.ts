@@ -21,6 +21,6 @@ export async function writeArchive(
         await pipeline(stream, createWriteStream(staging));
         await rename(staging, destination);
     } finally {
-        await rm(directory, { recursive: true, force: true });
+        await rm(directory, { recursive: true, force: true }).catch(() => {});
     }
 }

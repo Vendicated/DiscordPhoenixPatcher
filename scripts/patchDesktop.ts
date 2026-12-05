@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { createWriteStream, existsSync, openAsBlob } from "node:fs";
-import { mkdir, mkdtemp, rename, rm, stat } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
@@ -156,13 +156,13 @@ Saves the patched app to a new directory. Use --output FILE.zip to write a ZIP a
             await writeArchive(archive, destination, writeStatus, progress.update);
         } else {
             progress.message("Patching and extracting the app…");
-            const stagingDirectory = await mkdtemp(join(dirname(destination), ".discord-phoenix-"));
+            await mkdir(dirname(destination), { recursive: true });
+            await mkdir(destination);
             try {
-                const staging = join(stagingDirectory, "app");
-                await extractDesktop(tar, platform, arch, staging);
-                await rename(staging, destination);
-            } finally {
-                await rm(stagingDirectory, { recursive: true, force: true });
+                await extractDesktop(tar, platform, arch, destination);
+            } catch (error) {
+                await rm(destination, { recursive: true, force: true }).catch(() => {});
+                throw error;
             }
         }
         progress.update({ status: "Desktop patch complete", completed: 1, total: 1 });
@@ -172,7 +172,7 @@ Saves the patched app to a new directory. Use --output FILE.zip to write a ZIP a
         }
         console.log(output);
     } finally {
-        await rm(directory, { recursive: true, force: true });
+        await rm(directory, { recursive: true, force: true }).catch(() => {});
     }
 }
 
