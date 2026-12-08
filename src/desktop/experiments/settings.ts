@@ -66,7 +66,17 @@ function findTitleTable(
     const candidates: { table: JumpTable; panels: number[] }[] = [];
     const checkedFunctions = new Set<number>();
     for (const reference of references.filter(reference => labels[0].includes(reference.target))) {
-        const { start, end } = findRange(reference);
+        let start: number;
+        let end: number;
+        try {
+            ({ start, end } = findRange(reference));
+        } catch (error) {
+            // Reference sits outside any known function (no unwind record or spans a boundary): not a settings-panel candidate.
+            if (error instanceof Error && error.message.includes("no function boundary")) {
+                continue;
+            }
+            throw error;
+        }
         if (checkedFunctions.has(start)) {
             continue;
         }

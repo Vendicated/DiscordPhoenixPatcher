@@ -149,7 +149,16 @@ export function patchPhoenixHost(bytes: Bytes, abi: string) {
     }
     let evaluator: number | undefined;
     for (const reference of patch.references(code, slots)) {
-        const offset = findFunction(reference, patch.returnTrue.length);
+        let offset: number;
+        try {
+            offset = findFunction(reference, patch.returnTrue.length);
+        } catch (error) {
+            // A reference outside any known function cannot be the evaluator; ignore it.
+            if (error instanceof Error && error.message.includes("no function boundary")) {
+                continue;
+            }
+            throw error;
+        }
         if (evaluator !== undefined && evaluator !== offset) {
             throw new Error(`Multiple Phoenix host functions reference ${experiment} for ${abi}.`);
         }

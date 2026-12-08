@@ -146,6 +146,35 @@ export function readPe(bytes: Bytes) {
             throw new Error("Cyclic x64 unwind chain.");
         }
 
+        // Leaf functions get no unwind record. The compiler pads them with int3 or nop after the previous function.
+        function leafFunction(reference: CodeRange, index: number, patchSize: number) {
+            if (machine !== 0x8664) {
+                throw new Error("Phoenix host experiment reference has no function boundary.");
+            }
+            // Table values are RVAs, like beginAt().
+            const previousEnd = table.getUint32(index * entrySize + 4, true);
+            const nextBegin = index + 1 < count ? beginAt(index + 1) : codeEnd - imageBase;
+
+            // Skip the padding bytes to find where the leaf function really starts.
+            let offset = imageBase + previousEnd - code.address;
+            const paddingStart = offset;
+            while (offset < code.bytes.length && (code.bytes[offset] === 0xcc || code.bytes[offset] === 0x90)) {
+                offset++;
+            }
+            const begin = code.address + offset - imageBase;
+            if (
+                offset === paddingStart ||
+                begin > reference.start - imageBase ||
+                reference.end - imageBase > nextBegin
+            ) {
+                throw new Error("Phoenix host experiment reference has no function boundary.");
+            }
+            if (begin + patchSize > nextBegin) {
+                throw new Error("Phoenix host experiment reference is outside a patchable function.");
+            }
+            return { start: imageBase + begin, end: imageBase + nextBegin };
+        }
+
         return (reference: CodeRange, patchSize = 0) => {
             const rva = reference.start - imageBase;
             let low = 0;
@@ -167,7 +196,8 @@ export function readPe(bytes: Bytes) {
             const unwindOrEnd = table.getUint32(index * entrySize + 4, true);
             let end = machine === 0xaa64 ? begin + arm64FunctionLength(unwindOrEnd) : unwindOrEnd;
             if (reference.end - imageBase > end) {
-                throw new Error("Phoenix host experiment reference has no function boundary.");
+                // The reference is past the unwind entry, so it is inside a leaf function that has no record.
+                return leafFunction(reference, index, patchSize);
             }
             if (machine === 0x8664) {
                 ({ begin, end } = primaryX64(begin, end, table.getUint32(index * entrySize + 8, true)));
