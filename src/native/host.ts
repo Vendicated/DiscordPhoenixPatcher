@@ -83,6 +83,29 @@ function experimentSlots(
     if (!slots.size) {
         throw new Error(`Missing Phoenix host table for experiment ${experiment}.`);
     }
+
+    // Some builds reach the experiment definition through a pointer table such as the GOT,
+    // so follow one level of indirection and let the reference scan see those loads too.
+    const definitions = new Set(slots);
+    if (relativeType === undefined || !elf.is64Bit) {
+        for (const { address, data } of segments) {
+            const alignment = (width - (address % width)) % width;
+            for (let offset = alignment; offset <= data.byteLength - width; offset += width) {
+                const value = elf.is64Bit ? data.getBigUint64(offset, true) : BigInt(data.getUint32(offset, true));
+                const pointer = elf.decodePointer ? elf.decodePointer(value) : Number(value);
+                if (definitions.has(pointer)) {
+                    slots.add(address + offset);
+                }
+            }
+        }
+    } else {
+        for (const { address, addend } of relativeRelocations(elf.relocations, relativeType, relocationLimit)) {
+            if (definitions.has(addend) && address % width === 0) {
+                slots.add(address);
+            }
+        }
+    }
+
     return slots;
 }
 
