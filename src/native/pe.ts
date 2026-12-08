@@ -159,18 +159,40 @@ export function readPe(bytes: Bytes) {
                 }
             }
 
-            const index = low - 1;
+            const referenceEnd = reference.end - imageBase;
+            const codeRva = code.address - imageBase;
+            function endAt(index: number) {
+                const unwindOrEnd = table.getUint32(index * entrySize + 4, true);
+                return machine === 0xaa64 ? beginAt(index) + arm64FunctionLength(unwindOrEnd) : unwindOrEnd;
+            }
+
+            let index = low - 1;
+            let end = index < 0 ? 0 : endAt(index);
+            // Chained unwind entries describe fragments nested inside their parent function and
+            // are sorted by begin address, so the closest preceding entry can end before the
+            // reference even though the function that contains it starts earlier.
+            while (index >= 0 && referenceEnd > end) {
+                index -= 1;
+                end = index < 0 ? 0 : endAt(index);
+            }
+            let begin: number;
             if (index < 0) {
-                throw new Error("Phoenix host experiment reference has no function boundary.");
-            }
-            let begin = beginAt(index);
-            const unwindOrEnd = table.getUint32(index * entrySize + 4, true);
-            let end = machine === 0xaa64 ? begin + arm64FunctionLength(unwindOrEnd) : unwindOrEnd;
-            if (reference.end - imageBase > end) {
-                throw new Error("Phoenix host experiment reference has no function boundary.");
-            }
-            if (machine === 0x8664) {
-                ({ begin, end } = primaryX64(begin, end, table.getUint32(index * entrySize + 8, true)));
+                // Leaf functions may omit unwind info entirely. Find the function containing the
+                // reference by walking back to the alignment padding that precedes it.
+                const floor = low > 0 ? endAt(low - 1) : codeRva;
+                begin = rva;
+                while (begin > floor && code.bytes[begin - 1 - codeRva] !== 0xcc) {
+                    begin -= 1;
+                }
+                end = low < count ? beginAt(low) : codeEnd - imageBase;
+                if (referenceEnd > end) {
+                    throw new Error("Phoenix host experiment reference has no function boundary.");
+                }
+            } else {
+                begin = beginAt(index);
+                if (machine === 0x8664) {
+                    ({ begin, end } = primaryX64(begin, end, table.getUint32(index * entrySize + 8, true)));
+                }
             }
             const start = imageBase + begin;
             if (start < code.address || imageBase + end > codeEnd || begin + patchSize > end) {

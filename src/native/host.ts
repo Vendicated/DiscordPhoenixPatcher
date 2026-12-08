@@ -9,15 +9,23 @@ type Elf = Pick<ReturnType<typeof readElf>, "is64Bit" | "dataSegments" | "reloca
     decodePointer?: (value: bigint) => number;
 };
 
-const experiment = "2026-11-phoenix-app-access";
+// The gate moved from a shared experiment to a platform-specific one in 2.0.101024,
+// so every experiment present in the host is patched.
+const experiments = ["2026-11-phoenix-app-access", "2026-12-phoenix-app-access-desktop"];
 
 export class MissingPhoenixHostExperimentError extends Error {
     constructor() {
-        super(`Missing Phoenix host experiment ${experiment}.`);
+        super(`Missing Phoenix host experiment ${experiments.join(" or ")}.`);
     }
 }
 
-function experimentSlots(elf: Elf, rodata: MappedSection, relativeType: number | undefined, relocationLimit: number) {
+function experimentSlots(
+    elf: Elf,
+    rodata: MappedSection,
+    relativeType: number | undefined,
+    relocationLimit: number,
+    experiment: string
+) {
     const name = utf8.encode(experiment);
     const strings = new Set<number>();
     for (const offset of byteSequenceOffsets(rodata.bytes, name)) {
@@ -72,10 +80,25 @@ function experimentSlots(elf: Elf, rodata: MappedSection, relativeType: number |
         }
     }
 
+    // Some experiments are only reachable through a global pointer to their descriptor.
+    const indirect = new Set<number>();
+    const directSlots = new Set(slots);
+    for (const { address, data } of segments) {
+        const alignment = (width - (address % width)) % width;
+        for (let offset = alignment; offset <= data.byteLength - width; offset += width) {
+            const value = elf.is64Bit ? data.getBigUint64(offset, true) : BigInt(data.getUint32(offset, true));
+            const pointer = elf.decodePointer ? elf.decodePointer(value) : Number(value);
+            if (directSlots.has(pointer)) {
+                indirect.add(address + offset);
+                slots.add(address + offset);
+            }
+        }
+    }
+
     if (!slots.size) {
         throw new Error(`Missing Phoenix host table for experiment ${experiment}.`);
     }
-    return slots;
+    return { slots, indirect };
 }
 
 const patches = new Map([
@@ -117,6 +140,41 @@ const patches = new Map([
     ]
 ]);
 
+function firstReference(bytes: Bytes, address: number, target: number) {
+    const data = view(bytes);
+    for (let offset = 1; offset <= bytes.length - 4; offset += 1) {
+        if (data.getInt32(offset, true) === target - (address + offset + 4)) {
+            return offset;
+        }
+    }
+    return undefined;
+}
+
+// The access gate asks the experiment registry whether the account is allowed. The registry
+// evaluates the gate experiments and returns 1 when one is enabled, so force that result.
+function patchAccessGate(
+    code: MappedSection,
+    evaluators: Iterable<number>,
+    findRange: (reference: CodeRange, patchSize: number) => CodeRange
+) {
+    const offsets: number[] = [];
+    const patched = new Set<number>();
+    for (const evaluator of evaluators) {
+        const reference = firstReference(code.bytes, code.address, code.address + evaluator);
+        if (reference === undefined) {
+            continue;
+        }
+        const registry = findRange({ start: code.address + reference, end: code.address + reference + 4 }, 0).start - code.address;
+        if (patched.has(registry)) {
+            continue;
+        }
+        patched.add(registry);
+        code.bytes.set([0xb0, 0x01, 0xc3], registry);
+        offsets.push(registry);
+    }
+    return offsets;
+}
+
 export function patchPhoenixHost(bytes: Bytes, abi: string) {
     const patch = patches.get(abi);
     if (!patch) {
@@ -131,15 +189,18 @@ export function patchPhoenixHost(bytes: Bytes, abi: string) {
 
     const code = image.section(text, true);
     const rodata = image.section(constants);
-    let slots: Set<number>;
+    let slotsFor: (experiment: string) => { slots: Set<number>; indirect: Set<number> };
     let findFunction: (reference: CodeRange, patchSize: number) => number;
+    let findRange: ((reference: CodeRange, patchSize: number) => CodeRange) | undefined;
     if (format !== "ELF") {
-        slots = experimentSlots({ ...image, relocations: [] }, rodata, undefined, 0);
-        const findRange = image.functionLookup(code);
-        findFunction = (reference, patchSize) => findRange(reference, patchSize).start - code.address;
+        const host = { ...image, relocations: [] };
+        slotsFor = experiment => experimentSlots(host, rodata, undefined, 0, experiment);
+        findRange = image.functionLookup(code);
+        findFunction = (reference, patchSize) => findRange!(reference, patchSize).start - code.address;
     } else {
         // Bound packed relocations to one entry per four bytes of the host file.
-        slots = experimentSlots(image, rodata, patch.relativeType, Math.floor(bytes.byteLength / 4));
+        const relocationLimit = Math.floor(bytes.byteLength / 4);
+        slotsFor = experiment => experimentSlots(image, rodata, patch.relativeType, relocationLimit, experiment);
         if (image.is64Bit) {
             const findRange = unwindFunctionLookup(image, code);
             findFunction = (reference, patchSize) => findRange(reference, patchSize).start - code.address;
@@ -147,22 +208,50 @@ export function patchPhoenixHost(bytes: Bytes, abi: string) {
             findFunction = thumbFunctionLookup(image.section(".ARM.exidx"), code);
         }
     }
-    let evaluator: number | undefined;
-    for (const reference of patch.references(code, slots)) {
-        const offset = findFunction(reference, patch.returnTrue.length);
-        if (evaluator !== undefined && evaluator !== offset) {
-            throw new Error(`Multiple Phoenix host functions reference ${experiment} for ${abi}.`);
+    const evaluators = new Set<number>();
+    let present = false;
+    for (const experiment of experiments) {
+        let found: { slots: Set<number>; indirect: Set<number> };
+        try {
+            found = slotsFor(experiment);
+        } catch (error) {
+            // Builds older than the experiment simply do not carry it.
+            if (error instanceof MissingPhoenixHostExperimentError) {
+                continue;
+            }
+            throw error;
         }
-        evaluator = offset;
+        present = true;
+        for (const reference of patch.references(code, found.slots)) {
+            const evaluator = findFunction(reference, patch.returnTrue.length);
+            // A descriptor reached through a global is shared with the experiment registry
+            // itself, so only accept the small accessor that forwards it to the evaluator.
+            const target = (reference as CodeRange & { target?: number }).target;
+            if (target !== undefined && found.indirect.has(target) && reference.start - code.address - evaluator > 32) {
+                continue;
+            }
+            evaluators.add(evaluator);
+        }
     }
-    if (evaluator === undefined) {
-        throw new Error(`No Phoenix host function references ${experiment} for ${abi}.`);
+    if (!present) {
+        throw new MissingPhoenixHostExperimentError();
+    }
+    if (!evaluators.size) {
+        throw new Error(`No Phoenix host function references ${experiments.join(" or ")} for ${abi}.`);
     }
 
     // Rust returns Some(true) as 1 in the low byte of the return register.
-    code.bytes.set(patch.returnTrue, evaluator);
+    for (const evaluator of evaluators) {
+        code.bytes.set(patch.returnTrue, evaluator);
+    }
+    const offsets = [...evaluators].map(evaluator => code.bytes.byteOffset - bytes.byteOffset + evaluator);
+    if (format === "PE" && abi === "x86_64" && findRange) {
+        for (const gate of patchAccessGate(code, evaluators, findRange)) {
+            offsets.push(code.bytes.byteOffset - bytes.byteOffset + gate);
+        }
+    }
     return {
-        offset: code.bytes.byteOffset - bytes.byteOffset + evaluator,
+        offsets,
         length: patch.returnTrue.length
     };
 }
