@@ -80,17 +80,28 @@ function experimentSlots(
         }
     }
 
-    // Some experiments are only reachable through a global pointer to their descriptor.
+    // Some experiments are only reachable through a global pointer to their descriptor or a
+    // pointer table such as the GOT, so follow one level of indirection and let the reference
+    // scan see those loads too.
     const indirect = new Set<number>();
     const directSlots = new Set(slots);
-    for (const { address, data } of segments) {
-        const alignment = (width - (address % width)) % width;
-        for (let offset = alignment; offset <= data.byteLength - width; offset += width) {
-            const value = elf.is64Bit ? data.getBigUint64(offset, true) : BigInt(data.getUint32(offset, true));
-            const pointer = elf.decodePointer ? elf.decodePointer(value) : Number(value);
-            if (directSlots.has(pointer)) {
-                indirect.add(address + offset);
-                slots.add(address + offset);
+    if (relativeType === undefined || !elf.is64Bit) {
+        for (const { address, data } of segments) {
+            const alignment = (width - (address % width)) % width;
+            for (let offset = alignment; offset <= data.byteLength - width; offset += width) {
+                const value = elf.is64Bit ? data.getBigUint64(offset, true) : BigInt(data.getUint32(offset, true));
+                const pointer = elf.decodePointer ? elf.decodePointer(value) : Number(value);
+                if (directSlots.has(pointer)) {
+                    indirect.add(address + offset);
+                    slots.add(address + offset);
+                }
+            }
+        }
+    } else {
+        for (const { address, addend } of relativeRelocations(elf.relocations, relativeType, relocationLimit)) {
+            if (directSlots.has(addend) && address % width === 0) {
+                indirect.add(address);
+                slots.add(address);
             }
         }
     }
