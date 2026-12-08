@@ -161,13 +161,52 @@ export function readPe(bytes: Bytes) {
 
             const index = low - 1;
             if (index < 0) {
+                console.error("DEBUG pe.ts index<0", { rva, count, firstBegin: beginAt(0), reference, imageBase });
                 throw new Error("Phoenix host experiment reference has no function boundary.");
             }
             let begin = beginAt(index);
             const unwindOrEnd = table.getUint32(index * entrySize + 4, true);
             let end = machine === 0xaa64 ? begin + arm64FunctionLength(unwindOrEnd) : unwindOrEnd;
             if (reference.end - imageBase > end) {
-                throw new Error("Phoenix host experiment reference has no function boundary.");
+                if (machine !== 0x8664) {
+                    throw new Error("Phoenix host experiment reference has no function boundary.");
+                }
+                const gapStart = end;
+                const gapEnd = index + 1 < count ? beginAt(index + 1) : codeEnd - imageBase;
+                if (reference.end - imageBase > gapEnd) {
+                    throw new Error("Phoenix host experiment reference has no function boundary.");
+                }
+                const codeBaseRva = code.address - imageBase;
+                const isPad = (byte: number) => byte === 0xcc || byte === 0x90;
+                let fnBegin = gapStart;
+                while (fnBegin < rva && isPad(code.bytes[fnBegin - codeBaseRva])) {
+                    fnBegin++;
+                }
+                for (let cursor = rva & ~0xf; cursor > fnBegin; cursor -= 16) {
+                    if (
+                        cursor - 2 >= gapStart &&
+                        isPad(code.bytes[cursor - codeBaseRva - 1]) &&
+                        isPad(code.bytes[cursor - codeBaseRva - 2])
+                    ) {
+                        fnBegin = cursor;
+                        break;
+                    }
+                }
+                let fnEnd = reference.end - imageBase;
+                while (
+                    fnEnd + 1 < gapEnd &&
+                    !(isPad(code.bytes[fnEnd - codeBaseRva]) && isPad(code.bytes[fnEnd - codeBaseRva + 1]))
+                ) {
+                    fnEnd++;
+                }
+                if (fnBegin > rva || reference.end - imageBase > fnEnd || fnBegin + patchSize > fnEnd) {
+                    throw new Error("Phoenix host experiment reference has no function boundary.");
+                }
+                const start = imageBase + fnBegin;
+                if (start < code.address || imageBase + fnEnd > codeEnd) {
+                    throw new Error("Phoenix host experiment reference is outside a patchable function.");
+                }
+                return { start, end: imageBase + fnEnd };
             }
             if (machine === 0x8664) {
                 ({ begin, end } = primaryX64(begin, end, table.getUint32(index * entrySize + 8, true)));
