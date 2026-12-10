@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { createWriteStream, openAsBlob } from "node:fs";
-import { mkdir, mkdtemp, rename, rm, stat } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rename, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
@@ -16,6 +16,7 @@ import {
     isPlatform,
     type platforms
 } from "../src/desktop/download.ts";
+import { patchPhoenixHost } from "../src/native/host.ts";
 import { writeArchive } from "./lib/archiveOutput.ts";
 import { checkOutput } from "./lib/output.ts";
 import { createProgressDisplay, trackBytes } from "./lib/progress.ts";
@@ -114,6 +115,26 @@ async function openLocalArchive(input: string, sha256?: string) {
     };
 }
 
+async function patchInstalledDesktop(
+    directory: string,
+    output: string | undefined,
+    arch: keyof typeof architectures,
+    force: boolean
+) {
+    const name = (await readdir(directory)).find(name => /^Discord(?:Canary|PTB|Development)?\.exe$/i.test(name));
+    if (!name) {
+        throw new Error(`No Discord executable found in ${directory}.`);
+    }
+    const executable = resolve(directory, name);
+    const destination = resolve(output ?? executable);
+    checkOutput(destination, force);
+    const bytes = await readFile(executable);
+    patchPhoenixHost(bytes, arch === "x64" ? "x86_64" : "arm64-v8a");
+    await writeArchive(new Blob([bytes]), destination, force, "Writing the executable", progress.update);
+    progress.finish();
+    console.log(destination);
+}
+
 async function main() {
     const { values } = parseArgs({
         options: {
@@ -130,14 +151,16 @@ async function main() {
     if (values.help) {
         console.log(
             `
-Usage: pnpm patch-desktop [--input FILE.distro] [--sha256 HASH] [--platform linux|osx|win] [--architecture x64|arm64] [--output PATH] [--force|-f] [--no-experiments]
+Usage: pnpm patch-desktop [--input FILE.distro|BUILD_DIRECTORY] [--sha256 HASH] [--platform linux|osx|win] [--architecture x64|arm64] [--output PATH] [--force|-f] [--no-experiments]
 
 Without --input, downloads the latest Phoenix build for this computer's platform and architecture.
-With --input, patches an already downloaded full.distro archive instead, which also works offline.
+With --input, patches a local full.distro archive or the executable in an installed Phoenix build directory.
+For a build directory, only the access gate is patched. Close Discord first.
+Use --force to replace its executable, or --output FILE to save a copy.
 --sha256 accepts a hex digest or an SRI hash (sha256-…) and verifies the input archive.
 --no-experiments skips the optional patch that enables Experiments in Settings.
-Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
---force, -f replaces the existing output ZIP or the entire output directory.`.trim()
+Archive inputs save the patched app to a directory. Use --output FILE.zip to write a ZIP.
+--force, -f replaces the existing output file or the entire output directory.`.trim()
         );
         return;
     }
@@ -163,6 +186,13 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
 
     const expectedSha256 = values.sha256 ? parseSha256(values.sha256) : undefined;
     const input = values.input;
+    if (input && (await stat(input).catch(() => undefined))?.isDirectory()) {
+        if (values.sha256) {
+            throw new Error("--sha256 is only supported for archive inputs.");
+        }
+        await patchInstalledDesktop(input, values.output, arch, values.force);
+        return;
+    }
     let output = values.output;
     let desktopPackage;
     if (output === undefined) {

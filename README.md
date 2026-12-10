@@ -42,6 +42,16 @@ To patch an already downloaded `full.distro` instead of downloading it again (wo
 node scripts/patchDesktop.ts --input full.distro --sha256 sha256-... --output discord-phoenix
 ```
 
+### Patching an installed Phoenix build
+
+Close Discord, then pass the build directory containing `Discord.exe`, `DiscordPTB.exe`, `DiscordCanary.exe`, or `DiscordDevelopment.exe`. Only the access gate is patched; Experiments are left unchanged:
+
+```powershell
+node scripts/patchDesktop.ts --input "$env:LOCALAPPDATA\DiscordPTB\phoenix-<version>" --force
+```
+
+Use `--output FILE` instead of `--force` to save a separate copy. The existing `--architecture` option also applies. After a Discord update, specify the new build directory and run the command again. Patching invalidates its signature.
+
 ### Enabling Experiments
 
 You can also just enable experiments without patching the gate. This is useful if you already have Phoenix access and just want to enable Experiments.
