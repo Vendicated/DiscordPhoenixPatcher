@@ -147,7 +147,7 @@ export function readElf(bytes: Bytes) {
     };
 }
 
-export function unwindFunctionLookup(elf: ReturnType<typeof readElf>, code: MappedSection) {
+function createUnwindReader(elf: ReturnType<typeof readElf>, code: MappedSection) {
     const table = elf.section(".eh_frame_hdr");
     const entries = view(table.bytes);
     const codeEnd = code.address + code.bytes.length;
@@ -183,27 +183,163 @@ export function unwindFunctionLookup(elf: ReturnType<typeof readElf>, code: Mapp
         return start + length;
     }
 
-    return (reference: CodeRange, patchSize = 0) => {
+    function findEntry(address: number) {
         let low = 0;
         let high = count;
         while (low < high) {
             const middle = Math.floor((low + high) / 2);
-            if (startAt(middle) <= reference.start) {
+            if (startAt(middle) <= address) {
                 low = middle + 1;
             } else {
                 high = middle;
             }
         }
-
         const index = low - 1;
+        if (index < 0) {
+            return { index, start: 0, end: 0 };
+        }
+        const start = startAt(index);
+        return { index, start, end: endAt(index, start) };
+    }
+
+    return { count, codeEnd, startAt, findEntry };
+}
+
+export function unwindFunctionLookup(elf: ReturnType<typeof readElf>, code: MappedSection) {
+    const { codeEnd, findEntry } = createUnwindReader(elf, code);
+    return (reference: CodeRange, patchSize = 0) => {
+        const { index, start, end } = findEntry(reference.start);
         if (index < 0) {
             throw new Error("Phoenix host experiment reference has no function boundary.");
         }
-        const start = startAt(index);
-        const end = endAt(index, start);
         if (start < code.address || end > codeEnd || reference.end > end || start + patchSize > end) {
             throw new Error("Phoenix host experiment reference is outside a patchable function.");
         }
         return { start, end };
+    };
+}
+
+function isArm64Terminator(insn: number) {
+    return (
+        insn === 0xd65f03c0 || // RET
+        insn === 0xd65f0bff || // RETAA
+        insn === 0xd65f0fff || // RETAB
+        insn >>> 26 === 0x05 || // B
+        (insn & 0xfffffbff) >>> 0 === 0xd61f0000 || // BR / BRAAZ / BRABZ
+        (insn & 0xffe0001f) >>> 0 === 0xd4200000 || // BRK
+        insn === 0
+    );
+}
+
+function isArm64Padding(insn: number) {
+    return insn === 0xd503201f || insn === 0;
+}
+
+function arm64Reaches(words: DataView, entryOffset: number, targetOffset: number, limitOffset: number) {
+    const pending = [entryOffset];
+    const visited = new Set<number>();
+    while (pending.length && visited.size < 16384) {
+        const offset = pending.pop()!;
+        if (offset === targetOffset) {
+            return true;
+        }
+        if (offset < entryOffset || offset >= limitOffset || visited.has(offset)) {
+            continue;
+        }
+        visited.add(offset);
+
+        const insn = words.getUint32(offset, true);
+        if (insn >>> 26 === 0x05) {
+            pending.push(offset + ((insn << 6) >> 6) * 4);
+        } else if ((insn & 0xff000010) >>> 0 === 0x54000000 || (insn & 0x7e000000) === 0x34000000) {
+            pending.push(offset + 4, offset + ((insn << 8) >> 13) * 4);
+        } else if ((insn & 0x7e000000) === 0x36000000) {
+            pending.push(offset + 4, offset + ((insn << 13) >> 18) * 4);
+        } else if (!isArm64Terminator(insn)) {
+            pending.push(offset + 4);
+        }
+    }
+    return false;
+}
+
+export function arm64FunctionLookup(elf: ReturnType<typeof readElf>, code: MappedSection) {
+    const { count, codeEnd, startAt, findEntry } = createUnwindReader(elf, code);
+    const words = view(code.bytes);
+    let blTargets: Uint8Array | undefined;
+
+    function getBlTargets() {
+        if (blTargets) {
+            return blTargets;
+        }
+        const bits = new Uint8Array(Math.ceil(code.bytes.length / 32));
+        for (let offset = 0; offset <= words.byteLength - 4; offset += 4) {
+            const insn = words.getUint32(offset, true);
+            if (insn >>> 26 === 0x25) {
+                const target = offset + ((insn << 6) >> 6) * 4;
+                if (target >= 0 && target < code.bytes.length) {
+                    const bit = target >>> 2;
+                    bits[bit >>> 3] |= 1 << (bit & 7);
+                }
+            }
+        }
+        blTargets = bits;
+        return bits;
+    }
+
+    function isFunctionBoundary(offset: number, gapStartOffset: number, bits: Uint8Array) {
+        const bit = offset >>> 2;
+        if ((bits[bit >>> 3] & (1 << (bit & 7))) === 0) {
+            return false;
+        }
+        if (offset === gapStartOffset) {
+            return true;
+        }
+        let prev = offset - 4;
+        while (prev > gapStartOffset && isArm64Padding(words.getUint32(prev, true))) {
+            prev -= 4;
+        }
+        return isArm64Terminator(words.getUint32(prev, true));
+    }
+
+    return (reference: CodeRange, patchSize = 0) => {
+        const { index, start, end } = findEntry(reference.start);
+        if (index >= 0 && start >= code.address && end <= codeEnd && reference.end <= end) {
+            if (start + patchSize > end) {
+                throw new Error("Phoenix host experiment reference is outside a patchable function.");
+            }
+            return { start, end };
+        }
+
+        // Android builds omit .eh_frame for some Rust functions; fall back to BL targets in the gap.
+        const gapStart = index >= 0 ? Math.max(code.address, end) : code.address;
+        const gapEnd = index + 1 < count ? Math.min(codeEnd, startAt(index + 1)) : codeEnd;
+        if (reference.start < gapStart || reference.end > gapEnd) {
+            throw new Error("Phoenix host experiment reference is outside a patchable function.");
+        }
+
+        const bits = getBlTargets();
+        const gapStartOffset = gapStart - code.address;
+        const gapEndOffset = gapEnd - code.address;
+        const refOffset = reference.start - code.address;
+        const refEndOffset = reference.end - code.address;
+        const minEntry = Math.max(gapStartOffset, refOffset - 0x10000);
+        const maxEnd = Math.min(gapEndOffset, refEndOffset + 0x10000);
+
+        for (let entryOffset = refOffset; entryOffset >= minEntry; entryOffset -= 4) {
+            if (!isFunctionBoundary(entryOffset, gapStartOffset, bits)) {
+                continue;
+            }
+            let functionEnd = maxEnd;
+            for (let next = Math.max(entryOffset + 4, refEndOffset); next < maxEnd; next += 4) {
+                if (isFunctionBoundary(next, gapStartOffset, bits)) {
+                    functionEnd = next;
+                    break;
+                }
+            }
+            if (entryOffset + patchSize <= functionEnd && arm64Reaches(words, entryOffset, refOffset, functionEnd)) {
+                return { start: code.address + entryOffset, end: code.address + functionEnd };
+            }
+        }
+        throw new Error("Phoenix host experiment reference has no function boundary.");
     };
 }

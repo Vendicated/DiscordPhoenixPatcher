@@ -1,6 +1,6 @@
 import { type Bytes, byteSequenceOffsets, utf8, view } from "../shared/binary.ts";
 import { relativeRelocations } from "./elf-relocations.ts";
-import { type readElf, unwindFunctionLookup } from "./elf.ts";
+import { arm64FunctionLookup, type readElf, unwindFunctionLookup } from "./elf.ts";
 import { type CodeRange, type MappedSection, readNativeImage } from "./image.ts";
 import { arm64References, x64References } from "./references.ts";
 import { thumbFunctionLookup, thumbReferences } from "./thumb.ts";
@@ -148,6 +148,54 @@ const patches = new Map([
     ]
 ]);
 
+function isArm64DirectCallArg(words: DataView, codeAddress: number, reference: CodeRange, length: number) {
+    const destReg = words.getUint32(reference.end - 4 - codeAddress, true) & 31;
+    if (destReg !== 1) {
+        return false;
+    }
+    const start = reference.end - codeAddress;
+    const limit = Math.min(start + 32, words.byteLength);
+    let passedLength = false;
+    for (let offset = start; offset < limit; offset += 4) {
+        const insn = words.getUint32(offset, true);
+        if ((insn & 0xffe0001f) >>> 0 === 0x52800002 && ((insn >>> 5) & 0xffff) === length) {
+            passedLength = true;
+        } else if (insn >>> 26 === 0x25 || insn >>> 26 === 0x05) {
+            return passedLength;
+        } else if (insn === 0xd65f03c0) {
+            return false;
+        }
+    }
+    return false;
+}
+
+function isArm64GateEvaluator(
+    words: DataView,
+    codeAddress: number,
+    range: CodeRange,
+    reference: CodeRange,
+    length: number
+) {
+    if (isArm64DirectCallArg(words, codeAddress, reference, length)) {
+        return false;
+    }
+    const start = range.start - codeAddress;
+    const limit = Math.min(start + 64, range.end - codeAddress);
+    for (let offset = start; offset < limit; offset += 4) {
+        const insn = words.getUint32(offset, true);
+        if ((insn & 0xffffffe0) >>> 0 === 0xaa0803e0) {
+            return false; // MOV Xd, X8 (indirect sret pointer)
+        }
+        if (insn === 0xd65f03c0 || insn >>> 26 === 0x25 || insn >>> 26 === 0x05) {
+            break;
+        }
+        if ((insn & 31) === 8 && (insn >>> 24 === 0xf9 || insn >>> 24 === 0x90 || insn >>> 24 === 0x91)) {
+            break;
+        }
+    }
+    return true;
+}
+
 export function patchPhoenixHost(bytes: Bytes, abi: string) {
     const patch = patches.get(abi);
     if (!patch) {
@@ -163,6 +211,7 @@ export function patchPhoenixHost(bytes: Bytes, abi: string) {
     const code = image.section(text, true);
     const rodata = image.section(constants);
     let slotsFor: (experiment: string) => Set<number>;
+    let findRangeForElfArm64: ((reference: CodeRange, patchSize?: number) => CodeRange) | undefined;
     let findFunction: (reference: CodeRange, patchSize: number) => number;
     if (format !== "ELF") {
         const host = { ...image, relocations: [] };
@@ -198,7 +247,11 @@ export function patchPhoenixHost(bytes: Bytes, abi: string) {
         const relocationLimit = Math.floor(bytes.byteLength / 4);
         slotsFor = experiment => experimentSlots(image, rodata, patch.relativeType, relocationLimit, experiment);
         if (image.is64Bit) {
-            const findRange = unwindFunctionLookup(image, code);
+            const findRange =
+                abi === "arm64-v8a" ? arm64FunctionLookup(image, code) : unwindFunctionLookup(image, code);
+            if (abi === "arm64-v8a") {
+                findRangeForElfArm64 = findRange;
+            }
             findFunction = (reference, patchSize) => findRange(reference, patchSize).start - code.address;
         } else {
             findFunction = thumbFunctionLookup(image.section(".ARM.exidx"), code);
@@ -226,6 +279,41 @@ export function patchPhoenixHost(bytes: Bytes, abi: string) {
     if (!present) {
         throw new MissingPhoenixHostExperimentError();
     }
+
+    // Fall back to inline .rodata string loads when table slots have no code references.
+    if (!evaluators.size && findRangeForElfArm64) {
+        const words = view(code.bytes);
+        const perExperiment: Set<number>[] = [];
+        for (const experiment of experiments) {
+            const name = utf8.encode(experiment);
+            const strings = new Set(
+                Array.from(byteSequenceOffsets(rodata.bytes, name), offset => rodata.address + offset)
+            );
+            if (!strings.size) {
+                continue;
+            }
+            const candidates = new Set<number>();
+            for (const reference of patch.references(code, strings)) {
+                const range = findRangeForElfArm64(reference, patch.returnTrue.length);
+                if (isArm64GateEvaluator(words, code.address, range, reference, name.length)) {
+                    candidates.add(range.start - code.address);
+                }
+            }
+            if (candidates.size) {
+                perExperiment.push(candidates);
+            }
+        }
+        if (perExperiment.length) {
+            const shared = perExperiment.reduce(
+                (common, set) => new Set([...common].filter(offset => set.has(offset)))
+            );
+            const selected = shared.size ? shared : new Set(perExperiment.flatMap(set => [...set]));
+            for (const offset of selected) {
+                evaluators.add(offset);
+            }
+        }
+    }
+
     if (!evaluators.size) {
         throw new Error(`No Phoenix host function references ${experiments.join(" or ")} for ${abi}.`);
     }
