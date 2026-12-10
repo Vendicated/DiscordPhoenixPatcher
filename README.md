@@ -56,8 +56,6 @@ Close Canary, then add `--apply` to replace `DiscordCanary.exe` after verificati
 pnpm patch-desktop --input "$env:LOCALAPPDATA\DiscordCanary" --apply
 ```
 
-See [INSTALLED-CANARY.md](INSTALLED-CANARY.md) for scope, safety checks, and rollback behavior.
-
 ### Enabling Experiments
 
 You can also just enable experiments without patching the gate. This is useful if you already have Phoenix access and just want to enable Experiments.
