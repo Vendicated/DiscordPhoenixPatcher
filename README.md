@@ -44,13 +44,13 @@ node scripts/patchDesktop.ts --input full.distro --sha256 sha256-... --output di
 
 ### Patching an installed Windows Canary
 
-Pass the Canary installation directory instead of an archive. The command selects the newest complete `phoenix-<version>` build and inspects it without writing by default:
+Pass the Canary installation directory instead of an archive. The command selects the newest `phoenix-<version>` build and inspects its Windows x64 executable without writing by default:
 
 ```powershell
 pnpm patch-desktop --input "$env:LOCALAPPDATA\DiscordCanary"
 ```
 
-Close Canary, then add `--apply` to replace `DiscordCanary.exe` after verification:
+Close Canary, then add `--apply` to replace `DiscordCanary.exe`:
 
 ```powershell
 pnpm patch-desktop --input "$env:LOCALAPPDATA\DiscordCanary" --apply
