@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { lstat, mkdtemp, readdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-import { patchPhoenixHost } from "../../src/native/host.ts";
+import { patchDesktopExecutable } from "../../src/desktop/archive.ts";
 import { readNativeImage } from "../../src/native/image.ts";
 
 async function regularFile(path: string) {
@@ -45,10 +45,10 @@ export function prepareGatePatch(original: Uint8Array) {
     const patched = new Uint8Array(original);
     const native = readNativeImage(patched);
     if (native.format !== "PE") throw new Error("Expected a Windows PE executable");
-    const abi = native.image.machine === 0x8664 ? "x86_64"
-        : native.image.machine === 0xaa64 ? "arm64-v8a" : undefined;
-    if (!abi) throw new Error("Unsupported Windows architecture");
-    const patch = patchPhoenixHost(patched, abi);
+    const arch = native.image.machine === 0x8664 ? "x64"
+        : native.image.machine === 0xaa64 ? "arm64" : undefined;
+    if (!arch) throw new Error("Unsupported Windows architecture");
+    const patch = patchDesktopExecutable(patched, arch, { experiments: false });
     const offsets = [...new Set(patch.offsets)].sort((a, b) => a - b);
     for (const offset of offsets) {
         if (!Number.isSafeInteger(offset) || offset < 0 || offset + patch.length > original.length) {
