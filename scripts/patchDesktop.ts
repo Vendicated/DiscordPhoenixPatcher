@@ -1,6 +1,7 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createWriteStream, openAsBlob } from "node:fs";
-import { mkdir, mkdtemp, rename, rm, stat } from "node:fs/promises";
+import { lstat, mkdir, mkdtemp, readdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
@@ -16,8 +17,8 @@ import {
     isPlatform,
     type platforms
 } from "../src/desktop/download.ts";
+import { patchCanaryX64 } from "../src/desktop/canary/x64.ts";
 import { writeArchive } from "./lib/archiveOutput.ts";
-import { applyInstalledCanaryPatch, inspectInstalledCanary } from "./lib/installedCanary.ts";
 import { checkOutput } from "./lib/output.ts";
 import { createProgressDisplay, trackBytes } from "./lib/progress.ts";
 
@@ -115,14 +116,72 @@ async function openLocalArchive(input: string, sha256?: string) {
     };
 }
 
+async function regularFile(path: string) {
+    const info = await lstat(path).catch(() => undefined);
+    return info?.isFile() === true;
+}
+
+async function resolveCanary(root: string) {
+    const directory = await realpath(root);
+    const builds = (await readdir(directory, { withFileTypes: true }))
+        .filter(entry => entry.isDirectory() && /^phoenix-\d+(?:\.\d+)*$/.test(entry.name))
+        .map(entry => ({ name: entry.name, version: entry.name.slice(8).split(".").map(BigInt) }))
+        .sort((a, b) => {
+            for (let i = 0; i < Math.max(a.version.length, b.version.length); i++) {
+                const left = a.version[i] ?? 0n;
+                const right = b.version[i] ?? 0n;
+                if (left !== right) return left > right ? -1 : 1;
+            }
+            return a.name.localeCompare(b.name);
+        });
+    if (!builds.length) throw new Error(`No phoenix-<version> build in ${directory}`);
+    // Do not silently fall back to an older build if the newest is incomplete.
+    const app = join(directory, builds[0].name);
+    const exe = join(app, "DiscordCanary.exe");
+    if (!(await regularFile(exe)) || !(await regularFile(join(app, "discord_media.exe")))) {
+        throw new Error(`The newest build is not a complete Canary Phoenix installation: ${app}`);
+    }
+    if (await lstat(join(app, "Update.exe")).catch(() => undefined)) {
+        throw new Error(`Refusing an Electron/Squirrel directory: ${app}`);
+    }
+    return exe;
+}
+
+function sha256(bytes: Uint8Array) {
+    return createHash("sha256").update(bytes).digest("hex");
+}
+
+async function assertUnchanged(exe: string, expectedHash: string) {
+    if (sha256(await readFile(exe)) !== expectedHash) {
+        throw new Error("The executable changed during patching; refusing to overwrite it. Run again.");
+    }
+}
+
+function assertStopped(exe: string) {
+    try {
+        execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
+            "$ErrorActionPreference='Stop'; $p=@(Get-Process -Name DiscordCanary -ErrorAction SilentlyContinue); " +
+            "foreach($item in $p) { if (!$item.Path -or $item.Path -eq $env:PHOENIX_PATCH_TARGET) { exit 10 } }"
+        ], { env: { ...process.env, PHOENIX_PATCH_TARGET: exe }, stdio: "pipe" });
+    } catch (error) {
+        if (typeof error === "object" && error !== null && "status" in error && error.status === 10) {
+            throw new Error("Target Canary is running. Close it before applying the patch.");
+        }
+        throw error;
+    }
+}
+
 async function patchInstalledCanary(root: string, apply: boolean) {
     if (process.platform !== "win32") throw new Error("Installed Canary patching is supported on Windows only");
-    const inspection = await inspectInstalledCanary(root);
-    console.log(`Target: ${inspection.exe}`);
-    console.log(`Original SHA256: ${inspection.originalHash}`);
-    console.log(`Gate offsets: ${inspection.offsets.map(offset => "0x" + offset.toString(16)).join(", ")}`);
-    console.log(`Changed bytes: ${inspection.changedBytes}`);
-    if (!inspection.changedBytes) {
+    const exe = await resolveCanary(root);
+    const original = await readFile(exe);
+    const originalHash = sha256(original);
+    const { patched, offsets, changedBytes } = patchCanaryX64(original);
+    console.log(`Target: ${exe}`);
+    console.log(`Original SHA256: ${originalHash}`);
+    console.log(`Gate offsets: ${offsets.map(offset => "0x" + offset.toString(16)).join(", ")}`);
+    console.log(`Changed bytes: ${changedBytes}`);
+    if (!changedBytes) {
         console.log("Gate patch already present; no files changed.");
         return;
     }
@@ -130,8 +189,37 @@ async function patchInstalledCanary(root: string, apply: boolean) {
         console.log("Inspection only; no files changed. Use --apply to patch this executable.");
         return;
     }
-    const appliedHash = await applyInstalledCanaryPatch(inspection);
-    console.log(`Applied SHA256: ${appliedHash}`);
+    const patchedHash = sha256(patched);
+    assertStopped(exe);
+    const stage = await mkdtemp(join(dirname(exe), ".phoenix-gate-"));
+    const replacement = join(stage, "patched.exe");
+    const previous = join(stage, "previous.exe");
+    let keepStage = false;
+    try {
+        await writeFile(replacement, patched, { flag: "wx" });
+        if (sha256(await readFile(replacement)) !== patchedHash) throw new Error("Staged file verification failed");
+        assertStopped(exe);
+        await assertUnchanged(exe, originalHash);
+        await rename(exe, previous);
+        try {
+            await rename(replacement, exe);
+            if (sha256(await readFile(exe)) !== patchedHash) throw new Error("Installed file verification failed");
+        } catch (error) {
+            try {
+                await rm(exe, { force: true });
+                await rename(previous, exe);
+            } catch (restoreError) {
+                keepStage = true;
+                throw new Error(`Restore failed. Original executable is at ${previous}`, {
+                    cause: new AggregateError([error, restoreError])
+                });
+            }
+            throw error;
+        }
+    } finally {
+        if (!keepStage) await rm(stage, { recursive: true, force: true });
+    }
+    console.log(`Applied SHA256: ${patchedHash}`);
     console.log("Gate patch applied and verified. No Sunbird launcher or DLL is required.");
 }
 
