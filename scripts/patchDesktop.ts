@@ -17,6 +17,7 @@ import {
     type platforms
 } from "../src/desktop/download.ts";
 import { writeArchive } from "./lib/archiveOutput.ts";
+import { applyInstalledCanaryPatch, inspectInstalledCanary, sha256 } from "./lib/installedCanary.ts";
 import { checkOutput } from "./lib/output.ts";
 import { createProgressDisplay, trackBytes } from "./lib/progress.ts";
 
@@ -114,12 +115,33 @@ async function openLocalArchive(input: string, sha256?: string) {
     };
 }
 
+async function patchInstalledCanary(root: string, apply: boolean) {
+    if (process.platform !== "win32") throw new Error("Installed Canary patching is supported on Windows only");
+    const inspection = await inspectInstalledCanary(root);
+    console.log(`Target: ${inspection.exe}`);
+    console.log(`Original SHA256: ${inspection.originalHash}`);
+    console.log(`Gate offsets: ${inspection.offsets.map(offset => "0x" + offset.toString(16)).join(", ")}`);
+    console.log(`Changed bytes: ${inspection.changedBytes}`);
+    if (!inspection.changedBytes) {
+        console.log("Gate patch already present; no files changed.");
+        return;
+    }
+    if (!apply) {
+        console.log("Inspection only; no files changed. Use --apply to patch this executable.");
+        return;
+    }
+    await applyInstalledCanaryPatch(inspection);
+    console.log(`Applied SHA256: ${sha256(inspection.patched)}`);
+    console.log("Gate patch applied and verified. No Sunbird launcher or DLL is required.");
+}
+
 async function main() {
     const { values } = parseArgs({
         options: {
             platform: { type: "string" },
-            architecture: { type: "string", default: process.arch },
+            architecture: { type: "string" },
             input: { type: "string" },
+            apply: { type: "boolean", default: false },
             sha256: { type: "string" },
             output: { type: "string" },
             force: { type: "boolean", short: "f", default: false },
@@ -130,24 +152,18 @@ async function main() {
     if (values.help) {
         console.log(
             `
-Usage: pnpm patch-desktop [--input FILE.distro] [--sha256 HASH] [--platform linux|osx|win] [--architecture x64|arm64] [--output PATH] [--force|-f] [--no-experiments]
+Usage: pnpm patch-desktop [--input FILE.distro|CANARY_DIRECTORY] [--sha256 HASH] [--platform linux|osx|win] [--architecture x64|arm64] [--output PATH] [--force|-f] [--no-experiments]
 
 Without --input, downloads the latest Phoenix build for this computer's platform and architecture.
-With --input, patches an already downloaded full.distro archive instead, which also works offline.
---sha256 accepts a hex digest or an SRI hash (sha256-…) and verifies the input archive.
+With a FILE.distro --input, patches an already downloaded archive instead, which also works offline.
+With a CANARY_DIRECTORY --input on Windows, inspects the newest installed Canary Phoenix build. Add --apply to replace its executable after verification.
+--sha256 accepts a hex digest or an SRI hash (sha256-…) and verifies an input archive.
 --no-experiments skips the optional patch that enables Experiments in Settings.
-Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
+Archive inputs save the patched app to a directory. Use --output FILE.zip to write a ZIP.
 --force, -f replaces the existing output ZIP or the entire output directory.`.trim()
         );
         return;
     }
-    const hostPlatforms: Record<string, string> = { darwin: "osx", win32: "win", linux: "linux" };
-    const platform = values.platform ?? hostPlatforms[process.platform];
-    const arch = values.architecture;
-    if (!isPlatform(platform) || !isArchitecture(arch)) {
-        throw new Error("Choose --platform linux|osx|win and --architecture x64|arm64.");
-    }
-
     if (values.input === "") {
         throw new Error("--input cannot be empty");
     }
@@ -160,9 +176,33 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
     if (values.sha256 && !values.input) {
         throw new Error("--sha256 cannot be used without --input");
     }
+    if (values.apply && !values.input) {
+        throw new Error("--apply requires --input CANARY_DIRECTORY");
+    }
+
+    const input = values.input;
+    const inputInfo = input ? await stat(resolve(input)).catch(() => undefined) : undefined;
+    if (inputInfo?.isDirectory()) {
+        if (values.sha256) throw new Error("--sha256 cannot be used with a Canary directory");
+        if (values.output) throw new Error("--output cannot be used with a Canary directory");
+        if (values.force) throw new Error("--force cannot be used with a Canary directory");
+        if (values["no-experiments"]) throw new Error("--no-experiments cannot be used with a Canary directory");
+        if (values.platform || values.architecture) {
+            throw new Error("--platform and --architecture cannot be used with a Canary directory");
+        }
+        await patchInstalledCanary(resolve(input), values.apply);
+        return;
+    }
+    if (values.apply) throw new Error("--apply requires --input to be a Canary installation directory");
+
+    const hostPlatforms: Record<string, string> = { darwin: "osx", win32: "win", linux: "linux" };
+    const platform = values.platform ?? hostPlatforms[process.platform];
+    const arch = values.architecture ?? process.arch;
+    if (!isPlatform(platform) || !isArchitecture(arch)) {
+        throw new Error("Choose --platform linux|osx|win and --architecture x64|arm64.");
+    }
 
     const expectedSha256 = values.sha256 ? parseSha256(values.sha256) : undefined;
-    const input = values.input;
     let output = values.output;
     let desktopPackage;
     if (output === undefined) {

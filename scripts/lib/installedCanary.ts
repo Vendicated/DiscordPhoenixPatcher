@@ -1,6 +1,7 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { lstat, readdir, readFile, realpath } from "node:fs/promises";
-import { join } from "node:path";
+import { lstat, mkdtemp, readdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 
 import { patchPhoenixHost } from "../../src/native/host.ts";
 import { readNativeImage } from "../../src/native/image.ts";
@@ -68,5 +69,61 @@ export function prepareGatePatch(original: Uint8Array) {
 export async function assertUnchanged(exe: string, expectedHash: string) {
     if (sha256(await readFile(exe)) !== expectedHash) {
         throw new Error("The executable changed during patching; refusing to overwrite it. Run again.");
+    }
+}
+
+function assertStopped(exe: string) {
+    try {
+        execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
+            "$ErrorActionPreference='Stop'; $p=@(Get-Process -Name DiscordCanary -ErrorAction SilentlyContinue); " +
+            "foreach($item in $p) { if (!$item.Path -or $item.Path -eq $env:PHOENIX_PATCH_TARGET) { exit 10 } }"
+        ], { env: { ...process.env, PHOENIX_PATCH_TARGET: exe }, stdio: "pipe" });
+    } catch (error) {
+        if (typeof error === "object" && error !== null && "status" in error && error.status === 10) {
+            throw new Error("Target Canary is running. Close it before applying the patch.");
+        }
+        throw error;
+    }
+}
+
+export async function inspectInstalledCanary(root: string) {
+    const exe = await resolveCanary(root);
+    const original = await readFile(exe);
+    const originalHash = sha256(original);
+    return { exe, originalHash, ...prepareGatePatch(original) };
+}
+
+export async function applyInstalledCanaryPatch(
+    inspection: Awaited<ReturnType<typeof inspectInstalledCanary>>
+) {
+    const { exe, originalHash, patched } = inspection;
+    assertStopped(exe);
+    const stage = await mkdtemp(join(dirname(exe), ".phoenix-gate-"));
+    const replacement = join(stage, "patched.exe");
+    const previous = join(stage, "previous.exe");
+    let keepStage = false;
+    try {
+        await writeFile(replacement, patched, { flag: "wx" });
+        if (sha256(await readFile(replacement)) !== sha256(patched)) throw new Error("Staged file verification failed");
+        assertStopped(exe);
+        await assertUnchanged(exe, originalHash);
+        await rename(exe, previous);
+        try {
+            await rename(replacement, exe);
+            if (sha256(await readFile(exe)) !== sha256(patched)) throw new Error("Installed file verification failed");
+        } catch (error) {
+            try {
+                await rm(exe, { force: true });
+                await rename(previous, exe);
+            } catch (restoreError) {
+                keepStage = true;
+                throw new Error(`Restore failed. Original executable is at ${previous}`, {
+                    cause: new AggregateError([error, restoreError])
+                });
+            }
+            throw error;
+        }
+    } finally {
+        if (!keepStage) await rm(stage, { recursive: true, force: true });
     }
 }

@@ -4,26 +4,26 @@ This local extension uses the upstream Phoenix host gate patch on the newest
 `phoenix-<version>\DiscordCanary.exe` inside `%LOCALAPPDATA%\DiscordCanary`.
 It does not download Discord, inject Sunbird, enable Experiments, modify account
 settings, or touch Electron's `app-*` directories, plugins, or user data.
-The upstream patch engine and existing commands are unchanged.
+The upstream patch engine is unchanged. The installed-Canary flow is selected through the regular desktop command when `--input` names a directory.
 
 Node.js 24 or newer is required. No package installation is needed for this command.
 
 Inspect without writing:
 
 ```powershell
-node scripts/patchInstalledCanary.ts
+node scripts/patchDesktop.ts --input "$env:LOCALAPPDATA\DiscordCanary"
 ```
 
 Close the target Phoenix client, then apply:
 
 ```powershell
-node scripts/patchInstalledCanary.ts --apply
+node scripts/patchDesktop.ts --input "$env:LOCALAPPDATA\DiscordCanary" --apply
 ```
 
 An explicit installation root is also supported:
 
 ```powershell
-node scripts/patchInstalledCanary.ts --root "$env:LOCALAPPDATA\DiscordCanary" --apply
+node scripts/patchDesktop.ts --input "C:\path\to\DiscordCanary" --apply
 ```
 
 The command prints the selected executable, hashes and patch offsets. Launch the
