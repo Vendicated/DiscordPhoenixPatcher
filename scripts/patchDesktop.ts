@@ -17,7 +17,7 @@ import {
     type platforms
 } from "../src/desktop/download.ts";
 import { writeArchive } from "./lib/archiveOutput.ts";
-import { applyInstalledCanaryPatch, inspectInstalledCanary, sha256 } from "./lib/installedCanary.ts";
+import { applyInstalledCanaryPatch, inspectInstalledCanary } from "./lib/installedCanary.ts";
 import { checkOutput } from "./lib/output.ts";
 import { createProgressDisplay, trackBytes } from "./lib/progress.ts";
 
@@ -130,8 +130,8 @@ async function patchInstalledCanary(root: string, apply: boolean) {
         console.log("Inspection only; no files changed. Use --apply to patch this executable.");
         return;
     }
-    await applyInstalledCanaryPatch(inspection);
-    console.log(`Applied SHA256: ${sha256(inspection.patched)}`);
+    const appliedHash = await applyInstalledCanaryPatch(inspection);
+    console.log(`Applied SHA256: ${appliedHash}`);
     console.log("Gate patch applied and verified. No Sunbird launcher or DLL is required.");
 }
 
@@ -190,7 +190,7 @@ Archive inputs save the patched app to a directory. Use --output FILE.zip to wri
         if (values.platform || values.architecture) {
             throw new Error("--platform and --architecture cannot be used with a Canary directory");
         }
-        await patchInstalledCanary(resolve(input), values.apply);
+        await patchInstalledCanary(input, values.apply);
         return;
     }
     if (values.apply) throw new Error("--apply requires --input to be a Canary installation directory");

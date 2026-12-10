@@ -22,27 +22,6 @@ export interface DesktopPatchOptions {
     onWarning?: (message: string) => void;
 }
 
-export function patchDesktopExecutable(
-    bytes: Bytes,
-    arch: keyof typeof architectures,
-    {
-        experiments = true,
-        onExperimentFailure
-    }: {
-        experiments?: boolean;
-        onExperimentFailure?: (error: unknown) => void;
-    } = {}
-) {
-    const patch = patchPhoenixHost(bytes, hostAbi[arch]);
-    if (!experiments) return patch;
-    try {
-        patchExperimentSettings(bytes);
-    } catch (error) {
-        onExperimentFailure?.(error);
-    }
-    return patch;
-}
-
 function readTar(reader: ReadableStreamDefaultReader<Bytes>) {
     let remaining: Bytes | undefined;
 
@@ -172,16 +151,16 @@ export async function* desktopFiles(
             if (executablePaths.includes(name)) {
                 onProgress?.({ status: `Patching ${name}`, completed: start, total });
                 const bytes = await input.readBytes(size);
+                patchPhoenixHost(bytes, hostAbi[arch]);
                 if (experiments) {
                     onProgress?.({ status: "Patching Experiments settings…", completed: start, total });
-                }
-                patchDesktopExecutable(bytes, arch, {
-                    experiments,
-                    onExperimentFailure(error) {
+                    try {
+                        patchExperimentSettings(bytes);
+                    } catch (error) {
                         const reason = error instanceof Error ? error.message : String(error);
                         onWarning?.(`Could not enable Experiments in ${name}. ${reason}`);
                     }
-                });
+                }
                 let position = 0;
                 file = new ReadableStream({
                     pull(controller) {

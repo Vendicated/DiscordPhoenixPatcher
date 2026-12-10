@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { lstat, mkdtemp, readdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-import { patchDesktopExecutable } from "../../src/desktop/archive.ts";
+import { patchPhoenixHost } from "../../src/native/host.ts";
 import { readNativeImage } from "../../src/native/image.ts";
 
 async function regularFile(path: string) {
@@ -11,7 +11,7 @@ async function regularFile(path: string) {
     return info?.isFile() === true;
 }
 
-export async function resolveCanary(root: string) {
+async function resolveCanary(root: string) {
     const directory = await realpath(root);
     const builds = (await readdir(directory, { withFileTypes: true }))
         .filter(entry => entry.isDirectory() && /^phoenix-\d+(?:\.\d+)*$/.test(entry.name))
@@ -37,18 +37,18 @@ export async function resolveCanary(root: string) {
     return exe;
 }
 
-export function sha256(bytes: Uint8Array) {
+function sha256(bytes: Uint8Array) {
     return createHash("sha256").update(bytes).digest("hex");
 }
 
-export function prepareGatePatch(original: Uint8Array) {
+function prepareGatePatch(original: Uint8Array) {
     const patched = new Uint8Array(original);
     const native = readNativeImage(patched);
     if (native.format !== "PE") throw new Error("Expected a Windows PE executable");
-    const arch = native.image.machine === 0x8664 ? "x64"
-        : native.image.machine === 0xaa64 ? "arm64" : undefined;
-    if (!arch) throw new Error("Unsupported Windows architecture");
-    const patch = patchDesktopExecutable(patched, arch, { experiments: false });
+    const abi = native.image.machine === 0x8664 ? "x86_64"
+        : native.image.machine === 0xaa64 ? "arm64-v8a" : undefined;
+    if (!abi) throw new Error("Unsupported Windows architecture");
+    const patch = patchPhoenixHost(patched, abi);
     const offsets = [...new Set(patch.offsets)].sort((a, b) => a - b);
     for (const offset of offsets) {
         if (!Number.isSafeInteger(offset) || offset < 0 || offset + patch.length > original.length) {
@@ -66,7 +66,7 @@ export function prepareGatePatch(original: Uint8Array) {
     return { patched, offsets, length: patch.length, changedBytes };
 }
 
-export async function assertUnchanged(exe: string, expectedHash: string) {
+async function assertUnchanged(exe: string, expectedHash: string) {
     if (sha256(await readFile(exe)) !== expectedHash) {
         throw new Error("The executable changed during patching; refusing to overwrite it. Run again.");
     }
@@ -97,6 +97,7 @@ export async function applyInstalledCanaryPatch(
     inspection: Awaited<ReturnType<typeof inspectInstalledCanary>>
 ) {
     const { exe, originalHash, patched } = inspection;
+    const patchedHash = sha256(patched);
     assertStopped(exe);
     const stage = await mkdtemp(join(dirname(exe), ".phoenix-gate-"));
     const replacement = join(stage, "patched.exe");
@@ -104,13 +105,14 @@ export async function applyInstalledCanaryPatch(
     let keepStage = false;
     try {
         await writeFile(replacement, patched, { flag: "wx" });
-        if (sha256(await readFile(replacement)) !== sha256(patched)) throw new Error("Staged file verification failed");
+        if (sha256(await readFile(replacement)) !== patchedHash) throw new Error("Staged file verification failed");
         assertStopped(exe);
         await assertUnchanged(exe, originalHash);
         await rename(exe, previous);
         try {
             await rename(replacement, exe);
-            if (sha256(await readFile(exe)) !== sha256(patched)) throw new Error("Installed file verification failed");
+            if (sha256(await readFile(exe)) !== patchedHash) throw new Error("Installed file verification failed");
+            return patchedHash;
         } catch (error) {
             try {
                 await rm(exe, { force: true });
