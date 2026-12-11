@@ -183,49 +183,6 @@ export function unwindFunctionLookup(elf: ReturnType<typeof readElf>, code: Mapp
         return start + length;
     }
 
-    function arm64Fallback(reference: CodeRange, patchSize: number) {
-        if (!elf.is64Bit || elf.machine !== 0xb7) {
-            return undefined;
-        }
-        const codeData = view(code.bytes);
-        const referenceOffset = reference.start - code.address;
-        const referenceEnd = reference.end - code.address;
-        const ret = 0xd65f03c0;
-        let start = -1;
-        let candidate = -1;
-        let first = -1;
-        let second = -1;
-        for (let offset = referenceOffset - 4; offset >= 0; offset -= 4) {
-            if (codeData.getUint32(offset, true) !== ret) {
-                continue;
-            }
-            candidate = offset + 4;
-            first = codeData.getUint32(candidate, true);
-            second = codeData.getUint32(candidate + 4, true);
-            if (
-                ((first >>> 0) & 0xffc003ff) >>> 0 === 0xd10003ff >>> 0 &&
-                ((second >>> 0) & 0xffc07fff) >>> 0 === 0xa9007bfd >>> 0
-            ) {
-                start = candidate;
-                break;
-            }
-        }
-        if (start < 0) {
-            return undefined;
-        }
-        let end = code.bytes.length;
-        for (let offset = referenceEnd; offset <= code.bytes.length - 4; offset += 4) {
-            if (codeData.getUint32(offset, true) === ret) {
-                end = offset + 4;
-                break;
-            }
-        }
-        if (start + patchSize > reference.start - code.address || referenceEnd > end) {
-            return undefined;
-        }
-        return { start: code.address + start, end: code.address + end };
-    }
-
     return (reference: CodeRange, patchSize = 0) => {
         let low = 0;
         let high = count;
@@ -238,31 +195,12 @@ export function unwindFunctionLookup(elf: ReturnType<typeof readElf>, code: Mapp
             }
         }
 
-        let index = low - 1;
-        let start = index >= 0 ? startAt(index) : -1;
-        let end = index >= 0 ? endAt(index, start) : -1;
-        if (reference.start < start || reference.end > end) {
-            for (let candidate = 0; candidate < count; candidate++) {
-                const candidateStart = startAt(candidate);
-                const candidateEnd = endAt(candidate, candidateStart);
-                if (candidateStart <= reference.start && reference.end <= candidateEnd) {
-                    index = candidate;
-                    start = candidateStart;
-                    end = candidateEnd;
-                    break;
-                }
-            }
+        const index = low - 1;
+        if (index < 0) {
+            throw new Error("Phoenix host experiment reference has no function boundary.");
         }
-        if (index < 0 || reference.start < start || reference.end > end) {
-            const fallback = arm64Fallback(reference, patchSize);
-            if (!fallback) {
-                throw new Error("Phoenix host experiment reference has no function boundary.");
-            }
-            index = 0;
-            start = fallback.start;
-            end = fallback.end;
-            return fallback;
-        }
+        const start = startAt(index);
+        const end = endAt(index, start);
         if (start < code.address || end > codeEnd || reference.end > end || start + patchSize > end) {
             throw new Error("Phoenix host experiment reference is outside a patchable function.");
         }
