@@ -26,6 +26,26 @@ import { createProgressDisplay, trackBytes } from "./lib/progress.ts";
 
 const progress = createProgressDisplay();
 
+function isRetryableRenameError(error: unknown): error is NodeJS.ErrnoException {
+    return error instanceof Error && "code" in error && (error.code === "EPERM" || error.code === "EBUSY");
+}
+
+async function renameWithRetry(source: string, destination: string) {
+    const retries = 5;
+    const retryDelay = 100;
+    for (let attempt = 0; ; attempt++) {
+        try {
+            await rename(source, destination);
+            return;
+        } catch (error) {
+            if (attempt === retries || !isRetryableRenameError(error)) {
+                throw error;
+            }
+            await new Promise(resolve => setTimeout(resolve, retryDelay * (attempt + 1)));
+        }
+    }
+}
+
 async function extractDesktop(
     tar: Blob,
     platform: keyof typeof platforms,
@@ -68,14 +88,14 @@ async function writeDesktopDirectory(
         await extractDesktop(tar, platform, arch, channel, staging, options);
         const replacing = checkOutput(destination, force, "directory");
         if (replacing) {
-            await rename(destination, backup);
+            await renameWithRetry(destination, backup);
         }
         try {
-            await rename(staging, destination);
+            await renameWithRetry(staging, destination);
         } catch (error) {
             if (replacing) {
                 try {
-                    await rename(backup, destination);
+                    await renameWithRetry(backup, destination);
                 } catch (restoreError) {
                     keepBackup = true;
                     throw new Error(`Could not replace or restore ${destination}. Previous output is at ${backup}.`, {
@@ -87,7 +107,7 @@ async function writeDesktopDirectory(
         }
     } finally {
         if (!keepBackup) {
-            await rm(stagingDirectory, { recursive: true, force: true });
+            await rm(stagingDirectory, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
         }
     }
 }
@@ -263,7 +283,7 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
         }
         console.log(output);
     } finally {
-        await rm(directory, { recursive: true, force: true });
+        await rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     }
 }
 

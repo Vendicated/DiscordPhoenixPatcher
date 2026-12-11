@@ -23,6 +23,6 @@ export async function writeArchive(
         await pipeline(stream, createWriteStream(staging));
         await publishFile(staging, destination, force);
     } finally {
-        await rm(directory, { recursive: true, force: true });
+        await rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     }
 }
