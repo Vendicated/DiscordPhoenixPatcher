@@ -24,28 +24,73 @@ function preservesLiteral(instruction: number, register: number) {
     return false;
 }
 
-export function* thumbReferences({ address, bytes }: MappedSection, slots: Set<number>) {
+function thumbMovwImmediate(first: number, second: number) {
+    if ((first & 0xfbf0) !== 0xf240) {
+        return;
+    }
+    return ((first & 0xf) << 12) | (((first >>> 10) & 1) << 11) | (((second >>> 12) & 7) << 8) | (second & 0xff);
+}
+
+function thumbAddRegister(first: number, second: number) {
+    if ((first & 0xff00) !== 0xeb00 || (second & 0x8000) !== 0) {
+        return;
+    }
+    return {
+        register: second & 15
+    };
+}
+
+export function* thumbReferences({ address, bytes }: MappedSection, slots: Set<number>, got?: MappedSection) {
     const code = view(bytes);
+    const gotTargets = got
+        ? new Map(
+              [...slots]
+                  .map(target => [target - got.address, target] as const)
+                  .filter(([displacement]) => displacement >= 0 && displacement < got.bytes.length)
+          )
+        : undefined;
     for (let offset = 0; offset <= code.byteLength - 2; offset += 2) {
         const load = literalLoad(code, offset);
-        if (!load || load.register >= 13) {
-            continue;
-        }
-        const pc = address + offset + 4;
-        const literal = pc - (pc % 4) + load.displacement - address;
-        if (literal < 0 || literal > code.byteLength - 4) {
-            continue;
-        }
-        const displacement = code.getInt32(literal, true);
-        const addPC = 0x4478 | ((load.register & 8) << 4) | (load.register & 7);
-        for (let next = offset + load.size; next <= code.byteLength - 2; next += 2) {
-            const instruction = code.getUint16(next, true);
-            if (instruction === addPC && slots.has(address + next + 4 + displacement)) {
-                yield { start: address + offset, end: address + next + 2 };
-                break;
+        if (load && load.register < 13) {
+            const pc = address + offset + 4;
+            const literal = pc - (pc % 4) + load.displacement - address;
+            if (literal >= 0 && literal <= code.byteLength - 4) {
+                const displacement = code.getInt32(literal, true);
+                const addPC = 0x4478 | ((load.register & 8) << 4) | (load.register & 7);
+                for (let next = offset + load.size; next <= code.byteLength - 2; next += 2) {
+                    const instruction = code.getUint16(next, true);
+                    if (instruction === addPC && slots.has(address + next + 4 + displacement)) {
+                        yield { start: address + offset, end: address + next + 2 };
+                        break;
+                    }
+                    if (!preservesLiteral(instruction, load.register)) {
+                        break;
+                    }
+                }
             }
-            if (!preservesLiteral(instruction, load.register)) {
-                break;
+        }
+
+        if (gotTargets && offset <= code.byteLength - 8) {
+            const first = code.getUint16(offset, true);
+            const second = code.getUint16(offset + 2, true);
+            const add = thumbAddRegister(first, second);
+            if (add) {
+                let immediate: number | undefined;
+                for (let previous = offset - 2; previous >= Math.max(0, offset - 8); previous -= 2) {
+                    const movw = code.getUint16(previous, true);
+                    const movwNext = code.getUint16(previous + 2, true);
+                    if (((movwNext >>> 8) & 15) !== add.register) {
+                        continue;
+                    }
+                    immediate = thumbMovwImmediate(movw, movwNext);
+                    break;
+                }
+                if (immediate !== undefined) {
+                    const target = gotTargets.get(immediate);
+                    if (target !== undefined) {
+                        yield { start: address + offset, end: address + offset + 4, target, indirect: true };
+                    }
+                }
             }
         }
     }
@@ -129,10 +174,11 @@ export function thumbFunctionLookup(table: MappedSection, text: MappedSection) {
         return table.address + offset + displacement - text.address;
     }
 
-    return (addresses: CodeRange, patchSize: number) => {
+    return (addresses: CodeRange & { indirect?: boolean }, patchSize: number) => {
         const reference = {
             start: addresses.start - text.address,
-            end: addresses.end - text.address
+            end: addresses.end - text.address,
+            indirect: addresses.indirect
         };
         let low = 0;
         let high = count;
@@ -153,7 +199,7 @@ export function thumbFunctionLookup(table: MappedSection, text: MappedSection) {
 
         // A merged unwind entry can cover several functions. Only accept the
         // recorded entry itself, with an instruction path from it to the load.
-        if (start + patchSize > end || !reachesReference(code, start, reference.start)) {
+        if (start + patchSize > end || (!addresses.indirect && !reachesReference(code, start, reference.start))) {
             throw new Error("Could not verify the ARM32 Phoenix host evaluator at its unwind entry.");
         }
         return start;

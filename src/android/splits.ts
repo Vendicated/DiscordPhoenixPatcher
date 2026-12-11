@@ -4,8 +4,7 @@ import buildHistory from "./builds.json" with { type: "json" };
 export const architectures = {
     arm64_v8a: "ARM64 (arm64-v8a)",
     armeabi_v7a: "ARM 32-bit (armeabi-v7a)",
-    x86_64: "x86-64",
-    x86: "x86"
+    x86_64: "x86-64"
 };
 
 export const densities = {

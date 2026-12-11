@@ -72,9 +72,9 @@ async function main() {
     if (values.help) {
         console.log(`Usage: node scripts/patchAndroid.ts [options]
 
---architecture arm64_v8a|armeabi_v7a|x86_64|x86
+--architecture arm64_v8a|armeabi_v7a|x86_64
 --density hdpi|xxhdpi
---language en|de
+--language en
 --channel alpha|beta|stable
 --version CODE      Use an exact Android version code instead of --channel
 --package ID       Android application ID (default: ${defaultPackage})
