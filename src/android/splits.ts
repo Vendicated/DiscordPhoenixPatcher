@@ -1,4 +1,5 @@
 import type { Progress } from "../shared/progress.ts";
+import buildHistory from "./builds.json" with { type: "json" };
 
 export const architectures = {
     arm64_v8a: "ARM64 (arm64-v8a)",
@@ -13,9 +14,22 @@ export const densities = {
 };
 
 export const languages = {
-    en: "English",
-    de: "Deutsch"
+    en: "English"
 };
+
+export const androidChannels = {
+    alpha: "Alpha",
+    beta: "Beta",
+    stable: "Stable"
+};
+
+export interface AndroidBuild {
+    version: string;
+    channel: keyof typeof androidChannels;
+    versionCode: number;
+    releasedAt?: string;
+    sizeMb?: number;
+}
 
 export const tracker = "https://tracker.vendetta.rocks/tracker";
 
@@ -30,17 +44,16 @@ export function selectedSplits(architecture: string, density: string, language: 
     return ["base", `config.${architecture}`, `config.${density}`, `config.${language}`];
 }
 
-export async function latestAlpha(): Promise<number> {
-    const response = await fetch(tracker + "/index");
-    if (!response.ok) {
-        throw new Error("Could not read the Discord alpha tracker.");
+export function androidBuildOptions(): AndroidBuild[] {
+    return [...(buildHistory as AndroidBuild[])].reverse();
+}
+
+export function latestAndroidBuild(channel: keyof typeof androidChannels): AndroidBuild {
+    const build = (buildHistory as AndroidBuild[]).findLast(candidate => candidate.channel === channel);
+    if (!build) {
+        throw new Error(`Missing Discord Android ${androidChannels[channel]} build.`);
     }
-    const { latest } = (await response.json()) as { latest?: { alpha?: number } };
-    const alpha = latest?.alpha;
-    if (typeof alpha !== "number" || !Number.isSafeInteger(alpha) || alpha <= 0) {
-        throw new Error("Invalid Discord alpha version.");
-    }
-    return alpha;
+    return build;
 }
 
 export async function downloadSplits(

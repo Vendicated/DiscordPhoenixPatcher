@@ -14,6 +14,6 @@ javac -source 11 -target 11 -classpath "$ANDROID_HOME/platforms/android-36/andro
 "$ANDROID_HOME/build-tools/37.0.0/d8" --min-api 24 \
     --lib "$ANDROID_HOME/platforms/android-36/android.jar" \
     --output out classes/com/discord/phoenixpatcher/*.class
-    
+
 cp out/classes.dex ../rpc-cache/classes.dex
 ```

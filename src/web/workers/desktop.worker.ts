@@ -1,9 +1,11 @@
 import { desktopZip } from "../../desktop/archive.ts";
-import type { platforms, architectures } from "../../desktop/download.ts";
+import type { architectures, channels, platforms } from "../../desktop/download.ts";
 
 export interface DesktopRequest {
     platform: keyof typeof platforms;
     arch: keyof typeof architectures;
+    channel: keyof typeof channels;
+    version: string;
     experiments: boolean;
 }
 
@@ -15,7 +17,12 @@ export type DesktopMessage =
 
 self.onmessage = async ({ data }: MessageEvent<DesktopRequest>) => {
     try {
-        const query = new URLSearchParams({ platform: data.platform, arch: data.arch });
+        const query = new URLSearchParams({
+            platform: data.platform,
+            arch: data.arch,
+            channel: data.channel,
+            version: data.version
+        });
         const response = await fetch(`/api/desktop?${query}`);
         if (!response.ok) {
             throw new Error((await response.text()) || `Desktop download failed (HTTP ${response.status}).`);

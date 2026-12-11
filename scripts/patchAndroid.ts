@@ -9,7 +9,7 @@ import { buildApk } from "../src/android/build.ts";
 import { downloadSplit } from "../src/android/download.ts";
 import { defaultPackage, validatePackage } from "../src/android/manifest.ts";
 import { generateKey } from "../src/android/sign.ts";
-import { downloadSplits, latestAlpha, selectedSplits } from "../src/android/splits.ts";
+import { androidChannels, downloadSplits, latestAndroidBuild, selectedSplits } from "../src/android/splits.ts";
 import { writeArchive } from "./lib/archiveOutput.ts";
 import { checkOutput } from "./lib/output.ts";
 import { createProgressDisplay } from "./lib/progress.ts";
@@ -59,6 +59,8 @@ async function main() {
             architecture: { type: "string", default: "arm64_v8a" },
             density: { type: "string", default: "xxhdpi" },
             language: { type: "string", default: "en" },
+            channel: { type: "string", default: "alpha" },
+            version: { type: "string" },
             package: { type: "string", default: defaultPackage },
             input: { type: "string" },
             output: { type: "string" },
@@ -73,6 +75,8 @@ async function main() {
 --architecture arm64_v8a|armeabi_v7a|x86_64|x86
 --density hdpi|xxhdpi
 --language en|de
+--channel alpha|beta|stable
+--version CODE      Use an exact Android version code instead of --channel
 --package ID       Android application ID (default: ${defaultPackage})
 --input DIRECTORY  Read base.apk and the selected config.*.apk files locally
 --output FILE      Destination APK (defaults to the package name plus .apk)
@@ -81,6 +85,12 @@ async function main() {
         return;
     }
     validatePackage(values.package);
+    if (values.version && !/^\d{1,10}$/.test(values.version)) {
+        throw new Error("--version must be a positive integer.");
+    }
+    if (!values.version && !Object.hasOwn(androidChannels, values.channel)) {
+        throw new Error("Choose --channel alpha|beta|stable.");
+    }
     const output = values.output ?? values.package + ".apk";
     const destination = resolve(output);
     checkOutput(destination, values.force);
@@ -92,8 +102,10 @@ async function main() {
         const directory = values.input;
         files = await Promise.all(splits.map(split => openAsBlob(join(directory, split + ".apk"))));
     } else {
-        progress.message("Looking up the latest Phoenix Android build…");
-        const version = await latestAlpha();
+        const version = values.version
+            ? Number(values.version)
+            : latestAndroidBuild(values.channel as keyof typeof androidChannels).versionCode;
+        progress.message(`Downloading Discord Android ${version}…`);
         progress.message("Downloading APKs…");
         files = await downloadSplits(splits, split => downloadSplit(version, split), progress.update);
     }

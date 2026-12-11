@@ -11,8 +11,11 @@ import { desktopFiles, type DesktopPatchOptions, desktopZip } from "../src/deskt
 import {
     type architectures,
     downloadDesktopPackage,
+    desktopBuildForVersion,
+    desktopBuildOptions,
     getDesktopPackage,
     isArchitecture,
+    isChannel,
     isPlatform,
     type platforms
 } from "../src/desktop/download.ts";
@@ -119,6 +122,8 @@ async function main() {
         options: {
             platform: { type: "string" },
             architecture: { type: "string", default: process.arch },
+            channel: { type: "string" },
+            version: { type: "string" },
             input: { type: "string" },
             sha256: { type: "string" },
             output: { type: "string" },
@@ -130,9 +135,9 @@ async function main() {
     if (values.help) {
         console.log(
             `
-Usage: pnpm patch-desktop [--input FILE.distro] [--sha256 HASH] [--platform linux|osx|win] [--architecture x64|arm64] [--output PATH] [--force|-f] [--no-experiments]
+Usage: pnpm patch-desktop [--input FILE.distro] [--sha256 HASH] [--platform linux|osx|win] [--architecture x64|arm64] [--channel stable|ptb|canary|development] [--version VERSION] [--output PATH] [--force|-f] [--no-experiments]
 
-Without --input, downloads the latest Phoenix build for this computer's platform and architecture.
+Without --input, downloads the latest Phoenix build for this computer's platform, architecture and selected channel.
 With --input, patches an already downloaded full.distro archive instead, which also works offline.
 --sha256 accepts a hex digest or an SRI hash (sha256-…) and verifies the input archive.
 --no-experiments skips the optional patch that enables Experiments in Settings.
@@ -144,8 +149,25 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
     const hostPlatforms: Record<string, string> = { darwin: "osx", win32: "win", linux: "linux" };
     const platform = values.platform ?? hostPlatforms[process.platform];
     const arch = values.architecture;
-    if (!isPlatform(platform) || !isArchitecture(arch)) {
-        throw new Error("Choose --platform linux|osx|win and --architecture x64|arm64.");
+    const selectedVersion = values.version ? desktopBuildForVersion(values.version) : undefined;
+    const channel = selectedVersion?.channel ?? values.channel ?? "canary";
+    if (values.channel && !isChannel(values.channel)) {
+        throw new Error("Choose --channel stable|ptb|canary|development.");
+    }
+    if (selectedVersion && values.channel && selectedVersion.channel !== values.channel) {
+        throw new Error(`--version ${values.version} belongs to the ${selectedVersion.channel} branch.`);
+    }
+    if (!isPlatform(platform) || !isArchitecture(arch) || !isChannel(channel)) {
+        throw new Error(
+            "Choose --platform linux|osx|win, --architecture x64|arm64 and --channel stable|ptb|canary|development."
+        );
+    }
+    const version =
+        selectedVersion?.version ??
+        desktopBuildOptions(platform, arch).find(build => build.channel === channel && build.latest)?.version ??
+        desktopBuildOptions(platform, arch).find(build => build.channel === channel)?.version;
+    if (!version) {
+        throw new Error(`No Phoenix desktop version is available for the ${channel} branch.`);
     }
 
     if (values.input === "") {
@@ -169,8 +191,8 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
         if (input) {
             output = `discord-phoenix-${platform}-${arch}`;
         } else {
-            progress.message(`Looking up the latest Phoenix desktop build for ${platform} ${arch}…`);
-            desktopPackage = await getDesktopPackage(platform, arch);
+            progress.message(`Looking up the latest ${channel} Phoenix desktop build for ${platform} ${arch}…`);
+            desktopPackage = await getDesktopPackage(platform, arch, channel, version);
             output = basename(desktopPackage.filename, ".zip");
         }
     }
@@ -181,11 +203,11 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
     progress.message(
         input
             ? `Patching the existing build for ${platform} ${arch}…`
-            : `Downloading the Phoenix desktop build for ${platform} ${arch}…`
+            : `Downloading the ${channel} Phoenix desktop build for ${platform} ${arch}…`
     );
     const { body, sha256, size } = input
         ? await openLocalArchive(input, expectedSha256)
-        : await downloadDesktopPackage(desktopPackage ?? (await getDesktopPackage(platform, arch)));
+        : await downloadDesktopPackage(desktopPackage ?? (await getDesktopPackage(platform, arch, channel, version)));
 
     const directory = await mkdtemp(join(tmpdir(), "discord-phoenix-"));
     try {
