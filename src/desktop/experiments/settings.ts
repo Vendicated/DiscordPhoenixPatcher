@@ -2,7 +2,7 @@ import { unwindFunctionLookup } from "../../native/elf.ts";
 import { type MappedSection, readNativeImage } from "../../native/image.ts";
 import { arm64References, x64References } from "../../native/references.ts";
 import { type Bytes, byteSequenceOffsets, utf8, view } from "../../shared/binary.ts";
-import { readArm64JumpTable, readArm64VisibilityDispatch } from "./arm64.ts";
+import { readArm64JumpTable, readArm64VisibilityDispatch, readArm64VisibilityPredicate } from "./arm64.ts";
 import { readX64JumpTable, readX64VisibilityDispatch } from "./x64.ts";
 
 const titles = ["DESKTOP_EXPERIMENTS", "Build Overrides", "Developer Options"];
@@ -201,9 +201,16 @@ export function patchExperimentSettings(bytes: Bytes) {
         }
     }
 
-    if (candidates.length !== 1) {
-        throw new Error("Could not uniquely identify the Phoenix Experiments settings visibility entry.");
+    if (candidates.length === 1) {
+        const [{ bytes: target, entrySize, offset, source }] = candidates;
+        target.copyWithin(offset, source, source + entrySize);
+        return;
     }
-    const [{ bytes: target, entrySize, offset, source }] = candidates;
-    target.copyWithin(offset, source, source + entrySize);
+
+    const predicate = arm64 ? readArm64VisibilityPredicate(code, panels, findRange) : undefined;
+    if (predicate) {
+        view(code.bytes).setUint32(predicate.offset, predicate.word, true);
+        return;
+    }
+    throw new Error("Could not uniquely identify the Phoenix Experiments settings visibility entry.");
 }

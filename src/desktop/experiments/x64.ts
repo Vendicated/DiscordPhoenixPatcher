@@ -61,27 +61,32 @@ export function readX64VisibilityDispatch(code: MappedSection, offset: number) {
         return;
     }
 
-    // MOV AL, 1; LEA index, [panel - first]; CMP index, limit; JA default
+    // LEA index, [panel - first]; CMP index, limit; JA default
     const { bytes } = code;
-    const compare = offset - 5;
-    const index = table.index & 7;
-    const extendedIndex = Number(table.index >= 8);
-    const lea = compare - 3 - extendedIndex * 2;
-    const start = lea - 2;
-    const operand = bytes[lea + extendedIndex + 1];
-    const displacement = bytes[lea + extendedIndex + 2];
-    const firstPanel = -((displacement << 24) >> 24);
-    const limit = bytes[compare + 2];
+    const jump = offset - 2;
+    if (jump < 8 || bytes[jump] !== 0x77 || bytes[jump - 3] !== 0x83) {
+        return;
+    }
+
+    const limit = bytes[jump - 1];
+    const operand = bytes[jump - 2];
+    const compareRex = (bytes[jump - 4] & 0xf8) === 0x40;
+    const index = (operand & 7) | (compareRex && bytes[jump - 4] & 1 ? 8 : 0);
+
+    const leaEnd = compareRex ? jump - 4 : jump - 3;
+    const leaRex = (bytes[leaEnd - 4] & 0xf8) === 0x40;
+    const start = leaRex ? leaEnd - 4 : leaEnd - 3;
+    const leaOperand = bytes[start + (leaRex ? 1 : 0) + 1];
+    const destination = (leaOperand >> 3) & 7;
+    const firstPanel = -((bytes[leaEnd - 1] << 24) >> 24);
     if (
         start < 0 ||
-        !matches(bytes, start, 0xb0, 0x01) ||
-        (extendedIndex && (bytes[lea] !== 0x44 || bytes[compare - 1] !== 0x41)) ||
-        !matches(bytes, lea + extendedIndex, 0x8d) ||
-        (operand & 0xf8) !== (0x40 | (index << 3)) ||
-        (operand & 7) === 4 ||
+        bytes[start + (leaRex ? 1 : 0)] !== 0x8d ||
+        operand >> 6 !== 3 ||
+        leaOperand >> 6 !== 1 ||
+        (leaRex && bytes[start] & 4 ? destination + 8 : destination) !== index ||
         firstPanel < 0 ||
-        limit > 0x7f ||
-        !matches(bytes, compare, 0x83, 0xf8 | index, limit, 0x77)
+        limit > 0x7f
     ) {
         return;
     }
@@ -91,15 +96,13 @@ export function readX64VisibilityDispatch(code: MappedSection, offset: number) {
         start,
         firstPanel,
         count: limit + 1,
-        visibleTarget: (range: { start: number }) => (target: number) => x64ReturnsTrue(code, target, range.start)
+        visibleTarget: () => (target: number) => x64ReturnsTrue(code, target)
     };
 }
 
-function x64ReturnsTrue(code: MappedSection, target: number, functionStart: number) {
-    const { address, bytes } = code;
-    const offset = target - address;
+function x64ReturnsTrue(code: MappedSection, target: number) {
+    const offset = target - code.address;
     return (
-        bytes[offset] === 0xc3 ||
-        (matches(bytes, functionStart - address, 0x55, 0x48, 0x89, 0xe5) && matches(bytes, offset, 0x5d, 0xc3))
+        matches(code.bytes, offset, 0xb0, 0x01, 0xc3) || matches(code.bytes, offset, 0xb8, 0x01, 0x00, 0x00, 0x00, 0xc3)
     );
 }
