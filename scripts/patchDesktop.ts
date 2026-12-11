@@ -10,6 +10,7 @@ import { createBrotliDecompress } from "node:zlib";
 import { desktopFiles, type DesktopPatchOptions, desktopZip } from "../src/desktop/archive.ts";
 import {
     type architectures,
+    type channels,
     downloadDesktopPackage,
     desktopBuildForVersion,
     desktopBuildOptions,
@@ -29,11 +30,12 @@ async function extractDesktop(
     tar: Blob,
     platform: keyof typeof platforms,
     arch: keyof typeof architectures,
+    channel: keyof typeof channels,
     directory: string,
     options: DesktopPatchOptions
 ) {
     const total = tar.size;
-    for await (const { name, file, permissions, start } of desktopFiles(tar, platform, arch, options)) {
+    for await (const { name, file, permissions, start } of desktopFiles(tar, platform, arch, channel, options)) {
         const parts = name.split("/");
         if (process.platform === "win32" && parts.some(part => /[ .]$/.test(part))) {
             throw new Error(`Invalid Windows file path: ${name}`);
@@ -53,6 +55,7 @@ async function writeDesktopDirectory(
     tar: Blob,
     platform: keyof typeof platforms,
     arch: keyof typeof architectures,
+    channel: keyof typeof channels,
     destination: string,
     force: boolean,
     options: DesktopPatchOptions
@@ -62,7 +65,7 @@ async function writeDesktopDirectory(
     const backup = join(stagingDirectory, "previous");
     let keepBackup = false;
     try {
-        await extractDesktop(tar, platform, arch, staging, options);
+        await extractDesktop(tar, platform, arch, channel, staging, options);
         const replacing = checkOutput(destination, force, "directory");
         if (replacing) {
             await rename(destination, backup);
@@ -245,13 +248,13 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
         };
         if (zip) {
             progress.message("Patching and compressing the app…");
-            const archive = await desktopZip(tar, platform, arch, options);
+            const archive = await desktopZip(tar, platform, arch, channel, options);
             const writeStatus = "Writing the ZIP";
             progress.message(writeStatus);
             await writeArchive(archive, destination, values.force, writeStatus, progress.update);
         } else {
             progress.message("Patching and extracting the app…");
-            await writeDesktopDirectory(tar, platform, arch, destination, values.force, options);
+            await writeDesktopDirectory(tar, platform, arch, channel, destination, values.force, options);
         }
         progress.update({ status: "Desktop patch complete", completed: 1, total: 1 });
         progress.finish();

@@ -34,7 +34,7 @@ self.onmessage = async ({ data }: MessageEvent<DesktopRequest>) => {
         if (!response.body) {
             throw new Error("Missing desktop download body.");
         }
-        const zip = await desktopZip(response.body, data.platform, data.arch, {
+        const zip = await desktopZip(response.body, data.platform, data.arch, data.channel, {
             compress: false,
             experiments: data.experiments,
             onProgress: ({ status }) => {
