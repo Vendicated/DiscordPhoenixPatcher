@@ -23,6 +23,32 @@ function instructions(code: MappedSection) {
     return (offset: number) => data.getUint32(offset, true);
 }
 
+function isBranch(instruction: number) {
+    return (
+        is(instruction, 0xfc000000, 0x14000000) ||
+        is(instruction, 0xff000010, 0x54000000) ||
+        is(instruction, 0x7e000000, 0x34000000) ||
+        is(instruction, 0x7e000000, 0x36000000) ||
+        is(instruction, 0xfffffc1f, 0xd61f0000) ||
+        instruction === 0xd65f03c0
+    );
+}
+
+function branchTarget(offset: number, instruction: number) {
+    if (is(instruction, 0xfc000000, 0x14000000)) {
+        return offset + ((instruction << 6) >> 6) * 4;
+    }
+    if (is(instruction, 0xff000010, 0x54000000)) {
+        return offset + ((instruction << 8) >> 13) * 4;
+    }
+    if (is(instruction, 0x7e000000, 0x34000000)) {
+        return offset + ((instruction << 8) >> 13) * 4;
+    }
+    if (is(instruction, 0x7e000000, 0x36000000)) {
+        return offset + ((instruction << 13) >> 18) * 4;
+    }
+}
+
 export function readArm64JumpTable(code: MappedSection, offset: number) {
     const read = instructions(code);
     if (offset > code.bytes.length - 32 || !is(read(offset), 0x9f000000, 0x90000000)) {
@@ -172,4 +198,92 @@ function arm64VisibleTarget(
             read(offset + 4) === 0xd65f03c0
         );
     };
+}
+
+// Newer builds compile the pane visibility match into a comparison chain instead of a jump table.
+// The Experiments arm shares a range check with the neighbouring panes, so it is forced visible.
+export function readArm64VisibilityPredicate(
+    code: MappedSection,
+    panels: number[],
+    findRange: (range: { start: number; end: number }) => { start: number; end: number }
+) {
+    const first = panels[0];
+    if (panels.length < 2 || !panels.every((panel, index) => panel === first + index)) {
+        return;
+    }
+
+    const read = instructions(code);
+    const candidates: { offset: number; word: number }[] = [];
+    for (let offset = 0; offset < code.bytes.length - 8; offset += 4) {
+        // AND w0, result, #1; RET
+        const result = register(read(offset), 5);
+        if (!is(read(offset), 0x7fc0001f, 0x12000000 | (result << 5)) || read(offset + 4) !== 0xd65f03c0) {
+            continue;
+        }
+
+        let range: { start: number; end: number };
+        try {
+            range = findRange({ start: code.address + offset, end: code.address + offset + 8 });
+        } catch {
+            continue;
+        }
+        const start = range.start - code.address;
+        const end = range.end - code.address;
+        if (start > offset || end < offset + 8 || end - start > 0x1000) {
+            continue;
+        }
+
+        const targets = new Set<number>();
+        for (let at = start; at < end; at += 4) {
+            const target = branchTarget(at, read(at));
+            if (target !== undefined) {
+                targets.add(target);
+            }
+        }
+
+        const visible = (at: number) =>
+            is(read(at), 0xffffffe0, 0x52800020 | result) &&
+            is(read(at + 4), 0xfc000000, 0x14000000) &&
+            branchTarget(at + 4, read(at + 4)) === offset;
+        const blocks = Array.from({ length: Math.max(0, (offset - start) / 4) }, (_, index) => start + index * 4);
+        if (blocks.filter(at => at + 8 <= offset && visible(at)).length !== 1) {
+            continue;
+        }
+
+        for (const at of blocks) {
+            const sub = read(at);
+            const index = register(sub);
+            // SUB index, panel, #first; CMP index, #count; B.HS default
+            if (
+                !is(sub, 0xffc003ff, 0x51000000 | (register(sub, 5) << 5) | index) ||
+                immediate(sub) !== first ||
+                !is(read(at + 4), 0xffc003ff, 0x7100001f | (index << 5)) ||
+                immediate(read(at + 4)) !== panels.length ||
+                !is(read(at + 8), 0xff00001f, 0x54000002)
+            ) {
+                continue;
+            }
+
+            // The arm falls through to a jump that reaches the shared return.
+            const arm = at + 12;
+            const jump = arm + 4;
+            if (arm + 12 > offset || isBranch(read(arm)) || !is(read(jump), 0xfc000000, 0x14000000)) {
+                continue;
+            }
+            let destination = branchTarget(jump, read(jump));
+            for (let hop = 0; hop < 3 && destination !== undefined && destination !== offset; hop++) {
+                if (destination < 0 || destination > code.bytes.length - 8) {
+                    destination = undefined;
+                    break;
+                }
+                destination = branchTarget(destination, read(destination));
+            }
+            if (destination !== offset || targets.has(arm) || targets.has(jump)) {
+                continue;
+            }
+            candidates.push({ offset: arm, word: 0x52800020 | result });
+        }
+    }
+
+    return candidates.length === 1 ? candidates[0] : undefined;
 }
