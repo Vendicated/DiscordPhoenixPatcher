@@ -238,5 +238,12 @@
     "channel": "beta",
     "versionCode": 358113,
     "sizeMb": 236.8
+  },
+  {
+    "version": "359.11",
+    "channel": "alpha",
+    "versionCode": 359211,
+    "releasedAt": "2026-12-11",
+    "sizeMb": 225.3
   }
 ]
