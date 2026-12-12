@@ -10,6 +10,7 @@
         "patch-desktop": "node scripts/patchDesktop.ts",
         "patch-apk": "node scripts/patchAndroid.ts",
         "patch-experiments": "node scripts/patchExperimentSettings.ts",
+        "update-releases": "node scripts/updateReleases.mjs",
         "deploy": "pnpm build && wrangler deploy",
         "generate-types": "wrangler types",
         "test": "pnpm check && pnpm fmt:check",

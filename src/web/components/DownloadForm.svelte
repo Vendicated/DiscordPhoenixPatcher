@@ -3,7 +3,7 @@
 
     import { defaultPackage, validatePackage } from "../../android/manifest.ts";
     import { generateKey } from "../../android/sign.ts";
-    import { architectures, densities, languages } from "../../android/splits.ts";
+    import { androidBuildOptions, androidChannels, architectures, densities } from "../../android/splits.ts";
     import type { Progress } from "../../shared/progress.ts";
     import { detectAndroidArchitecture } from "../browser/architecture.ts";
     import { saveDownload } from "../browser/saveDownload.ts";
@@ -15,7 +15,10 @@
     let architecture = $state("arm64_v8a");
     let architectureEdited = false;
     let density = $state("xxhdpi");
-    let language = $state("en");
+    let channel = $state<keyof typeof androidChannels>("alpha");
+    let version = $state(0);
+    const builds = androidBuildOptions();
+    const availableVersions = $derived(builds.filter(build => build.channel === channel));
     let packageName = $state(defaultPackage);
     let downloads = $state<SplitProgress[]>([]);
     let progress = $state<Progress>();
@@ -116,7 +119,7 @@
                 error = event.message || "The build worker stopped.";
                 finish();
             };
-            worker.postMessage({ architecture, density, language, packageName, key } satisfies BuildRequest);
+            worker.postMessage({ architecture, density, packageName, version, key } satisfies BuildRequest);
         } catch (cause) {
             error = cause instanceof Error ? cause.message : "Could not start the build.";
             finish();
@@ -137,21 +140,23 @@
 
     onMount(async () => {
         usingLocalKey = readLocalKey() !== null;
-        for (const locale of navigator.languages) {
-            const code = locale.split("-")[0].toLowerCase();
-            if (Object.hasOwn(languages, code)) {
-                language = code;
-                break;
-            }
-        }
-
         density = window.devicePixelRatio * 160 < 360 ? "hdpi" : "xxhdpi";
+
+        version = availableVersions[0]?.versionCode ?? 0;
 
         const detected = await detectAndroidArchitecture(navigator);
         if (detected && !architectureEdited && !busy) {
             architecture = detected;
         }
     });
+
+    function selectChannel() {
+        version = availableVersions[0]?.versionCode ?? 0;
+    }
+
+    function selectVersion() {
+        channel = builds.find(build => build.versionCode === version)?.channel ?? channel;
+    }
 </script>
 
 <svelte:window onstorage={updateSigningStatus} />
@@ -175,10 +180,20 @@
             </select>
         </label>
         <label>
-            Language
-            <select name="language" bind:value={language}>
-                {#each Object.entries(languages) as [value, label]}
+            Branch
+            <select name="channel" bind:value={channel} onchange={selectChannel} disabled={busy}>
+                {#each Object.entries(androidChannels) as [value, label]}
                     <option {value}>{label}</option>
+                {/each}
+            </select>
+        </label>
+        <label>
+            Android version
+            <select name="version" bind:value={version} onchange={selectVersion} disabled={busy || !version}>
+                {#each availableVersions as build}
+                    <option value={build.versionCode}>
+                        {build.version} - {build.versionCode}
+                    </option>
                 {/each}
             </select>
         </label>
@@ -208,7 +223,7 @@
             </button>
         {/if}
     </DetailsCard>
-    <button type="submit" disabled={busy || generatingKey}>Build and download APK</button>
+    <button type="submit" disabled={busy || generatingKey || !version}>Build and download APK</button>
     {#if downloads.length}
         <div class="downloads">
             {#each downloads as file (file.split)}

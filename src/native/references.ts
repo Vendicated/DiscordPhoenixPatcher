@@ -62,5 +62,24 @@ export function* x64References({ address, bytes }: MappedSection, slots: Set<num
                 yield { start: pc, end: pc + 7, target };
             }
         }
+
+        for (
+            let index = bytes.indexOf(0x0f, 1);
+            index >= 0 && index <= bytes.length - 7;
+            index = bytes.indexOf(0x0f, index + 1)
+        ) {
+            if (bytes[index + 1] !== 0x45 || (bytes[index + 2] & 0xc7) !== 5) {
+                continue;
+            }
+            const prefix = bytes[index - 1];
+            if (prefix !== 0x48 && prefix !== 0x4c) {
+                continue;
+            }
+            const pc = address + index - 1;
+            const target = pc + 7 + code.getInt32(index + 3, true);
+            if (slots.has(target)) {
+                yield { start: pc, end: pc + 7, target };
+            }
+        }
     }
 }

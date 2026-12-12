@@ -207,6 +207,10 @@ export function patchPhoenixHost(bytes: Bytes, abi: string) {
 
     const evaluators = new Set<number>();
     let present = false;
+    const references =
+        abi === "armeabi-v7a"
+            ? (code: MappedSection, slots: Set<number>) => thumbReferences(code, slots, image.section(".got"))
+            : patch.references;
     for (const experiment of experiments) {
         let slots: Set<number>;
         try {
@@ -219,7 +223,7 @@ export function patchPhoenixHost(bytes: Bytes, abi: string) {
             throw error;
         }
         present = true;
-        for (const reference of patch.references(code, slots)) {
+        for (const reference of references(code, slots)) {
             evaluators.add(findFunction(reference, patch.returnTrue.length));
         }
     }

@@ -1,14 +1,14 @@
 import rpcDexUrl from "../../../rpc-cache/classes.dex?url";
 import { buildApk } from "../../android/build.ts";
-import { latestAlpha, selectedSplits } from "../../android/splits.ts";
+import { selectedSplits } from "../../android/splits.ts";
 import type { Progress } from "../../shared/progress.ts";
 import sharedKey from "./browser-signing-key.json";
 
 export interface BuildRequest {
     architecture: string;
     density: string;
-    language: string;
     packageName: string;
+    version: number;
     key?: JsonWebKey;
 }
 
@@ -122,8 +122,8 @@ async function downloadApk(version: number, split: string): Promise<Blob> {
 
 self.onmessage = async ({ data }: MessageEvent<BuildRequest>) => {
     try {
-        const { architecture, density, language, packageName, key = sharedKey } = data;
-        const version = await latestAlpha();
+        const { architecture, density, packageName, version, key = sharedKey } = data;
+        const language = "en";
         const splits = selectedSplits(architecture, density, language);
         notify({ downloads: splits.map(split => ({ split, loaded: 0, done: false })) });
         const files = await Promise.all(splits.map(split => downloadApk(version, split)));

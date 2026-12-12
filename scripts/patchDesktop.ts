@@ -10,9 +10,13 @@ import { createBrotliDecompress } from "node:zlib";
 import { desktopFiles, type DesktopPatchOptions, desktopZip } from "../src/desktop/archive.ts";
 import {
     type architectures,
+    type channels,
     downloadDesktopPackage,
+    desktopBuildForVersion,
+    desktopBuildOptions,
     getDesktopPackage,
     isArchitecture,
+    isChannel,
     isPlatform,
     type platforms
 } from "../src/desktop/download.ts";
@@ -22,15 +26,36 @@ import { createProgressDisplay, trackBytes } from "./lib/progress.ts";
 
 const progress = createProgressDisplay();
 
+function isRetryableRenameError(error: unknown): error is NodeJS.ErrnoException {
+    return error instanceof Error && "code" in error && (error.code === "EPERM" || error.code === "EBUSY");
+}
+
+async function renameWithRetry(source: string, destination: string) {
+    const retries = 5;
+    const retryDelay = 100;
+    for (let attempt = 0; ; attempt++) {
+        try {
+            await rename(source, destination);
+            return;
+        } catch (error) {
+            if (attempt === retries || !isRetryableRenameError(error)) {
+                throw error;
+            }
+            await new Promise(resolve => setTimeout(resolve, retryDelay * (attempt + 1)));
+        }
+    }
+}
+
 async function extractDesktop(
     tar: Blob,
     platform: keyof typeof platforms,
     arch: keyof typeof architectures,
+    channel: keyof typeof channels,
     directory: string,
     options: DesktopPatchOptions
 ) {
     const total = tar.size;
-    for await (const { name, file, permissions, start } of desktopFiles(tar, platform, arch, options)) {
+    for await (const { name, file, permissions, start } of desktopFiles(tar, platform, arch, channel, options)) {
         const parts = name.split("/");
         if (process.platform === "win32" && parts.some(part => /[ .]$/.test(part))) {
             throw new Error(`Invalid Windows file path: ${name}`);
@@ -50,6 +75,7 @@ async function writeDesktopDirectory(
     tar: Blob,
     platform: keyof typeof platforms,
     arch: keyof typeof architectures,
+    channel: keyof typeof channels,
     destination: string,
     force: boolean,
     options: DesktopPatchOptions
@@ -59,17 +85,17 @@ async function writeDesktopDirectory(
     const backup = join(stagingDirectory, "previous");
     let keepBackup = false;
     try {
-        await extractDesktop(tar, platform, arch, staging, options);
+        await extractDesktop(tar, platform, arch, channel, staging, options);
         const replacing = checkOutput(destination, force, "directory");
         if (replacing) {
-            await rename(destination, backup);
+            await renameWithRetry(destination, backup);
         }
         try {
-            await rename(staging, destination);
+            await renameWithRetry(staging, destination);
         } catch (error) {
             if (replacing) {
                 try {
-                    await rename(backup, destination);
+                    await renameWithRetry(backup, destination);
                 } catch (restoreError) {
                     keepBackup = true;
                     throw new Error(`Could not replace or restore ${destination}. Previous output is at ${backup}.`, {
@@ -81,7 +107,7 @@ async function writeDesktopDirectory(
         }
     } finally {
         if (!keepBackup) {
-            await rm(stagingDirectory, { recursive: true, force: true });
+            await rm(stagingDirectory, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
         }
     }
 }
@@ -119,6 +145,8 @@ async function main() {
         options: {
             platform: { type: "string" },
             architecture: { type: "string", default: process.arch },
+            channel: { type: "string" },
+            version: { type: "string" },
             input: { type: "string" },
             sha256: { type: "string" },
             output: { type: "string" },
@@ -130,9 +158,9 @@ async function main() {
     if (values.help) {
         console.log(
             `
-Usage: pnpm patch-desktop [--input FILE.distro] [--sha256 HASH] [--platform linux|osx|win] [--architecture x64|arm64] [--output PATH] [--force|-f] [--no-experiments]
+Usage: pnpm patch-desktop [--input FILE.distro] [--sha256 HASH] [--platform linux|osx|win] [--architecture x64|arm64] [--channel stable|ptb|canary|development] [--version VERSION] [--output PATH] [--force|-f] [--no-experiments]
 
-Without --input, downloads the latest Phoenix build for this computer's platform and architecture.
+Without --input, downloads the latest Phoenix build for this computer's platform, architecture and selected channel.
 With --input, patches an already downloaded full.distro archive instead, which also works offline.
 --sha256 accepts a hex digest or an SRI hash (sha256-…) and verifies the input archive.
 --no-experiments skips the optional patch that enables Experiments in Settings.
@@ -144,8 +172,25 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
     const hostPlatforms: Record<string, string> = { darwin: "osx", win32: "win", linux: "linux" };
     const platform = values.platform ?? hostPlatforms[process.platform];
     const arch = values.architecture;
-    if (!isPlatform(platform) || !isArchitecture(arch)) {
-        throw new Error("Choose --platform linux|osx|win and --architecture x64|arm64.");
+    const selectedVersion = values.version ? desktopBuildForVersion(values.version) : undefined;
+    const channel = selectedVersion?.channel ?? values.channel ?? "canary";
+    if (values.channel && !isChannel(values.channel)) {
+        throw new Error("Choose --channel stable|ptb|canary|development.");
+    }
+    if (selectedVersion && values.channel && selectedVersion.channel !== values.channel) {
+        throw new Error(`--version ${values.version} belongs to the ${selectedVersion.channel} branch.`);
+    }
+    if (!isPlatform(platform) || !isArchitecture(arch) || !isChannel(channel)) {
+        throw new Error(
+            "Choose --platform linux|osx|win, --architecture x64|arm64 and --channel stable|ptb|canary|development."
+        );
+    }
+    const version =
+        selectedVersion?.version ??
+        desktopBuildOptions(platform, arch).find(build => build.channel === channel && build.latest)?.version ??
+        desktopBuildOptions(platform, arch).find(build => build.channel === channel)?.version;
+    if (!version) {
+        throw new Error(`No Phoenix desktop version is available for the ${channel} branch.`);
     }
 
     if (values.input === "") {
@@ -169,8 +214,8 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
         if (input) {
             output = `discord-phoenix-${platform}-${arch}`;
         } else {
-            progress.message(`Looking up the latest Phoenix desktop build for ${platform} ${arch}…`);
-            desktopPackage = await getDesktopPackage(platform, arch);
+            progress.message(`Looking up the latest ${channel} Phoenix desktop build for ${platform} ${arch}…`);
+            desktopPackage = await getDesktopPackage(platform, arch, channel, version);
             output = basename(desktopPackage.filename, ".zip");
         }
     }
@@ -181,11 +226,11 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
     progress.message(
         input
             ? `Patching the existing build for ${platform} ${arch}…`
-            : `Downloading the Phoenix desktop build for ${platform} ${arch}…`
+            : `Downloading the ${channel} Phoenix desktop build for ${platform} ${arch}…`
     );
     const { body, sha256, size } = input
         ? await openLocalArchive(input, expectedSha256)
-        : await downloadDesktopPackage(desktopPackage ?? (await getDesktopPackage(platform, arch)));
+        : await downloadDesktopPackage(desktopPackage ?? (await getDesktopPackage(platform, arch, channel, version)));
 
     const directory = await mkdtemp(join(tmpdir(), "discord-phoenix-"));
     try {
@@ -223,13 +268,13 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
         };
         if (zip) {
             progress.message("Patching and compressing the app…");
-            const archive = await desktopZip(tar, platform, arch, options);
+            const archive = await desktopZip(tar, platform, arch, channel, options);
             const writeStatus = "Writing the ZIP";
             progress.message(writeStatus);
             await writeArchive(archive, destination, values.force, writeStatus, progress.update);
         } else {
             progress.message("Patching and extracting the app…");
-            await writeDesktopDirectory(tar, platform, arch, destination, values.force, options);
+            await writeDesktopDirectory(tar, platform, arch, channel, destination, values.force, options);
         }
         progress.update({ status: "Desktop patch complete", completed: 1, total: 1 });
         progress.finish();
@@ -238,7 +283,7 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
         }
         console.log(output);
     } finally {
-        await rm(directory, { recursive: true, force: true });
+        await rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     }
 }
 

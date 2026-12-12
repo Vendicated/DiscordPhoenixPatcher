@@ -1,0 +1,249 @@
+[
+  {
+    "version": "356.6",
+    "channel": "alpha",
+    "versionCode": 356206,
+    "sizeMb": 264.4
+  },
+  {
+    "version": "356.7",
+    "channel": "alpha",
+    "versionCode": 356207,
+    "sizeMb": 259.1
+  },
+  {
+    "version": "357.0",
+    "channel": "alpha",
+    "versionCode": 357200,
+    "sizeMb": 256.4
+  },
+  {
+    "version": "357.1",
+    "channel": "alpha",
+    "versionCode": 357201,
+    "sizeMb": 259.7
+  },
+  {
+    "version": "357.3",
+    "channel": "alpha",
+    "versionCode": 357203,
+    "sizeMb": 264.3
+  },
+  {
+    "version": "356.9",
+    "channel": "beta",
+    "versionCode": 356109,
+    "sizeMb": 256.4
+  },
+  {
+    "version": "357.4",
+    "channel": "alpha",
+    "versionCode": 357204,
+    "sizeMb": 265.1
+  },
+  {
+    "version": "357.5",
+    "channel": "alpha",
+    "versionCode": 357205,
+    "sizeMb": 265.7
+  },
+  {
+    "version": "356.12",
+    "channel": "beta",
+    "versionCode": 356112,
+    "sizeMb": 256.4
+  },
+  {
+    "version": "357.6",
+    "channel": "alpha",
+    "versionCode": 357206,
+    "sizeMb": 257.1
+  },
+  {
+    "version": "358.0",
+    "channel": "alpha",
+    "versionCode": 358200,
+    "sizeMb": 254.8
+  },
+  {
+    "version": "357.7",
+    "channel": "beta",
+    "versionCode": 357107,
+    "sizeMb": 254.8
+  },
+  {
+    "version": "356.11",
+    "channel": "stable",
+    "versionCode": 356011,
+    "sizeMb": 256.4
+  },
+  {
+    "version": "356.11",
+    "channel": "stable",
+    "versionCode": 356011,
+    "sizeMb": 256.4
+  },
+  {
+    "version": "357.8",
+    "channel": "beta",
+    "versionCode": 357108,
+    "sizeMb": 254.8
+  },
+  {
+    "version": "357.9",
+    "channel": "beta",
+    "versionCode": 357109,
+    "sizeMb": 242.3
+  },
+  {
+    "version": "358.1",
+    "channel": "alpha",
+    "versionCode": 358201,
+    "sizeMb": 242.5
+  },
+  {
+    "version": "358.2",
+    "channel": "alpha",
+    "versionCode": 358202,
+    "sizeMb": 242.5
+  },
+  {
+    "version": "358.3",
+    "channel": "alpha",
+    "versionCode": 358203,
+    "sizeMb": 241.8
+  },
+  {
+    "version": "358.4",
+    "channel": "alpha",
+    "versionCode": 358204,
+    "sizeMb": 243.7
+  },
+  {
+    "version": "357.11",
+    "channel": "beta",
+    "versionCode": 357111,
+    "sizeMb": 241.3
+  },
+  {
+    "version": "358.5",
+    "channel": "alpha",
+    "versionCode": 358205,
+    "sizeMb": 245.3
+  },
+  {
+    "version": "357.12",
+    "channel": "beta",
+    "versionCode": 357112,
+    "sizeMb": 241.3
+  },
+  {
+    "version": "358.6",
+    "channel": "alpha",
+    "versionCode": 358206,
+    "sizeMb": 249.4
+  },
+  {
+    "version": "357.14",
+    "channel": "beta",
+    "versionCode": 357114,
+    "sizeMb": 241.3
+  },
+  {
+    "version": "358.7",
+    "channel": "alpha",
+    "versionCode": 358207,
+    "sizeMb": 249.9
+  },
+  {
+    "version": "357.13",
+    "channel": "stable",
+    "versionCode": 357013,
+    "sizeMb": 241.3
+  },
+  {
+    "version": "359.0",
+    "channel": "alpha",
+    "versionCode": 359200,
+    "sizeMb": 252.4
+  },
+  {
+    "version": "359.1",
+    "channel": "alpha",
+    "versionCode": 359201,
+    "sizeMb": 248.6
+  },
+  {
+    "version": "359.3",
+    "channel": "alpha",
+    "versionCode": 359203,
+    "sizeMb": 249.1
+  },
+  {
+    "version": "359.4",
+    "channel": "alpha",
+    "versionCode": 359204,
+    "sizeMb": 249.1
+  },
+  {
+    "version": "358.10",
+    "channel": "beta",
+    "versionCode": 358110,
+    "sizeMb": 255.7
+  },
+  {
+    "version": "358.11",
+    "channel": "beta",
+    "versionCode": 358111,
+    "sizeMb": 236.8
+  },
+  {
+    "version": "359.6",
+    "channel": "alpha",
+    "versionCode": 359206,
+    "sizeMb": 228.3
+  },
+  {
+    "version": "359.7",
+    "channel": "alpha",
+    "versionCode": 359207,
+    "sizeMb": 225.1
+  },
+  {
+    "version": "358.12",
+    "channel": "beta",
+    "versionCode": 358112,
+    "sizeMb": 236.8
+  },
+  {
+    "version": "357.17",
+    "channel": "stable",
+    "versionCode": 357017,
+    "sizeMb": 241.3
+  },
+  {
+    "version": "359.8",
+    "channel": "alpha",
+    "versionCode": 359208,
+    "sizeMb": 215.7
+  },
+  {
+    "version": "359.9",
+    "channel": "alpha",
+    "versionCode": 359209,
+    "sizeMb": 222.8
+  },
+  {
+    "version": "358.13",
+    "channel": "beta",
+    "versionCode": 358113,
+    "sizeMb": 236.8
+  },
+  {
+    "version": "359.11",
+    "channel": "alpha",
+    "versionCode": 359211,
+    "releasedAt": "2026-12-11",
+    "sizeMb": 225.3
+  }
+]

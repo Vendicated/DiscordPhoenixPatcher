@@ -2,13 +2,33 @@ import { patchPhoenixHost } from "../native/host.ts";
 import { type Bytes, text } from "../shared/binary.ts";
 import type { Progress } from "../shared/progress.ts";
 import { compressFile, type Entry, pack, storeFile } from "../shared/zip.ts";
-import type { architectures, platforms } from "./download.ts";
+import type { architectures, channels, platforms } from "./download.ts";
 import { patchExperimentSettings } from "./experiments/settings.ts";
 
 const executables = {
-    linux: ["bin/DiscordDevelopment", "bin/discord-phoenix"],
-    osx: ["Discord Development.app/Contents/MacOS/Discord Development", "Discord Phoenix.app/Contents/MacOS/Discord"],
-    win: ["DiscordDevelopment.exe", "Discord.exe"]
+    stable: {
+        linux: ["bin/Discord", "bin/discord-phoenix"],
+        osx: ["Discord.app/Contents/MacOS/Discord", "Discord Phoenix.app/Contents/MacOS/Discord"],
+        win: ["Discord.exe"]
+    },
+    ptb: {
+        linux: ["bin/DiscordPTB", "bin/discord-phoenix"],
+        osx: ["DiscordPTB.app/Contents/MacOS/DiscordPTB", "Discord Phoenix.app/Contents/MacOS/Discord"],
+        win: ["DiscordPTB.exe"]
+    },
+    canary: {
+        linux: ["bin/DiscordCanary", "bin/discord-phoenix"],
+        osx: ["DiscordCanary.app/Contents/MacOS/DiscordCanary", "Discord Phoenix.app/Contents/MacOS/Discord"],
+        win: ["DiscordCanary.exe"]
+    },
+    development: {
+        linux: ["bin/DiscordDevelopment", "bin/discord-phoenix"],
+        osx: [
+            "Discord Development.app/Contents/MacOS/Discord Development",
+            "Discord Phoenix.app/Contents/MacOS/Discord"
+        ],
+        win: ["DiscordDevelopment.exe", "Discord.exe"]
+    }
 };
 
 const hostAbi = {
@@ -99,9 +119,10 @@ export async function* desktopFiles(
     tar: Blob | ReadableStream<Bytes>,
     platform: keyof typeof platforms,
     arch: keyof typeof architectures,
+    channel: keyof typeof channels,
     { experiments = true, onProgress, onWarning }: DesktopPatchOptions = {}
 ) {
-    const executablePaths = executables[platform];
+    const executablePaths = executables[channel][platform];
     const names = new Set<string>();
     const total = tar instanceof Blob ? tar.size : 0;
     const reader = (tar instanceof Blob ? tar.stream() : tar).getReader();
@@ -197,12 +218,13 @@ export async function desktopZip(
     tar: Blob | ReadableStream<Bytes>,
     platform: keyof typeof platforms,
     arch: keyof typeof architectures,
+    channel: keyof typeof channels,
     { compress = true, ...options }: DesktopPatchOptions & { compress?: boolean } = {}
 ) {
     const { onProgress } = options;
     const entries: Entry[] = [];
     const total = tar instanceof Blob ? tar.size : 0;
-    for await (const { name, file, permissions, start } of desktopFiles(tar, platform, arch, options)) {
+    for await (const { name, file, permissions, start } of desktopFiles(tar, platform, arch, channel, options)) {
         const status = compress ? `Compressing ${name}` : `Adding ${name} to the ZIP`;
         onProgress?.({ status, completed: start, total });
         const unixMode = 0o100000 | permissions;
