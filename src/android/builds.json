@@ -259,5 +259,12 @@
     "versionCode": 359212,
     "releasedAt": "2026-12-12",
     "sizeMb": 224.7
+  },
+  {
+    "version": "360.0",
+    "channel": "alpha",
+    "versionCode": 360200,
+    "releasedAt": "2026-12-13",
+    "sizeMb": 224.7
   }
 ]
