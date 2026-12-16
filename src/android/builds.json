@@ -266,5 +266,26 @@
     "versionCode": 360200,
     "releasedAt": "2026-12-13",
     "sizeMb": 224.7
+  },
+  {
+    "version": "360.2",
+    "channel": "alpha",
+    "versionCode": 360202,
+    "releasedAt": "2026-12-15",
+    "sizeMb": 242.5
+  },
+  {
+    "version": "359.13",
+    "channel": "beta",
+    "versionCode": 359113,
+    "releasedAt": "2026-12-13",
+    "sizeMb": 224.7
+  },
+  {
+    "version": "358.15",
+    "channel": "stable",
+    "versionCode": 358015,
+    "releasedAt": "2026-12-14",
+    "sizeMb": 236.8
   }
 ]
