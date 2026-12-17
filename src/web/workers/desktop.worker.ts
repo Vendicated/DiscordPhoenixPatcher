@@ -1,5 +1,6 @@
 import { desktopZip } from "../../desktop/archive.ts";
-import type { platforms, architectures } from "../../desktop/download.ts";
+import linuxIconUrl from "../../desktop/assets/com.discord.libdiscord.png?url";
+import type { architectures, platforms } from "../../desktop/download.ts";
 
 export interface DesktopRequest {
     platform: keyof typeof platforms;
@@ -27,9 +28,12 @@ self.onmessage = async ({ data }: MessageEvent<DesktopRequest>) => {
         if (!response.body) {
             throw new Error("Missing desktop download body.");
         }
+        const linuxIcon =
+            data.platform === "linux" ? new Uint8Array(await (await fetch(linuxIconUrl)).arrayBuffer()) : undefined;
         const zip = await desktopZip(response.body, data.platform, data.arch, {
             compress: false,
             experiments: data.experiments,
+            linuxIcon,
             onProgress: ({ status }) => {
                 self.postMessage({ status } satisfies DesktopMessage);
             },

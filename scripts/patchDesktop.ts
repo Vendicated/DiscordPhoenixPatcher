@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { createWriteStream, openAsBlob } from "node:fs";
-import { chmod, mkdir, mkdtemp, rename, rm, stat } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, readFile, rename, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
@@ -21,6 +21,9 @@ import { checkOutput } from "./lib/output.ts";
 import { createProgressDisplay, trackBytes } from "./lib/progress.ts";
 
 const progress = createProgressDisplay();
+const linuxIcon = new Uint8Array(
+    await readFile(new URL("../src/desktop/assets/com.discord.libdiscord.png", import.meta.url))
+);
 
 async function extractDesktop(
     tar: Blob,
@@ -216,6 +219,7 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
         const tar = await openAsBlob(tarPath);
         const options: DesktopPatchOptions = {
             experiments: !values["no-experiments"],
+            linuxIcon,
             onProgress: progress.update,
             onWarning(message) {
                 progress.clear();
