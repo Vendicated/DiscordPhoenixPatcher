@@ -11,11 +11,27 @@ type Elf = Pick<ReturnType<typeof readElf>, "is64Bit" | "dataSegments" | "reloca
 
 // The gate moved from a shared experiment to a platform-specific one in 2.0.101024,
 // so every experiment present in the host is patched.
-const experiments = ["2026-11-phoenix-app-access", "2026-12-phoenix-app-access-desktop"];
+const experiments = [
+    "2026-11-phoenix-app-access",
+    "2026-12-phoenix-app-access",
+    "2026-12-phoenix-app-access-desktop",
+    "2027-01-phoenix-app-access",
+    "2027-01-phoenix-app-access-desktop",
+    "2027-02-phoenix-app-access",
+    "2027-02-phoenix-app-access-desktop",
+    "2027-03-phoenix-app-access",
+    "2027-03-phoenix-app-access-desktop"
+];
 
 export class MissingPhoenixHostExperimentError extends Error {
-    constructor() {
-        super(`Missing Phoenix host experiment ${experiments.join(" or ")}.`);
+    constructor(message = `Missing Phoenix host experiment ${experiments.join(" or ")}.`) {
+        super(message);
+    }
+}
+
+export class MissingPhoenixHostTableError extends MissingPhoenixHostExperimentError {
+    constructor(experiment: string) {
+        super(`Missing Phoenix host table for experiment ${experiment}.`);
     }
 }
 
@@ -39,22 +55,30 @@ function experimentSlots(
     const slots = new Set<number>();
     const segments = elf.dataSegments.map(segment => ({ address: segment.address, data: view(segment.bytes) }));
 
-    function hasExperimentLength(data: DataView, offset: number) {
+    function hasLength(data: DataView, offset: number, length: number) {
         return (
-            data.getUint32(offset + width, true) === name.length &&
+            data.getUint32(offset + width, true) === length &&
             (!elf.is64Bit || data.getUint32(offset + width + 4, true) === 0)
         );
+    }
+
+    function hasSmallLength(data: DataView, offset: number) {
+        const length = data.getUint32(offset + width, true);
+        return length > 0 && length <= 256 && (!elf.is64Bit || data.getUint32(offset + width + 4, true) === 0);
+    }
+
+    function readPointer(data: DataView, offset: number) {
+        const value = elf.is64Bit ? data.getBigUint64(offset, true) : BigInt(data.getUint32(offset, true));
+        return elf.decodePointer ? elf.decodePointer(value) : Number(value);
     }
 
     for (const { address, data } of segments) {
         const alignment = (width - (address % width)) % width;
         for (let offset = alignment; offset <= data.byteLength - 2 * width; offset += width) {
-            if (!hasExperimentLength(data, offset)) {
+            if (!hasLength(data, offset, name.length)) {
                 continue;
             }
-            const value = elf.is64Bit ? data.getBigUint64(offset, true) : BigInt(data.getUint32(offset, true));
-            const pointer = elf.decodePointer ? elf.decodePointer(value) : Number(value);
-            if (strings.has(pointer)) {
+            if (strings.has(readPointer(data, offset))) {
                 slots.add(address + offset);
             }
         }
@@ -71,7 +95,7 @@ function experimentSlots(
                 return (
                     offset >= 0 &&
                     offset <= segment.data.byteLength - 2 * width &&
-                    hasExperimentLength(segment.data, offset)
+                    hasLength(segment.data, offset, name.length)
                 );
             });
             if (mapped) {
@@ -81,7 +105,60 @@ function experimentSlots(
     }
 
     if (!slots.size) {
-        throw new Error(`Missing Phoenix host table for experiment ${experiment}.`);
+        throw new MissingPhoenixHostTableError(experiment);
+    }
+
+    // Experiment definitions may place slice fields (such as treatment values) before the name slice.
+    const imageEnd = Math.max(
+        rodata.address + rodata.bytes.length,
+        ...segments.map(segment => segment.address + segment.data.byteLength)
+    );
+    const isDataPointer = (pointer: number) => pointer >= rodata.address && pointer < imageEnd;
+    const precedingCandidates = new Set<number>();
+    const precedingChains: { address: number; inline: boolean }[][] = [];
+    for (const slot of slots) {
+        const segment = segments.find(
+            segment => slot >= segment.address && slot < segment.address + segment.data.byteLength
+        );
+        if (!segment) {
+            continue;
+        }
+        const offset = slot - segment.address;
+        const chain: { address: number; inline: boolean }[] = [];
+        for (let step = 1; step <= 2; step++) {
+            const prev = offset - step * 2 * width;
+            if (prev < 0 || !hasSmallLength(segment.data, prev)) {
+                break;
+            }
+            const address = segment.address + prev;
+            const inline = isDataPointer(readPointer(segment.data, prev));
+            if (!inline && relativeType === undefined) {
+                break;
+            }
+            chain.push({ address, inline });
+            if (!inline) {
+                precedingCandidates.add(address);
+            }
+        }
+        if (chain.length) {
+            precedingChains.push(chain);
+        }
+    }
+    const relocatedPreceding = new Set<number>();
+    if (relativeType !== undefined && precedingCandidates.size) {
+        for (const { address, addend } of relativeRelocations(elf.relocations, relativeType, relocationLimit)) {
+            if (precedingCandidates.has(address) && isDataPointer(addend)) {
+                relocatedPreceding.add(address);
+            }
+        }
+    }
+    for (const chain of precedingChains) {
+        for (const { address, inline } of chain) {
+            if (!inline && !relocatedPreceding.has(address)) {
+                break;
+            }
+            slots.add(address);
+        }
     }
 
     // Some builds reach the experiment definition through a pointer table such as the GOT,
@@ -91,9 +168,7 @@ function experimentSlots(
         for (const { address, data } of segments) {
             const alignment = (width - (address % width)) % width;
             for (let offset = alignment; offset <= data.byteLength - width; offset += width) {
-                const value = elf.is64Bit ? data.getBigUint64(offset, true) : BigInt(data.getUint32(offset, true));
-                const pointer = elf.decodePointer ? elf.decodePointer(value) : Number(value);
-                if (definitions.has(pointer)) {
+                if (definitions.has(readPointer(data, offset))) {
                     slots.add(address + offset);
                 }
             }
