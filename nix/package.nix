@@ -7,6 +7,8 @@
   makeWrapper,
   makeDesktopItem,
   copyDesktopItems,
+  writeText,
+  corefonts,
   alsa-lib,
   at-spi2-atk,
   cairo,
@@ -58,6 +60,14 @@ let
       gst-libav
     ]
   );
+  fontsConf = writeText "discord-phoenix-fonts.conf" ''
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
+      <dir>${corefonts}/share/fonts</dir>
+    </fontconfig>
+  '';
 in
 stdenv.mkDerivation {
   pname = "discord-phoenix";
@@ -122,7 +132,8 @@ stdenv.mkDerivation {
     cp -r app/bin app/lib app/share $out/
     wrapProgram $out/bin/discord-phoenix \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
-      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${gstPlugins}
+      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${gstPlugins} \
+      --set-default FONTCONFIG_FILE ${fontsConf}
     runHook postInstall
   '';
 
