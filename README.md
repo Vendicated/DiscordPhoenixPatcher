@@ -57,3 +57,18 @@ Run the following command. Adjust the architecture, density, package name, and o
 ```sh
 node scripts/patchAndroid.ts --architecture arm64_v8a --density xxhdpi --language en --package com.discord.phoenix --output phoenix.apk
 ```
+
+### Nix
+
+The flake builds the patched Linux desktop app from a pinned Phoenix build and ships a home-manager module.
+
+```nix
+inputs.discord-phoenix.url = "github:sidharthify/DiscordPhoenixPatcher";
+```
+
+```nix
+imports = [ inputs.discord-phoenix.homeManagerModules.default ];
+programs.discord-phoenix.enable = true;
+```
+
+Set `programs.discord-phoenix.experiments = false` to skip the Experiments patch. Run `nix/update.sh` to pin the latest build.

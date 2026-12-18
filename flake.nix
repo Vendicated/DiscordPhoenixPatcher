@@ -10,5 +10,7 @@
     in
     {
       packages.${system}.default = pkgs.callPackage ./nix/package.nix { };
+
+      homeManagerModules.default = ./nix/hm.nix;
     };
 }
