@@ -24,7 +24,14 @@
   libnotify,
   libpulseaudio,
   libva,
+  libx11,
+  libxcb,
+  libxcomposite,
+  libxdamage,
+  libxext,
+  libxfixes,
   libxkbcommon,
+  libxrandr,
   nspr,
   nss,
   pango,
@@ -32,7 +39,6 @@
   systemd,
   vulkan-loader,
   wayland,
-  xorg,
   experiments ? true,
 }:
 
@@ -116,18 +122,18 @@ stdenv.mkDerivation {
     expat
     glib
     libgbm
+    libx11
+    libxcb
+    libxcomposite
+    libxdamage
+    libxext
+    libxfixes
     libxkbcommon
+    libxrandr
     nspr
     nss
     pango
     stdenv.cc.cc
-    xorg.libX11
-    xorg.libxcb
-    xorg.libXcomposite
-    xorg.libXdamage
-    xorg.libXext
-    xorg.libXfixes
-    xorg.libXrandr
   ] ++ runtimeLibs;
 
   buildPhase = ''
