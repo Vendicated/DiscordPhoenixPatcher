@@ -7,6 +7,7 @@
   makeWrapper,
   makeDesktopItem,
   copyDesktopItems,
+  runCommand,
   writeText,
   corefonts,
   alsa-lib,
@@ -60,6 +61,15 @@ let
       gst-libav
     ]
   );
+  openh264 = runCommand "openh264-2.7.0" { } ''
+    mkdir $out
+    bzip2 -dc ${
+      fetchurl {
+        url = "https://ciscobinary.openh264.org/libopenh264-2.7.0-linux64.8.so.bz2";
+        hash = "sha256-RK0N0sWvK6yE0m+J8utOJocIuHOTI9FdM4N/ciHOSYA=";
+      }
+    } > $out/libopenh264-2.7.0-linux64.8.so
+  '';
   fontsConf = writeText "discord-phoenix-fonts.conf" ''
     <?xml version="1.0"?>
     <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
@@ -130,12 +140,15 @@ stdenv.mkDerivation {
     runHook preInstall
     mkdir -p $out
     cp -r app/bin app/lib app/share $out/
+    patchelf --add-needed libstdc++.so.6 $out/lib/discord-phoenix/discord-openh264-helper
     wrapProgram $out/bin/discord-phoenix \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${gstPlugins} \
       --set-default FONTCONFIG_FILE ${fontsConf}
     runHook postInstall
   '';
+
+  passthru = { inherit openh264; };
 
   desktopItems = [
     (makeDesktopItem {

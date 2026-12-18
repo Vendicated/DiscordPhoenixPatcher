@@ -23,5 +23,10 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = [ cfg.package ];
+
+    xdg.configFile."discord-phoenix/openh264" = {
+      source = cfg.package.openh264;
+      recursive = true;
+    };
   };
 }
