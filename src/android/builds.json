@@ -329,5 +329,12 @@
     "versionCode": 359020,
     "releasedAt": "2026-12-16",
     "sizeMb": 243.2
+  },
+  {
+    "version": "359.21",
+    "channel": "beta",
+    "versionCode": 359121,
+    "releasedAt": "2026-12-18",
+    "sizeMb": 243.2
   }
 ]
