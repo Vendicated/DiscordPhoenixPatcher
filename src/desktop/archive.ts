@@ -13,12 +13,18 @@ const executables = {
     },
     ptb: {
         linux: ["bin/DiscordPTB", "bin/discord-phoenix"],
-        osx: ["DiscordPTB.app/Contents/MacOS/DiscordPTB", "Discord Phoenix.app/Contents/MacOS/Discord"],
+        osx: [
+            "Discord PTB.app/Contents/MacOS/Discord PTB",
+            "Discord Phoenix.app/Contents/MacOS/Discord"
+        ],
         win: ["DiscordPTB.exe"]
     },
     canary: {
         linux: ["bin/DiscordCanary", "bin/discord-phoenix"],
-        osx: ["DiscordCanary.app/Contents/MacOS/DiscordCanary", "Discord Phoenix.app/Contents/MacOS/Discord"],
+        osx: [
+            "Discord Canary.app/Contents/MacOS/Discord Canary",
+            "Discord Phoenix.app/Contents/MacOS/Discord"
+        ],
         win: ["DiscordCanary.exe"]
     },
     development: {
