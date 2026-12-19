@@ -21,7 +21,7 @@ export async function detectAndroidArchitecture(
             return hints.bitness === "64" ? "arm64_v8a" : "armeabi_v7a";
         }
         if (hints.architecture === "x86") {
-            return hints.bitness === "64" ? "x86_64" : "x86";
+            return hints.bitness === "64" ? "x86_64" : undefined;
         }
     }
 
@@ -36,6 +36,6 @@ export async function detectAndroidArchitecture(
         return "armeabi_v7a";
     }
     if (/\b(?:x86|i[3-6]86)\b/i.test(device)) {
-        return "x86";
+        return;
     }
 }

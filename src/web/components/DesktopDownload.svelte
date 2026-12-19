@@ -1,18 +1,21 @@
 <script lang="ts">
     import { onDestroy } from "svelte";
 
-    import { architectures, platforms } from "../../desktop/download.ts";
+    import { architectures, channels, desktopBuildOptions, platforms } from "../../desktop/download.ts";
     import { saveDownload } from "../browser/saveDownload.ts";
     import type { DesktopRequest, DesktopMessage } from "../workers/desktop.worker.ts";
 
     let platform = $state<DesktopRequest["platform"]>("linux");
     let arch = $state<DesktopRequest["arch"]>("x64");
+    let channel = $state<DesktopRequest["channel"]>("canary");
+    let version = $state(desktopBuildOptions("linux", "x64").find(build => build.channel === "canary")?.version ?? "");
     let experiments = $state(true);
     let status = $state("");
     let error = $state("");
     let warnings = $state<string[]>([]);
     let download = $state<{ url: string; filename: string }>();
     let worker: Worker | undefined;
+    const availableVersions = $derived(desktopBuildOptions(platform, arch).filter(build => build.channel === channel));
 
     function finish() {
         worker?.terminate();
@@ -54,7 +57,7 @@
                 error = event.message || "The desktop download worker stopped.";
                 finish();
             };
-            worker.postMessage({ platform, arch, experiments } satisfies DesktopRequest);
+            worker.postMessage({ platform, arch, channel, version, experiments } satisfies DesktopRequest);
         } catch (cause) {
             error = cause instanceof Error ? cause.message : "Could not start the desktop download.";
             finish();
@@ -67,13 +70,36 @@
             URL.revokeObjectURL(download.url);
         }
     });
+
+    function selectChannel() {
+        version = desktopBuildOptions(platform, arch).find(build => build.channel === channel)?.version ?? "";
+    }
+
+    function selectVersion() {
+        channel = availableVersions.find(build => build.version === version)?.channel ?? channel;
+    }
+
+    function selectPlatform() {
+        const options = desktopBuildOptions(platform, arch);
+        const selected = options.find(build => build.channel === channel);
+        if (!selected) {
+            version = options[0]?.version ?? "";
+            channel = options[0]?.channel ?? channel;
+        } else {
+            version = selected.version;
+        }
+    }
+
+    function executableName() {
+        return `Discord${channel === "stable" ? "" : channel === "ptb" ? "PTB" : channel === "canary" ? "Canary" : "Development"}`;
+    }
 </script>
 
 <form onsubmit={submit}>
     <div class="form-fields">
         <label>
             Operating system
-            <select bind:value={platform} disabled={!!status}>
+            <select bind:value={platform} onchange={selectPlatform} disabled={!!status}>
                 {#each Object.entries(platforms) as [value, label]}
                     <option {value}>{label}</option>
                 {/each}
@@ -81,18 +107,34 @@
         </label>
         <label>
             Architecture
-            <select bind:value={arch} disabled={!!status}>
+            <select bind:value={arch} onchange={selectPlatform} disabled={!!status}>
                 {#each Object.entries(architectures) as [value, label]}
                     <option {value}>{label}</option>
                 {/each}
             </select>
         </label>
-    </div>
+        <label>
+            Branch
+            <select bind:value={channel} onchange={selectChannel} disabled={!!status}>
+                {#each Object.entries(channels) as [value, label]}
+                    <option {value}>{label}</option>
+                {/each}
+            </select>
+        </label>
+        <label>
+            Desktop version
+            <select bind:value={version} onchange={selectVersion} disabled={!!status}>
+                {#each availableVersions as build}
+                    <option value={build.version}>{build.version}</option>
+                {/each}
+            </select>
+        </label>
 
-    <label class="experiments-option">
-        <input type="checkbox" bind:checked={experiments} disabled={!!status} />
-        Enable Discord Experiments
-    </label>
+        <label class="experiments-option">
+            <input type="checkbox" bind:checked={experiments} disabled={!!status} />
+            Enable Discord Experiments
+        </label>
+    </div>
 
     <div>
         <p>
@@ -103,11 +145,11 @@
             Run the app by opening
             <strong>
                 {#if platform === "osx"}
-                    Discord Development.app
+                    {executableName()}.app
                 {:else if platform === "win"}
-                    DiscordDevelopment.exe
+                    {executableName()}.exe
                 {:else}
-                    DiscordDevelopment
+                    {executableName()}
                 {/if}
             </strong>
         </p>
@@ -135,6 +177,16 @@
     .experiments-option {
         display: flex;
         align-items: center;
+        align-self: end;
+        min-height: 3rem;
+        gap: 0.75rem;
+    }
+
+    .experiments-option input {
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0;
+        accent-color: var(--accent);
     }
 
     small {

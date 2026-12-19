@@ -28,6 +28,9 @@ Run the following command. Once done, it will print the folder containing the bu
 node scripts/patchDesktop.ts
 ```
 
+Use `--channel stable|ptb|canary|development` to choose the Phoenix branch. The default is `canary`.
+Use `--version VERSION` to select an exact hardcoded desktop build.
+
 The desktop patcher enables Experiments in Settings by default. Uncheck the option on the website or pass `--no-experiments` in the CLI to skip it. If the Experiments patch fails, the build continues and shows a warning.
 
 | Platform | Executable inside the output directory |
@@ -57,3 +60,7 @@ Run the following command. Adjust the architecture, density, package name, and o
 ```sh
 node scripts/patchAndroid.ts --architecture arm64_v8a --density xxhdpi --language en --package com.discord.phoenix --output phoenix.apk
 ```
+
+Use `--channel alpha|beta|stable` to choose the Android release. The default is `alpha`.
+Use `--version CODE` to choose an exact version code from the website's Android version selector.
+The Android selector includes only builds with a base APK of at least 200 MiB, which are the Phoenix builds.

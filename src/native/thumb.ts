@@ -125,8 +125,31 @@ function clobbersRegister(code: DataView, offset: number, register: number) {
     return true;
 }
 
-export function* thumbReferences({ address, bytes }: MappedSection, slots: Set<number>) {
+function thumbMovwImmediate(first: number, second: number) {
+    if ((first & 0xfbf0) !== 0xf240) {
+        return;
+    }
+    return ((first & 0xf) << 12) | (((first >>> 10) & 1) << 11) | (((second >>> 12) & 7) << 8) | (second & 0xff);
+}
+
+function thumbAddRegister(first: number, second: number) {
+    if ((first & 0xff00) !== 0xeb00 || (second & 0x8000) !== 0) {
+        return;
+    }
+    return {
+        register: second & 15
+    };
+}
+
+export function* thumbReferences({ address, bytes }: MappedSection, slots: Set<number>, got?: MappedSection) {
     const code = view(bytes);
+    const gotTargets = got
+        ? new Map(
+              [...slots]
+                  .map(target => [target - got.address, target] as const)
+                  .filter(([displacement]) => displacement >= 0 && displacement < got.bytes.length)
+          )
+        : undefined;
     for (let offset = 0; offset <= code.byteLength - 2; offset += 2) {
         const loads = literalLoads(code, offset);
         if (!loads) {
@@ -284,10 +307,11 @@ export function thumbFunctionLookup(table: MappedSection, text: MappedSection) {
         return table.address + offset + displacement - text.address;
     }
 
-    return (addresses: CodeRange, patchSize: number) => {
+    return (addresses: CodeRange & { indirect?: boolean }, patchSize: number) => {
         const reference = {
             start: addresses.start - text.address,
-            end: addresses.end - text.address
+            end: addresses.end - text.address,
+            indirect: addresses.indirect
         };
         let low = 0;
         let high = count;
