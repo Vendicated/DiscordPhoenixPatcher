@@ -364,5 +364,12 @@
     "versionCode": 360210,
     "releasedAt": "2026-12-20",
     "sizeMb": 244.3
+  },
+  {
+    "version": "360.11",
+    "channel": "alpha",
+    "versionCode": 360211,
+    "releasedAt": "2026-12-20",
+    "sizeMb": 244.3
   }
 ]
