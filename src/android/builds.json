@@ -371,5 +371,12 @@
     "versionCode": 360211,
     "releasedAt": "2026-12-20",
     "sizeMb": 244.3
+  },
+  {
+    "version": "359.24",
+    "channel": "stable",
+    "versionCode": 359024,
+    "releasedAt": "2026-12-19",
+    "sizeMb": 243.2
   }
 ]
