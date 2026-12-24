@@ -2227,7 +2227,7 @@
     "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102202/full.distro",
     "sha256": "0c5bc71c3bc866599eaa1e4b9a219398fcb2546ce955a0ea4a6c7e656b99135b",
     "size": 356784515,
-    "latest": true
+    "latest": false
   },
   {
     "channel": "canary",
@@ -2237,7 +2237,7 @@
     "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102202/full.distro",
     "sha256": "f6626b322253671d1d0ca3cbd842ec5fb60e875bf3af2d8cdcb65df03ce978f2",
     "size": 326750913,
-    "latest": true
+    "latest": false
   },
   {
     "channel": "canary",
@@ -2247,7 +2247,7 @@
     "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102202/full.distro",
     "sha256": "1bff7139b40a3798ff05a54112bec6951519174130057b1368b8720724775134",
     "size": 352634224,
-    "latest": true
+    "latest": false
   },
   {
     "channel": "canary",
@@ -2257,7 +2257,7 @@
     "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102202/full.distro",
     "sha256": "f07226d5a36390122520fd0191f9cec08668e5048c10f2720a40b2e5ac1e6e28",
     "size": 230067691,
-    "latest": true
+    "latest": false
   },
   {
     "channel": "canary",
@@ -2267,6 +2267,56 @@
     "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102202/full.distro",
     "sha256": "1fc5d6273a2ca5efdc1fc43ba69ace5125246567e7c8ab64da835bb3733c2c11",
     "size": 248010822,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102203/full.distro",
+    "sha256": "223dade69d6cde0b8b6d724815ba808d44a99b64837258235f75feb18e9f6d76",
+    "size": 356887010,
+    "latest": true
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102203/full.distro",
+    "sha256": "87ac7f37d681f9fc52db3b714064de6b339ae8eac628ae23e26eaec22245955a",
+    "size": 326767909,
+    "latest": true
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102203/full.distro",
+    "sha256": "5a2ede2cddf555c4e55563bd905e90ae5e28946cddebb705d019f81309ee5b8d",
+    "size": 352638893,
+    "latest": true
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102203/full.distro",
+    "sha256": "ee9ddcb2b9eddbf8cca6ff4ba16c2d8c62b98f15d3b5d58bd6310008df1246d4",
+    "size": 230237517,
+    "latest": true
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102203/full.distro",
+    "sha256": "6ef9cb9449e274b186c64fc8dfb91b5d6d70e79dcd0b83f775f5ee72e3c3d78f",
+    "size": 248011092,
     "latest": true
   },
   {
@@ -3240,7 +3290,7 @@
     "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.102170/full.distro",
     "sha256": "deaa23ebb9bb86e46d3d02751051ce7ac01cc5a94f564ff36e528914309ffeef",
     "size": 336407189,
-    "latest": true
+    "latest": false
   },
   {
     "channel": "stable",
@@ -3280,6 +3330,16 @@
     "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/x64/2.0.102170/full.distro",
     "sha256": "c021712ca57c9ada6001a7b99371de1fa2099c6e1126ea0d4b402d4eb947108a",
     "size": 231358939,
+    "latest": true
+  },
+  {
+    "channel": "stable",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102204",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.102204/full.distro",
+    "sha256": "5c07dec9a82f8b5510b1d90e95fb71ce053b2c0067a0a7b23f3b4768f601a46b",
+    "size": 336526502,
     "latest": true
   }
 ]
