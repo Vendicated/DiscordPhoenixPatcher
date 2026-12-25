@@ -1,0 +1,3545 @@
+[
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101012",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101012/full.distro",
+    "size": 334239583,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101012",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101012/full.distro",
+    "size": 295256718,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101012",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101012/full.distro",
+    "size": 326631171,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101012",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101012/full.distro",
+    "size": 204184313,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101012",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101012/full.distro",
+    "size": 219605045,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101086",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101086/full.distro",
+    "size": 334796092,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101086",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101086/full.distro",
+    "size": 295962081,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101086",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101086/full.distro",
+    "size": 328540670,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101086",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101086/full.distro",
+    "size": 204853119,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101086",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101086/full.distro",
+    "size": 220648288,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101152",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101152/full.distro",
+    "size": 335005861,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101152",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101152/full.distro",
+    "size": 310882107,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101152",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101152/full.distro",
+    "size": 327798900,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101152",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101152/full.distro",
+    "size": 205231236,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101152",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101152/full.distro",
+    "size": 221102810,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101172",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101172/full.distro",
+    "size": 335132115,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101172",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101172/full.distro",
+    "size": 311064736,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101172",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101172/full.distro",
+    "size": 328050955,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101172",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101172/full.distro",
+    "size": 205663793,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101172",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101172/full.distro",
+    "size": 221369484,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101209",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101209/full.distro",
+    "size": 335194688,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101209",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101209/full.distro",
+    "size": 310879700,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101209",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101209/full.distro",
+    "size": 328053504,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101209",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101209/full.distro",
+    "size": 206317080,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101209",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101209/full.distro",
+    "size": 222140771,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101223",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101223/full.distro",
+    "size": 335306814,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101223",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101223/full.distro",
+    "size": 308548158,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101223",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101223/full.distro",
+    "size": 324564098,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101223",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101223/full.distro",
+    "size": 206224129,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101223",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101223/full.distro",
+    "size": 222187669,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101257",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101257/full.distro",
+    "size": 335432198,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101257",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101257/full.distro",
+    "size": 307478052,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101257",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101257/full.distro",
+    "size": 328704555,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101257",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101257/full.distro",
+    "size": 206291790,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101257",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101257/full.distro",
+    "size": 222340002,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101278",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101278/full.distro",
+    "size": 335417573,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101278",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101278/full.distro",
+    "size": 308636509,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101278",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101278/full.distro",
+    "size": 328727667,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101278",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101278/full.distro",
+    "size": 206318482,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101278",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101278/full.distro",
+    "size": 222317355,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101294",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101294/full.distro",
+    "size": 336096049,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101294",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101294/full.distro",
+    "size": 311113208,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101294",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101294/full.distro",
+    "size": 328112563,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101294",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101294/full.distro",
+    "size": 206497842,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101294",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101294/full.distro",
+    "size": 222215919,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101322",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101322/full.distro",
+    "size": 336441800,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101322",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101322/full.distro",
+    "size": 311225125,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101322",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101322/full.distro",
+    "size": 328276716,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101322",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101322/full.distro",
+    "size": 206465407,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101322",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101322/full.distro",
+    "size": 221190573,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101329",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101329/full.distro",
+    "size": 336556246,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101329",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101329/full.distro",
+    "size": 311411761,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101329",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101329/full.distro",
+    "size": 328166155,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101329",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101329/full.distro",
+    "size": 206499437,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101329",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101329/full.distro",
+    "size": 221545005,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101333",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101333/full.distro",
+    "size": 336631518,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101333",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101333/full.distro",
+    "size": 311381624,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101333",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101333/full.distro",
+    "size": 325987071,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101333",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101333/full.distro",
+    "size": 206568605,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101333",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101333/full.distro",
+    "size": 221605636,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101334",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101334/full.distro",
+    "size": 343500010,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101334",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101334/full.distro",
+    "size": 313556242,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101334",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101334/full.distro",
+    "size": 338679869,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101334",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101334/full.distro",
+    "size": 214218560,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101334",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101334/full.distro",
+    "size": 229914477,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101349",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101349/full.distro",
+    "size": 343521173,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101349",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101349/full.distro",
+    "size": 313748969,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101349",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101349/full.distro",
+    "size": 338926741,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101349",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101349/full.distro",
+    "size": 214474567,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101349",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101349/full.distro",
+    "size": 230664553,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101368",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101368/full.distro",
+    "size": 343529455,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101368",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101368/full.distro",
+    "size": 310093665,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101368",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101368/full.distro",
+    "size": 336144686,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101368",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101368/full.distro",
+    "size": 214221381,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101368",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101368/full.distro",
+    "size": 229888197,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101396",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101396/full.distro",
+    "size": 343562459,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101396",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101396/full.distro",
+    "size": 313670055,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101396",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101396/full.distro",
+    "size": 338475886,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101396",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101396/full.distro",
+    "size": 214278160,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101396",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101396/full.distro",
+    "size": 230102616,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101405",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101405/full.distro",
+    "size": 343396726,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101405",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101405/full.distro",
+    "size": 313622001,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101405",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101405/full.distro",
+    "size": 338561582,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101405",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101405/full.distro",
+    "size": 214173869,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101405",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101405/full.distro",
+    "size": 229962515,
+    "latest": false
+  },
+  {
+    "version": "2.0.101406",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101406/full.distro",
+    "size": 343555358,
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101406",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101406/full.distro",
+    "size": 313237279,
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101406",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101406/full.distro",
+    "size": 338609310,
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101406",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101406/full.distro",
+    "size": 214460628,
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101406",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101406/full.distro",
+    "size": 230272647,
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101441",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101441/full.distro",
+    "sha256": "35f2d0fe8fc74e0e86d812c306e8dbe73796c776d5a14b32c87ff6f8b6ace3e4",
+    "size": 343620264,
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101441",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101441/full.distro",
+    "sha256": "fa9447c77910d3c800ea8322f7151a2a83ca54a2244229ee32920d1cd472c0e7",
+    "size": 313661377,
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101441",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101441/full.distro",
+    "sha256": "c0701c80cec74783f623bdbb4aa269bb96a426d3ff6a520cdde3ccd6f66af573",
+    "size": 339081478,
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101441",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101441/full.distro",
+    "sha256": "9f26348ddcbe033b3732299146869b9fde67c98404291b89100aa2ca2b46e80b",
+    "size": 214767585,
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101441",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101441/full.distro",
+    "sha256": "609953ac7ea31f1bd10da3559edd51f4466542d5f3af3293efaccb716531b74f",
+    "size": 230733585,
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101555",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101555/full.distro",
+    "sha256": "0523be7ab4b6dff52259deceabefd381fffce783cb2c73e1cd500b190413a6c9",
+    "size": 345203017,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101555",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101555/full.distro",
+    "sha256": "a96dc5287ae4da71274b7bbc19e53aa851d527484139065a1a202f59536cec7b",
+    "size": 316478961,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101555",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101555/full.distro",
+    "sha256": "44570e1b20fe83b241974f32711dd9f9c4fcace49dbafa46653d3d8dc3795f4b",
+    "size": 341297956,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101555",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101555/full.distro",
+    "sha256": "50f1bba953238d94fa7e642eb4f55b048c2238135ff76dd18fb3bff6d0bad804",
+    "size": 218952087,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101555",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101555/full.distro",
+    "sha256": "01f99e7d176610423f2d58564106613fee73f7a1e55f1f48386b7b56995f624f",
+    "size": 234399853,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101575",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101575/full.distro",
+    "sha256": "4a55300cf71a135d27b62a4a126ced60bc9fc12439a938335e0baf7ed2d7c32d",
+    "size": 346381717,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101575",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101575/full.distro",
+    "sha256": "96696c15ad9dcf888eeb039fe24fb7c5b1a74e4142367edf2caf344f1f062772",
+    "size": 316785752,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101575",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101575/full.distro",
+    "sha256": "1fb504e0e8b650c5b90b78b42e37ccd21669ad21c3116ec13c0373b72bf0bd1c",
+    "size": 341715227,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101575",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101575/full.distro",
+    "sha256": "836c33c6fa9156bba8eda478fa7178824ee419557aee01113633326fbb0fab38",
+    "size": 219742660,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101575",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101575/full.distro",
+    "sha256": "10afb4c13e3312a71165eb690019026594d85f05425f0ff9a069d772c4e3ea6e",
+    "size": 235795577,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101584",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101584/full.distro",
+    "sha256": "03884d237c1165dd97aaebcc7a5e138862a5e2b0ae592ddc5a4a1d118461162f",
+    "size": 347661810,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101584",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101584/full.distro",
+    "sha256": "3186d3e195fc7d577b2ceca2c1dceb00deaed525d5efd65c2c478d94ab5cdba7",
+    "size": 318488131,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101584",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101584/full.distro",
+    "sha256": "4775289c0bb3365859629db9d28f4546d5da585c28b012d421c6e72e69c2dce7",
+    "size": 343321776,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101584",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101584/full.distro",
+    "sha256": "228ca3de47deaec77aa532070e8c799e4e91e9a80124b25e0161697e97f40008",
+    "size": 220651664,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101584",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101584/full.distro",
+    "sha256": "1a26282ce45a68eb51c98c2112e584f95e80fd0058c91502143f12aa3ad83508",
+    "size": 236619330,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101599",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101599/full.distro",
+    "sha256": "a2fff44b18f04294ebd7a755a152499906950b341e372723ab3a9e65b751f93c",
+    "size": 349004408,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101599",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101599/full.distro",
+    "sha256": "44abb3dce666e917441bfb4c72a973c371600b1caa777cdcceb2b253fadb4395",
+    "size": 319410981,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101599",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101599/full.distro",
+    "sha256": "be58a6f958e3c4d5a7b9220c15c0cd58e23a0bd77f67c52acf69bf32dfeebb80",
+    "size": 344660961,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101599",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101599/full.distro",
+    "sha256": "088a08be038d0d0459c4fb12df5e1b9bf61b51d385539d077a2939f0e1dabf12",
+    "size": 222126588,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101599",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101599/full.distro",
+    "sha256": "6e62fef8e201bee926929c7194ba0c7cd976e1dc42377f6e326e0270716d7317",
+    "size": 238087103,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101828",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101828/full.distro",
+    "sha256": "fae9f0feea4c700324d982a945ccdf2153e7eecebf9f464d3f68a51fb0a5e148",
+    "size": 351191836,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101828",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101828/full.distro",
+    "sha256": "4faf5bf4e931684cff75f666668fc2866db0680f3bd0dd1a2d05652b4c24dba4",
+    "size": 321125246,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101828",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101828/full.distro",
+    "sha256": "33ee2a2fdbb5a119de2d933597bb9daffc83bcc8d25d5fb2bcdd15c9d48f0a40",
+    "size": 346508651,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101828",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101828/full.distro",
+    "sha256": "d312d9186b909d74514de88c20808f53f38ddf2e318c896399ee9885309220ae",
+    "size": 223968991,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101828",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101828/full.distro",
+    "sha256": "b8595d1783e035835cc3f63beadb7c71d5c5077605b254264f8034aa6c9bfcbf",
+    "size": 240233775,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101905",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101905/full.distro",
+    "sha256": "dd135dae61b26f25b56642fd5e5eef4b91ce24b5573007770fba96ba05014729",
+    "size": 352819233,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101905",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101905/full.distro",
+    "sha256": "559dfd8e788e7b4c2de574b5378413bfc97f8c0a2fcfc222c22e1291cd9bf08f",
+    "size": 322218036,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101905",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101905/full.distro",
+    "sha256": "b022a2acf9d88a4a03f1e2dd189c106e6657a9d75e4a9eb928ca4f73b4f5d1d2",
+    "size": 347919396,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101905",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101905/full.distro",
+    "sha256": "24ad17976a20c92656265c43e2c3cc2c926774a96072dd15b6bf75c0cf061364",
+    "size": 224905649,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101905",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101905/full.distro",
+    "sha256": "631d4ca10034f9bb8d2e1c4d9344f9b68a8696311f48b2848703634ad3e8bcd3",
+    "size": 242073549,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101917",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101917/full.distro",
+    "sha256": "56908c366b68ddab43957ca335ec70408c43f79fb2189fb22b332515e587a153",
+    "size": 353040213,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101917",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101917/full.distro",
+    "sha256": "1e961e23acf9cd09f2424fa6509a2eda017ba998201a287739fabf00bcd0d429",
+    "size": 322483285,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101917",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101917/full.distro",
+    "sha256": "e6065f15ab424f7b146c50d51acfe9887845378d6d7ab051300b02e5b91be7bf",
+    "size": 348064977,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101917",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101917/full.distro",
+    "sha256": "4ea4d4a5e76d3595b50f1b7a140d30431d2fdc62ffec913c47c205f2d1689f87",
+    "size": 225331471,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101917",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101917/full.distro",
+    "sha256": "7c7aa6cea00f8779149f679e1723dfbd312d7542d917d6339f32d25d42e011cb",
+    "size": 242065095,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101948",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101948/full.distro",
+    "sha256": "bda39afbab61184a371ad408ffed0173cc0024ad3cb05763283203fae8f0cae9",
+    "size": 353552307,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101948",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101948/full.distro",
+    "sha256": "dffd4dcdd81cf55dbfbfbeea3fd7faf814b59c55deaaf06727e77d43e93950fd",
+    "size": 323366461,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101948",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101948/full.distro",
+    "sha256": "dbe0c0cbaccdd61f7fe1c7977561ab1ccf1eddfe4244c3ee20101a8e6b8c30db",
+    "size": 349474810,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101948",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101948/full.distro",
+    "sha256": "597dd49cee20402019f0b48ffd4816be448293ac294858f5ab7e7ab7db77aed2",
+    "size": 226035493,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101948",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101948/full.distro",
+    "sha256": "b180a07ef5042232538959e385cade596b311290c5b34012a0936146e9e95515",
+    "size": 243466427,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101959",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101959/full.distro",
+    "sha256": "56908c366b68ddab43957ca335ec70408c43f79fb2189fb22b332515e587a153",
+    "size": 353040213,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101959",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101959/full.distro",
+    "sha256": "bff6a2ea5531bb3d9507e51ba1e20080737bf3629a2e3f0abc2d47ac6429a099",
+    "size": 322478818,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101959",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101959/full.distro",
+    "sha256": "731c8f6907260815e7ba2da5dd7bbe14475c114ce3951563a5396accfc3b16ba",
+    "size": 348078502,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101959",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101959/full.distro",
+    "sha256": "a47d1f90ec7e52a1ed59965744fbf595107add8f878cbeade0edfc2d017de060",
+    "size": 225332822,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101959",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101959/full.distro",
+    "sha256": "c71040e1c8f682abbba1987448fe64ad777f4f23440da4c4299a33abb315864a",
+    "size": 242061887,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101978",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101978/full.distro",
+    "sha256": "5e903a38169eb04e6f7f31988cf18b8e3d5f8667766f2c0da7317e13e00676aa",
+    "size": 353693890,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101978",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101978/full.distro",
+    "sha256": "7154654f542d1c6b31d2bb4ffac5b05bf47eeef3866fd79a56e9d1cc57ec8b42",
+    "size": 323481168,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101978",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101978/full.distro",
+    "sha256": "bd684906e743b9e749b187700abd42b6691ec9457ad515813970098b35f45104",
+    "size": 349347804,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101978",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101978/full.distro",
+    "sha256": "131dfafdcfc09e4b06eb6755254a5b6985a6d2db9f33b9ec4b807fb110ca6fdc",
+    "size": 226233537,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101978",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101978/full.distro",
+    "sha256": "e2aa41608c4bfaa359604e5bdc923ffee46469c63dc496b0d6fee3214ce86c70",
+    "size": 243704452,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101984",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.101984/full.distro",
+    "sha256": "be80263fa8cd5138bfd7add12ad1994cda734fec4b620dc6a987e664de1d49e8",
+    "size": 353768508,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101984",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.101984/full.distro",
+    "sha256": "43de3c8741c059d66a081ce87a0ce36839bd00ff79e6a99d480604c70e4d7b44",
+    "size": 323546899,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101984",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.101984/full.distro",
+    "sha256": "6bae77812b0e2c26b5c866e1cdf166059d3056f538f74ab0208126683f06da1c",
+    "size": 349411806,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101984",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.101984/full.distro",
+    "sha256": "a6e9ac4b14f0c31075bacef7f61a62f3bbbc44aba84b85f2f3d014fe6eb61976",
+    "size": 226382100,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101984",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.101984/full.distro",
+    "sha256": "a146ff928c047874ddbf146776a927858a9e8c3eb18d447208a12c85af00b091",
+    "size": 243798478,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102000",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102000/full.distro",
+    "sha256": "79cb3f279fb6e31a121df88555d84ec460168feccac76b8ce611de4c6f219100",
+    "size": 354258377,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102000",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102000/full.distro",
+    "sha256": "0b657a0572fdd0663dcbb23c056ab73f381497d73b2ec6094ce812ee492abff2",
+    "size": 323762486,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102000",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102000/full.distro",
+    "sha256": "e37d9cf2b1aeb4adf855f6b35320277c295f345d9415d15989cb5b6d92698547",
+    "size": 349380480,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102000",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102000/full.distro",
+    "sha256": "bfa9c5b3db3a4ceb095053eabfbf25b58fba967d120b835ef19dfa47e906d231",
+    "size": 226365565,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102000",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102000/full.distro",
+    "sha256": "7d7b36cdd9852ec7661a3e3666b2062297930fe0862521f3d8533d5b98cb86dd",
+    "size": 243755394,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102020",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102020/full.distro",
+    "sha256": "a36505129f89abc330467f8b60557d1c88be6c7ddd640269020aa366e27ea538",
+    "size": 354368237,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102020",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102020/full.distro",
+    "sha256": "5042a91c08e0700beb053162f4504406eef6646d34927470f90aa414a2071946",
+    "size": 323837388,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102020",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102020/full.distro",
+    "sha256": "4cb2bc42b249cd74dcb4adc092fd469c87d492dacc229fd03cbe83b5d2a5cec1",
+    "size": 349510724,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102020",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102020/full.distro",
+    "sha256": "3a29059f23801e4af8466a69f0cf308aa84b06b208e18b1c79740af375e2e537",
+    "size": 226636162,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102020",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102020/full.distro",
+    "sha256": "86eaf173d6e0847827c704aee7fb38df7efcfe98db6eee73639d74abf2fbe220",
+    "size": 244034092,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102028",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102028/full.distro",
+    "sha256": "6ae399eae0ebd81234cc92de533897af8853448a6210ce5a091d02a25d1eece2",
+    "size": 354387528,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102028",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102028/full.distro",
+    "sha256": "a4414ae4765b52e8feafffecc70f5bec82bbd6176f743c636feecdc941ee14b9",
+    "size": 323721890,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102028",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102028/full.distro",
+    "sha256": "d999de158d4b662c56f4e9b17b0b52faee7bb2253393aebd1f1eb96bf5a40322",
+    "size": 349558054,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102028",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102028/full.distro",
+    "sha256": "1b34f3d473084572dd4f266ada26553316df7c8381d04bb85cbf85927416e1a5",
+    "size": 226596759,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102028",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102028/full.distro",
+    "sha256": "9bc56aa828ef8543cba7e01bea317b31bfcc8549b85d9e29bd97648816314966",
+    "size": 244135885,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102033",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102033/full.distro",
+    "sha256": "e9a6af227acc6506fa3f3e5f2d8ddca8384c7551f193fd323f95179b10fe795e",
+    "size": 355286714,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102033",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102033/full.distro",
+    "sha256": "7eda670e9a93d9d7b269583380f9cc84a84780bc2254d469e57e2bcac2e4a8ca",
+    "size": 324424691,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102033",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102033/full.distro",
+    "sha256": "19598ae659191653d8d1ae64e34dcc0693aa987932847e11b184affea80b9070",
+    "size": 350404845,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102033",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102033/full.distro",
+    "sha256": "00979aedf41db634c7bf9fb7ea83d66ecf7d25c4b47555aac396ef89b13ac20a",
+    "size": 227278744,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102033",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102033/full.distro",
+    "sha256": "d7a93a80bc2d8950753fca7b559ba0c6305f468b011f60daabe185d0fa9e5587",
+    "size": 244914032,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102034",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102034/full.distro",
+    "sha256": "48da6aa41a212da292e9f03b839d7e294d22de503b10fa70e5ffbcd7c81b12f7",
+    "size": 355815652,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102034",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102034/full.distro",
+    "sha256": "59485987b7cfc2e3b7cb97e57cefb9442895f8b88afe06fec218625e8ba03cec",
+    "size": 324775306,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102034",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102034/full.distro",
+    "sha256": "d0de944c2f49385fc3b637c98e7f4e4496c30efbfbc304716a477ea85b8f96d8",
+    "size": 350717759,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102034",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102034/full.distro",
+    "sha256": "c349aab005d9027df73561d35c8c3b0b9bca22c25e3fd703b87daaa418feba13",
+    "size": 227809326,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102034",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102034/full.distro",
+    "sha256": "74d1dae9ba0690734417272f3ad4a4945c8d79e9bdf55a7528399065f142db70",
+    "size": 245466889,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102036",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102036/full.distro",
+    "sha256": "88ce7babdb59da9e205a88f8a2493ed343600411a3dd7a3c0853cc3de3f9c650",
+    "size": 355834167,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102036",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102036/full.distro",
+    "sha256": "c8450a6d2d0ce464508f4063495dc82b7d29e28d1c5a0be9a95761d1a4822fba",
+    "size": 324854594,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102036",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102036/full.distro",
+    "sha256": "0e6a8ba4061833805eae88919047064e926a0d8bf43d8ae095a2ac6ab8d0657a",
+    "size": 350827258,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102036",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102036/full.distro",
+    "sha256": "74ca152e1cc8ef6abe0cff8e31db81123f1c4b8a90d028d6d937a49fbb208bc2",
+    "size": 228068138,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102036",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102036/full.distro",
+    "sha256": "334f727685b3ba423c113d1d1a93a080d87ffad036620e3a3632b129da7c899d",
+    "size": 245570731,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102037",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102037/full.distro",
+    "sha256": "e08ccae30e47806b4ab29b5b9d32f9cdd2dd858e3d4512fd1e47bcce3d3d95e1",
+    "size": 355831978,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102037",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102037/full.distro",
+    "sha256": "6c85ed1db0b5c8b7ce0f92e4691d6da81bf955514695be9e75464d0aebc7784b",
+    "size": 324850444,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102037",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102037/full.distro",
+    "sha256": "b0ac2e185dc5e88379dd8a8e69b5f8b85c2d2169886789a48ca6e8fadfb5c308",
+    "size": 350854012,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102037",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102037/full.distro",
+    "sha256": "506b08464913d86625740eaac3bb828b40104278abc964a974d556ebd929a36c",
+    "size": 228117038,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102037",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102037/full.distro",
+    "sha256": "81f664917e224192fa7bbba45d255698f5685ebb67df58bc5218ef08474f73e4",
+    "size": 245699791,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102041",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102041/full.distro",
+    "sha256": "6406dd7175397fe04318cf2fc00e5711c19b90b41cc5134c481a4ba3adff411a",
+    "size": 355944876,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102041",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102041/full.distro",
+    "sha256": "ac2abe6af758ba7913b79dbb24fe027a6bc3c5e05c16e986fd3b5a683b05ef5a",
+    "size": 324921369,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102041",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102041/full.distro",
+    "sha256": "350409f71198051e4bb0645cc1e0325883a983e4db5b7e63b79250230a98f01f",
+    "size": 350882912,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102041",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102041/full.distro",
+    "sha256": "ef0be4cfe744eb144608336b2fab588b3aa3e8d32d37850a15c9d2590c9d7503",
+    "size": 228108550,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102041",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102041/full.distro",
+    "sha256": "cfefdad5398694956866fdfba7d15bd4d25d8180a76abe8a666b0c133753e438",
+    "size": 245840771,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102045",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102045/full.distro",
+    "sha256": "df80ca147110db8b2c416e766094d3161cdcace752a9366708f05a514d1691bc",
+    "size": 355943261,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102045",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102045/full.distro",
+    "sha256": "a52df2e0b9a9825de303cefa4297ea75d68926a291c98d337fc46adec9627794",
+    "size": 324995227,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102045",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102045/full.distro",
+    "sha256": "d9f5dcfd30aa944ff5d22dfa9dcad8a4184babba037651ab10e7255ef030743f",
+    "size": 350957523,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102045",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102045/full.distro",
+    "sha256": "5963b32b7e856023caec8e613ef362a049d955ad1b7ae835a14e3a83c3b76f98",
+    "size": 228246630,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102045",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102045/full.distro",
+    "sha256": "504ae1768eead8e8fc2407babeb2f75f20dde2d4abfa998cbe7e09ad473be006",
+    "size": 245656766,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102057",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102057/full.distro",
+    "sha256": "fe76ccd71dd4a6b9bd3eaaa42060de0af63d5cddd4a87589e982e829767539aa",
+    "size": 355919528,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102057",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102057/full.distro",
+    "sha256": "acfea052d9ae66e97de2f5a42a03e6705513e04f170308a2ab153c2fbd4c5f65",
+    "size": 325049450,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102057",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102057/full.distro",
+    "sha256": "43146557094acd225071f04e653f0cb6fd982caa5020ab38390a76e569341d67",
+    "size": 350994212,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102057",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102057/full.distro",
+    "sha256": "fb04240b12b5ccbc01b806d38c035d4cc436ba12a13f3f88942c66d3b57a1f6d",
+    "size": 228185621,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102057",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102057/full.distro",
+    "sha256": "a4398a515b2a060e47253ecf0fefa266a8e862bead55568e8c5fe4ffb92f6cdf",
+    "size": 246012577,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102086",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102086/full.distro",
+    "sha256": "5e7237588a7e6bbc4f290b0d2fc10410cf893e11b4917329b48b45e601941f1e",
+    "size": 355705682,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102086",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102086/full.distro",
+    "sha256": "dd215e963faf005f8c21fb4e21afa45b0d5e41243c0d50f040469434b598ece9",
+    "size": 325211687,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102086",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102086/full.distro",
+    "sha256": "907985a05855ba4ff8021d73d2dba0af254b443e34aff1d5ae29d84cc2c98912",
+    "size": 351165511,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102086",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102086/full.distro",
+    "sha256": "09a05e460c54c69d618069c6abc54fd069786af2cf0da523617dca3cafbca78e",
+    "size": 228129223,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102086",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102086/full.distro",
+    "sha256": "de47068c60f710b735bf17d9988487a00b3cfaec2fd1a469211257c28ded5b63",
+    "size": 246098978,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102113",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102113/full.distro",
+    "sha256": "24088c9845bed8b313117d3b7a74628d2b3879aa6ef12e7776fc222812dc0542",
+    "size": 355610256,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102113",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102113/full.distro",
+    "sha256": "6fe62bd7b7824c63935106540420f7787f59af25149b516af9fe26af9f159f73",
+    "size": 325266758,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102113",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102113/full.distro",
+    "sha256": "e7372e49de4625911ba62c4074ac00584442e312807f8b75313b28de052f36bf",
+    "size": 351320975,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102113",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102113/full.distro",
+    "sha256": "6b50533b3b15839101a78f5bdca87ab054556069dc4544b28acf97dff4c78a95",
+    "size": 228397296,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102113",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102113/full.distro",
+    "sha256": "584fd04a90fcbf3a27197d6410b850415a415c9d4121bce9dd59ba2d2c3d6431",
+    "size": 246410625,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102128",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102128/full.distro",
+    "sha256": "6c83083e0abfdbad09a1ac649b5eb292c74270f0a66c0c95d411ce02aaccbee0",
+    "size": 355665356,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102128",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102128/full.distro",
+    "sha256": "c323d5c0b4bec855b1048992f9782b940f3a57baccaa47b9d1325c63fc9e2604",
+    "size": 325422090,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102128",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102128/full.distro",
+    "sha256": "988aed9098875cf3bc3fc03d84ad0742eda13fd3cb994a6eb4df749cdf1fb339",
+    "size": 351463045,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102128",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102128/full.distro",
+    "sha256": "c9f4efd936d3ac74e02ec4c717da7e41cad1c3db9fc8b6d421f953a026c0aff2",
+    "size": 228647655,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102128",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102128/full.distro",
+    "sha256": "98bb64ae73c4a80ca91231f7d49cb04b99a6d1a52ff6f3bd290fc118da033968",
+    "size": 246748839,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102149",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102149/full.distro",
+    "sha256": "0edf79ca44809ec61032c61b1135362da123d20215f1f132a8977e9edff03366",
+    "size": 355714387,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102155",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102155/full.distro",
+    "sha256": "bf813f475a160420fadaa3fdc405028feaf954fe1e26df73ba9e74db9ab42028",
+    "size": 355775764,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102155",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102155/full.distro",
+    "sha256": "ccf846dd3251f66d3d2a648efdd26cfb3a03fd4b9f1f6b2875c8dd8195a484e0",
+    "size": 325582969,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102155",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102155/full.distro",
+    "sha256": "0d37db597427d600954a75abe070ce3599904b06a17f852a0284ef58bee69eb6",
+    "size": 351657605,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102155",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102155/full.distro",
+    "sha256": "f9d06a8359cd89f9c2f29b08fe3062d833f51c40135ffa241c4af4fb58348d57",
+    "size": 228694932,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102155",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102155/full.distro",
+    "sha256": "f7137e3558e45084da744b0fbd1b2ff15b8835105782edb4a4b12accf916b173",
+    "size": 246549809,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102168",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102168/full.distro",
+    "sha256": "f962d5a3d7e0c400f5ce49fa91bef55c9ab0db145b471d43c8e95f01f559191a",
+    "size": 355941370,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102168",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102168/full.distro",
+    "sha256": "edc5544eef5d2f3dede91711c5cf6cbd0c130702afa3389edb70e8b839a6f681",
+    "size": 325665801,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102168",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102168/full.distro",
+    "sha256": "6ffac85491aed524206a4af586bcdf62c68d57c76bd9b4523c047b132a8cd6bb",
+    "size": 351677333,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102168",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102168/full.distro",
+    "sha256": "9334d5840571df6832fa3a97e70d63d40e1b6195b6b29045e99ee86b8f33ab7a",
+    "size": 228879448,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102168",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102168/full.distro",
+    "sha256": "0028bfaa7123e78036423d80493917150e39de8d587c23de1947d76fdfc1d760",
+    "size": 246719311,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102200",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102200/full.distro",
+    "sha256": "3121641b72779f36b7bcf1a4b38e31c7b58fcbef06749b8c81faeb0afa3134de",
+    "size": 356571229,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102200",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102200/full.distro",
+    "sha256": "22ff3e1ac5c9ff4457fc8ae2a60968341757d494cea220aa4e807adba4f9ca16",
+    "size": 326522776,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102200",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102200/full.distro",
+    "sha256": "316126a16337c83109d9272d0aef909b8cb0a1c6bb916728e60ea83bdc5bd957",
+    "size": 352527006,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102200",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102200/full.distro",
+    "sha256": "11c58bb6accd6b452bea9a6d63db163ee53a80aa1e168cdb0fcc3760002c4759",
+    "size": 229862702,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102200",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102200/full.distro",
+    "sha256": "1f725f78d273eceafd4bada9930154e66a6dc6be3a6ee246a989d190b08f0cff",
+    "size": 247703782,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102202",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102202/full.distro",
+    "sha256": "0c5bc71c3bc866599eaa1e4b9a219398fcb2546ce955a0ea4a6c7e656b99135b",
+    "size": 356784515,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102202",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102202/full.distro",
+    "sha256": "f6626b322253671d1d0ca3cbd842ec5fb60e875bf3af2d8cdcb65df03ce978f2",
+    "size": 326750913,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102202",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102202/full.distro",
+    "sha256": "1bff7139b40a3798ff05a54112bec6951519174130057b1368b8720724775134",
+    "size": 352634224,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102202",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102202/full.distro",
+    "sha256": "f07226d5a36390122520fd0191f9cec08668e5048c10f2720a40b2e5ac1e6e28",
+    "size": 230067691,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102202",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102202/full.distro",
+    "sha256": "1fc5d6273a2ca5efdc1fc43ba69ace5125246567e7c8ab64da835bb3733c2c11",
+    "size": 248010822,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102203/full.distro",
+    "sha256": "223dade69d6cde0b8b6d724815ba808d44a99b64837258235f75feb18e9f6d76",
+    "size": 356887010,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102203/full.distro",
+    "sha256": "87ac7f37d681f9fc52db3b714064de6b339ae8eac628ae23e26eaec22245955a",
+    "size": 326767909,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102203/full.distro",
+    "sha256": "5a2ede2cddf555c4e55563bd905e90ae5e28946cddebb705d019f81309ee5b8d",
+    "size": 352638893,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102203/full.distro",
+    "sha256": "ee9ddcb2b9eddbf8cca6ff4ba16c2d8c62b98f15d3b5d58bd6310008df1246d4",
+    "size": 230237517,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102203",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102203/full.distro",
+    "sha256": "6ef9cb9449e274b186c64fc8dfb91b5d6d70e79dcd0b83f775f5ee72e3c3d78f",
+    "size": 248011092,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102209",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102209/full.distro",
+    "sha256": "50fa36dcf72128d0deb88d4ad2a082be0b13189815f91ed8349449696f7efdc7",
+    "size": 357359404,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102209",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102209/full.distro",
+    "sha256": "a4f709e940d5ce8caff4a450af231b0c3dffe469ef5f31f0f792d8859b87b1f7",
+    "size": 326850730,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102209",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102209/full.distro",
+    "sha256": "5d65d5e1f513b0d4c63e7bb2a50cee0679efb78fcbeadfe96d516144a8106ae5",
+    "size": 352848824,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102209",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102209/full.distro",
+    "sha256": "9834d8ca82ba1d4de6aef71f4d1856f30124d302f8f272dfb6a87543cb73be4e",
+    "size": 230325229,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102209",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102209/full.distro",
+    "sha256": "088b4d71a498f6f7701af1d3836bd308e7e6d2cb946a69246d02e0d57b1a85a2",
+    "size": 248049817,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102216",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102216/full.distro",
+    "sha256": "9b4d43ab39333af58d958960a81d8883d6308ca40c749842546c28f6a35b52d9",
+    "size": 357749300,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102216",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102216/full.distro",
+    "sha256": "a2182dec2c2e2fcd96c85eea425e1ede0a4a56ac5f15d73d6d8c3c5471e53d18",
+    "size": 327047569,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102216",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102216/full.distro",
+    "sha256": "493bd1d5aacae7e8ac4ff654578c5433a763249b53ed82ab82508060148031d4",
+    "size": 353060798,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102216",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102216/full.distro",
+    "sha256": "a379fd66e9846f7aa07c1e9b54fbd9e31995aa3a7db3ecf12826999dc0b44fd0",
+    "size": 230559847,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102216",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102216/full.distro",
+    "sha256": "67aa8d786127e06386a276c34c12970dda8b27396bd52f5e31ec504cf9f76c59",
+    "size": 248259979,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102219",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102219/full.distro",
+    "sha256": "08da3c6a2ac5d1ed7f8fab4ddc9336fa3d66d2a0bbdf6019f47610cd51ee093d",
+    "size": 358813678,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102219",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102219/full.distro",
+    "sha256": "7291b3cd73b6ce153f029534a1a0d5979beac2d317cbbb7657ae1f259cacc9be",
+    "size": 328413944,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102219",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102219/full.distro",
+    "sha256": "8e4c2a3e920fa39cdb868f44d100ba3916611cf29ff238e43b8376255a6530c3",
+    "size": 354476725,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102219",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102219/full.distro",
+    "sha256": "ea75dbc580bdfe5fbe9f2c99638fae8458c72fa7dd06793c1f590704cba56438",
+    "size": 232035543,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102219",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102219/full.distro",
+    "sha256": "ea36a265daf2feae4eceb2b1a233f4a7fb1f81135545f71e22b30ea999ccda48",
+    "size": 249860451,
+    "latest": false
+  },
+  {
+    "channel": "canary",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102220",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.102220/full.distro",
+    "sha256": "d9ceb51856786b37f9eb2e9efcf3fa9810a492ce9367241e3c8f14f93c6bb56e",
+    "size": 359730205,
+    "latest": true
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102220",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.102220/full.distro",
+    "sha256": "2e7e71567f5de7a297dbd704dbb2d9eb82b5b11cfef167d247fd898cb1e1b3a0",
+    "size": 328765819,
+    "latest": true
+  },
+  {
+    "channel": "canary",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102220",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.102220/full.distro",
+    "sha256": "66801f66e77a3e967a875d7776e25389cd57867b661f9a110e72ead64959de0e",
+    "size": 354946551,
+    "latest": true
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102220",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.102220/full.distro",
+    "sha256": "52c1674b858034eec91aa56c9d6a041dca8d13c94b47ac2d45867b2e4bff12f4",
+    "size": 232430199,
+    "latest": true
+  },
+  {
+    "channel": "canary",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102220",
+    "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.102220/full.distro",
+    "sha256": "e3c05522de42e4e56f498c39ae23fd15a7ef40cd6f7e3a5950f6ad40ff23c807",
+    "size": 250497044,
+    "latest": true
+  },
+  {
+    "channel": "development",
+    "platform": "linux",
+    "arch": "arm64",
+    "version": "2.0.1",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/2.0.1/full.distro",
+    "size": 333262964,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.1",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.1/full.distro",
+    "size": 349559900,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.1",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.1/full.distro",
+    "size": 305177561,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.1",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.1/full.distro",
+    "size": 334514986,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.1",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.1/full.distro",
+    "size": 214619611,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.1",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.1/full.distro",
+    "size": 230508740,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101024",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.101024/full.distro",
+    "size": 229174622,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101051",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101051/full.distro",
+    "size": 347603251,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101051",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101051/full.distro",
+    "size": 312423866,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101051",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.101051/full.distro",
+    "size": 339164100,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101051",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.101051/full.distro",
+    "size": 217072293,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101051",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.101051/full.distro",
+    "size": 229625961,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101056",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101056/full.distro",
+    "size": 347678311,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101056",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101056/full.distro",
+    "size": 312641933,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101056",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.101056/full.distro",
+    "size": 340098701,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101056",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.101056/full.distro",
+    "size": 217049180,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101056",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.101056/full.distro",
+    "size": 229815749,
+    "latest": false
+  },
+  {
+    "version": "2.0.101081",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101081/full.distro",
+    "sha256": "2be3fbdba3d3b467ded806071306d561c8cf4fe18463ac056d255991deb04cb6",
+    "size": 347678311,
+    "channel": "development",
+    "platform": "linux",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101081",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101081/full.distro",
+    "sha256": "21555e6dec2bcceb5e2b5efdb976d0f92d1a1e75192a4be76527dc17ea7bf831",
+    "size": 312644166,
+    "channel": "development",
+    "platform": "osx",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101081",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.101081/full.distro",
+    "sha256": "76a21ed2a0236176da42be02dccd61e0bcfc0c75261760bc54dc810f9f9f7129",
+    "size": 340097692,
+    "channel": "development",
+    "platform": "osx",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101081",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.101081/full.distro",
+    "sha256": "5a8898bed468e8816bf7d46d406581ed6ea6f44a1e183833cccd35f83ce3aade",
+    "size": 217048495,
+    "channel": "development",
+    "platform": "win",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101081",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.101081/full.distro",
+    "sha256": "d342f6cfee78d3d3738ad62a7fab8ab1e132c4b15d00adb9f7ed52ae179b0614",
+    "size": 229819654,
+    "channel": "development",
+    "platform": "win",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101497",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101497/full.distro",
+    "sha256": "121dc68dd1ce3b1106cf640c0fa1a60000a1eda8c76a69e55b255a59454deec4",
+    "size": 357026360,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101497",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101497/full.distro",
+    "sha256": "addda42c939ef0264ad267a50edc72b5c7d8d12498235ce586051df477fc4b53",
+    "size": 332921965,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101497",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.101497/full.distro",
+    "sha256": "8e58cb20f3e3e535d95c2a65274b510cc41e00e0fe044ed3ade36fee1e783773",
+    "size": 348450684,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101497",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.101497/full.distro",
+    "sha256": "97bab96de66b2f5e0c1653e295836878b7e2d18d9b3b3e2334b082758861d3ac",
+    "size": 228272194,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101497",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.101497/full.distro",
+    "sha256": "97dd748fc64a730525a66c69980e1bc2e660943b9736891f3b19c3b410555933",
+    "size": 240737107,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101686",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101686/full.distro",
+    "sha256": "253df6c909d67dcc0086a0ddc2b946dd1f8fbd455010093b89b55af6723a4e2c",
+    "size": 363359139,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101686",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101686/full.distro",
+    "sha256": "23ef4f3912905b54fa8f7e7695d5f6524c942e22a6b7875997f586fd6b5a947c",
+    "size": 338618195,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101686",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.101686/full.distro",
+    "sha256": "10e53b8403e68788f49f0dd1b7fe467c1fb06d7306d2831f6f16dd3d1921f670",
+    "size": 357470070,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101686",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.101686/full.distro",
+    "sha256": "0dc2989397cefb24e7972e27cab60e2b7668763d37a97d88447eb3c3672bc08f",
+    "size": 236112487,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101686",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.101686/full.distro",
+    "sha256": "489af6998134bd66843c811bfa63ef3cec93396a765c53aec35014b51bb1e51d",
+    "size": 249020372,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101991",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101991/full.distro",
+    "sha256": "9f61eb27b665b2cdb22d77c286f62041c1a603a37b678565e51e9d8d95f1e141",
+    "size": 368057781,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101991",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.101991/full.distro",
+    "sha256": "4abe369982a2b29f14d7c49e0ea9c6ec8d41247dd356fe65e67c2886b2733b7f",
+    "size": 342682625,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101991",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.101991/full.distro",
+    "sha256": "a366db8358ed1bfdc7560f8d44fedbc58816a8cf28b10cea5d4e527de53a0b5e",
+    "size": 361652127,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101991",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.101991/full.distro",
+    "sha256": "b2fef0855ccbd861006ce0c286ceef20a5cccd141e8f79bcc50d54f623d59979",
+    "size": 239898661,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101991",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.101991/full.distro",
+    "sha256": "a388f59f51c39c6c0117e6c0a6a57256ce2baca4bef11e4fee5ecaddafb3a625",
+    "size": 253827891,
+    "latest": false
+  },
+  {
+    "channel": "development",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102043",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.102043/full.distro",
+    "sha256": "7d77c3b393f61941f92a42d99645b19c43b705d450776570ec7ce0a825de6364",
+    "size": 367373108,
+    "latest": true
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102043",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.102043/full.distro",
+    "sha256": "7972bbe2487aa0dd95628c0283d8d2d259f3191e99681fb352540e6ddd48e198",
+    "size": 342274301,
+    "latest": true
+  },
+  {
+    "channel": "development",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102043",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.102043/full.distro",
+    "sha256": "09035e1c1856a7fb2d42fae23151fc9d19eeaa4f8a5e41138d252c8fb0fda844",
+    "size": 361829603,
+    "latest": true
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102043",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.102043/full.distro",
+    "sha256": "5dc4428c5bc77bce9772c3e3c85e31499251aabc4766536bbd6c4036bba3db94",
+    "size": 239821936,
+    "latest": true
+  },
+  {
+    "channel": "development",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102043",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.102043/full.distro",
+    "sha256": "98f80e47fc1040c76f6a5e834be4fc5958a8e38b16de2c5df339f4d258f474b3",
+    "size": 253840336,
+    "latest": true
+  },
+  {
+    "version": "2.0.2",
+    "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/2.0.2/full.distro",
+    "sha256": "86d0af33f9defaaae2e30450b5edc7518e26c1c74f3fedf28d051ff59846c403",
+    "size": 333238272,
+    "channel": "development",
+    "platform": "linux",
+    "arch": "arm64",
+    "latest": true
+  },
+  {
+    "version": "2.0.101230",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/linux/x64/2.0.101230/full.distro",
+    "size": 319418258,
+    "channel": "ptb",
+    "platform": "linux",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101230",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/arm64/2.0.101230/full.distro",
+    "size": 294356373,
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101230",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/x64/2.0.101230/full.distro",
+    "size": 309780370,
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101230",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/arm64/2.0.101230/full.distro",
+    "size": 198106120,
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101230",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/x64/2.0.101230/full.distro",
+    "size": 211075734,
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101304",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/linux/x64/2.0.101304/full.distro",
+    "sha256": "d5c91c410cacaba609aa23c389f2d199abd23a44f6076cc70f0f79810cf01184",
+    "size": 319985251,
+    "channel": "ptb",
+    "platform": "linux",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101304",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/arm64/2.0.101304/full.distro",
+    "sha256": "c9ab5110807d9e64fe24344cf0479b3a73edbf984305c79ea9d3eab72c466605",
+    "size": 296774934,
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101304",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/x64/2.0.101304/full.distro",
+    "sha256": "7b624bdc823601b688b3c3a230eb22a40d8955d8d657029e120af68d382bcf71",
+    "size": 313145298,
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101304",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/arm64/2.0.101304/full.distro",
+    "sha256": "f55a7f51dd046fd0381b41418bf18ee9bb3361344aad57c3d667b5639cb71f7f",
+    "size": 198408553,
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101304",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/x64/2.0.101304/full.distro",
+    "sha256": "6179f7245990a632441cfffd10acd40d3e1a4ded4586e75698b01f4d5c8dc47c",
+    "size": 211235815,
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101505",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/linux/x64/2.0.101505/full.distro",
+    "sha256": "00a881115473faf4dd542eb3b60fc1a2d51c2f28e4e4bc7975fe15ef20bc0a8e",
+    "size": 327182784,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101505",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/arm64/2.0.101505/full.distro",
+    "sha256": "f9ab9a0454eca60d0ca6a9366445d2169190602f1e93bc045a6ac525e7f6dbe5",
+    "size": 299540114,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101505",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/x64/2.0.101505/full.distro",
+    "sha256": "4d844f070755e0d8f750b3ccedd188dca9005aa4554230fdd453f84a3d60f86a",
+    "size": 320885847,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101505",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/arm64/2.0.101505/full.distro",
+    "sha256": "e2a3ddbe9a3438a701ce3313d62f4d88e845d0029e7b448fc61c75885d2d08d8",
+    "size": 206561124,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101505",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/x64/2.0.101505/full.distro",
+    "sha256": "61d5049590c37224d4d7ba8aa4d9445dbf41a2e3a78243b98f70d12c336c97e6",
+    "size": 219640765,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101918",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/linux/x64/2.0.101918/full.distro",
+    "sha256": "90eef35b4fa28a15f838bc02875c5694b06b860f2309cc33f5245adcc3c70018",
+    "size": 335873574,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101918",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/arm64/2.0.101918/full.distro",
+    "sha256": "908cb94d29de75ce3c24c16fa49c7fcd1af3cd36ff1128546b3ea23f4cf387a1",
+    "size": 306880393,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101918",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/x64/2.0.101918/full.distro",
+    "sha256": "f460235f9b3961d4c50ee536e1bc93225ab7ca4d566a3a03c6a08fd8b26c5dea",
+    "size": 331800609,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101918",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/arm64/2.0.101918/full.distro",
+    "sha256": "0f191c99ea2103eec196324504a04c211ce72f426e31a2b4588f37f0d9247a5b",
+    "size": 215784845,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101918",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/x64/2.0.101918/full.distro",
+    "sha256": "8be7b39e5d5c580ba21b46b51ea3e706f128aeb8e562607e9f9288bbf6427464",
+    "size": 229576310,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101966",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/linux/x64/2.0.101966/full.distro",
+    "sha256": "cc55727a5e7cf3274d5e37e4b359918190f8cbf4efbb11abcb26658c663c201a",
+    "size": 336417179,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101966",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/arm64/2.0.101966/full.distro",
+    "sha256": "6cbbfd4724b2d448c4bedf8024054ece3043f2fc5fc8041d7fcf2c11f9a558c5",
+    "size": 307777139,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101966",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/x64/2.0.101966/full.distro",
+    "sha256": "a2bfe14bcd5d6f20b8e28ddc9666161600497df3126e6fe4d58886ad6a1fbd13",
+    "size": 333054944,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101966",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/arm64/2.0.101966/full.distro",
+    "sha256": "5e254f0ee7f37c6995aa449862a5125adb023a4b9c77b62a6273ca7981650c8e",
+    "size": 216877275,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101966",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/x64/2.0.101966/full.distro",
+    "sha256": "3567ee08e922e8e427b7f60b13c3c0c295800817af42bab866779a5285c7523c",
+    "size": 231072941,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102075",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/linux/x64/2.0.102075/full.distro",
+    "sha256": "c1cc1d1cb8acffae26164623f48bef4231e33e2fd0b234c6ce953e76aac95a37",
+    "size": 336420252,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102075",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/arm64/2.0.102075/full.distro",
+    "sha256": "2eb83a88207d3444e0b89ab51b1b5b57e3a4b89d69119d8f4402a4e7213212f8",
+    "size": 307765014,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102075",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/x64/2.0.102075/full.distro",
+    "sha256": "7cb58175d388bba9a9bf38ab466a524cd26f37268bbb8e672e70c4b211e48f7a",
+    "size": 333090441,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102075",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/arm64/2.0.102075/full.distro",
+    "sha256": "e51a6606543a39a359d2de4cf2a9dd2e1d3bbc9e4ee4205b644ac17f7efa598d",
+    "size": 216886951,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102075",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/x64/2.0.102075/full.distro",
+    "sha256": "db46d40fe6dbab4f8475aff06ca28165f5af5ccf290b2b4e8297c64cf3f62c4f",
+    "size": 231100180,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102154",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/linux/x64/2.0.102154/full.distro",
+    "sha256": "eb91263506656cf8921517999dbfd427a6590515d2f212e779d01b1f9e4779af",
+    "size": 336404576,
+    "latest": false
+  },
+  {
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102154",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/arm64/2.0.102154/full.distro",
+    "sha256": "bc75ff7405b8399ecdcea07b602ef6122ddb0cf6c26b34116b2a69f63314dd00",
+    "size": 307807698,
+    "latest": true
+  },
+  {
+    "channel": "ptb",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102154",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/osx/x64/2.0.102154/full.distro",
+    "sha256": "aed8a21ce9655431479d6533955a9aad687a3249b6e245037c8b9a0f71962ed6",
+    "size": 333048864,
+    "latest": true
+  },
+  {
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102154",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/arm64/2.0.102154/full.distro",
+    "sha256": "350e71b56bddc86845e951c3bba1d2a78df7f0841f7f6ac12e5b5766dcd7688d",
+    "size": 216871310,
+    "latest": true
+  },
+  {
+    "channel": "ptb",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102154",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/win/x64/2.0.102154/full.distro",
+    "sha256": "25bb217aad6f1746f4b2823bf1c7c49b1641caa2ac0dfde8554db0f760bdabb9",
+    "size": 231088915,
+    "latest": true
+  },
+  {
+    "channel": "ptb",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102199",
+    "url": "https://ptb.dl2.discordapp.net/distro/phoenix/ptb/linux/x64/2.0.102199/full.distro",
+    "sha256": "b28dfe095f2a66880903fbfdfdbdaa0a79eb1499ca88163ddacc79977df280d2",
+    "size": 336524430,
+    "latest": true
+  },
+  {
+    "version": "2.0.101318",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101318/full.distro",
+    "size": 319987307,
+    "channel": "stable",
+    "platform": "linux",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101318",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101318/full.distro",
+    "size": 296367477,
+    "channel": "stable",
+    "platform": "osx",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101318",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/x64/2.0.101318/full.distro",
+    "size": 312904402,
+    "channel": "stable",
+    "platform": "osx",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101318",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/arm64/2.0.101318/full.distro",
+    "size": 198276147,
+    "channel": "stable",
+    "platform": "win",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101318",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/x64/2.0.101318/full.distro",
+    "size": 211241382,
+    "channel": "stable",
+    "platform": "win",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101321",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
+    "sha256": "50cbc79631bd1f426f01b775333c0c2d579aa4e565c227d8bbb5fe38c6128577",
+    "size": 319987307,
+    "channel": "stable",
+    "platform": "linux",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101321",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101321/full.distro",
+    "sha256": "ba983368bb65394683e5b7fcad5e15800ddbc1ef2a480c165199131518e33e93",
+    "size": 296373761,
+    "channel": "stable",
+    "platform": "osx",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101321",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/x64/2.0.101321/full.distro",
+    "sha256": "4b7bda5c9f86b165516be215a93a03f2da20d7cc6fad0c907c920e824c541662",
+    "size": 312898472,
+    "channel": "stable",
+    "platform": "osx",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101321",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/arm64/2.0.101321/full.distro",
+    "sha256": "c0c43d764b73d7c712880f93f75d68e48e5350f225f55506bb3050778bf6741b",
+    "size": 198285210,
+    "channel": "stable",
+    "platform": "win",
+    "arch": "arm64",
+    "latest": false
+  },
+  {
+    "version": "2.0.101321",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/x64/2.0.101321/full.distro",
+    "sha256": "4d138bbaa391a1bc0a0e2a149e95e6aa533d0e02fc0fccbf897afd1119cb7c1f",
+    "size": 211232359,
+    "channel": "stable",
+    "platform": "win",
+    "arch": "x64",
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101652",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101652/full.distro",
+    "sha256": "517779a5488151314e0a28b02376509be896c05ecbfe235fd062693bf91a64dd",
+    "size": 327182545,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101652",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101652/full.distro",
+    "sha256": "d92a1b7876cbd16f6d8b67c143783d39511862d5490fb4c549039a0d363b8c97",
+    "size": 299143814,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101652",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/x64/2.0.101652/full.distro",
+    "sha256": "79ad85fcc579b68a5c0345f4f8d6028380632f56a20d424d044518c353a3b616",
+    "size": 320691548,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101652",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/arm64/2.0.101652/full.distro",
+    "sha256": "29538e782363626af61aa04d41b2cbfa341f64a6ec6f3e5bf25a9728143fd1d3",
+    "size": 206566561,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101652",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/x64/2.0.101652/full.distro",
+    "sha256": "37705f6d8f3443f8824a8a745a30a50ba896f7043ea3eb25be118a285b93f328",
+    "size": 219673938,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.101989",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101989/full.distro",
+    "sha256": "8db3777b002af772e2d6240ce61cb8360a52ab2f3bd8ba2e8caeed51e3862a6e",
+    "size": 336413424,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.101989",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.101989/full.distro",
+    "sha256": "1cf1387c7230442bb59565cc117f92edd3484f825f422bd0a57648fb0ee0205a",
+    "size": 307369687,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.101989",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/x64/2.0.101989/full.distro",
+    "sha256": "7f22d136a5e65ec9f1852b04aceb8c3fe6d7969901b2149b973eaa6c9c04e1f8",
+    "size": 333103406,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.101989",
+    "url": "https://dl.discordapp.net/distro/phoenix/stable/win/arm64/2.0.101989/full.distro",
+    "sha256": "788ca28a140e1a2b79c743b6d0bf0562ac948af5232cabecc4b4b7cf1d3b8550",
+    "size": 216764965,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.101989",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/x64/2.0.101989/full.distro",
+    "sha256": "4872f0c8317f39320c6374387dd04417b77ea5ba38b9755d575bc2268393d9cb",
+    "size": 231400509,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102170",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.102170/full.distro",
+    "sha256": "deaa23ebb9bb86e46d3d02751051ce7ac01cc5a94f564ff36e528914309ffeef",
+    "size": 336407189,
+    "latest": false
+  },
+  {
+    "channel": "stable",
+    "platform": "osx",
+    "arch": "arm64",
+    "version": "2.0.102170",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/arm64/2.0.102170/full.distro",
+    "sha256": "7899e28d4deeb34a2382c777e67c19bba81bc34ec0172c85ddcd1ccc6b6391de",
+    "size": 307403850,
+    "latest": true
+  },
+  {
+    "channel": "stable",
+    "platform": "osx",
+    "arch": "x64",
+    "version": "2.0.102170",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/osx/x64/2.0.102170/full.distro",
+    "sha256": "234f767644a9ce518269632150fdf7acabbeed16bff194089d10cebfd806caba",
+    "size": 333098671,
+    "latest": true
+  },
+  {
+    "channel": "stable",
+    "platform": "win",
+    "arch": "arm64",
+    "version": "2.0.102170",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/win/arm64/2.0.102170/full.distro",
+    "sha256": "dc67219a20c071a59a20439107197ed0b969f783ae9e5ae3ec30411488c186ee",
+    "size": 216775845,
+    "latest": true
+  },
+  {
+    "channel": "stable",
+    "platform": "win",
+    "arch": "x64",
+    "version": "2.0.102170",
+    "url": "https://dl.discordapp.net/distro/phoenix/stable/win/x64/2.0.102170/full.distro",
+    "sha256": "c021712ca57c9ada6001a7b99371de1fa2099c6e1126ea0d4b402d4eb947108a",
+    "size": 231358939,
+    "latest": true
+  },
+  {
+    "channel": "stable",
+    "platform": "linux",
+    "arch": "x64",
+    "version": "2.0.102204",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.102204/full.distro",
+    "sha256": "5c07dec9a82f8b5510b1d90e95fb71ce053b2c0067a0a7b23f3b4768f601a46b",
+    "size": 336526502,
+    "latest": true
+  }
+]
