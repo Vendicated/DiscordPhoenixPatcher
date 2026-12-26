@@ -4,6 +4,7 @@ import type { Progress } from "../shared/progress.ts";
 import { compressFile, type Entry, pack, storeFile } from "../shared/zip.ts";
 import type { architectures, platforms } from "./download.ts";
 import { patchExperimentSettings } from "./experiments/settings.ts";
+import { linuxDesktopFiles } from "./linux.ts";
 import { patchBuildExpiry } from "./expiry.ts";
 
 const executables = {
@@ -19,6 +20,7 @@ const hostAbi = {
 
 export interface DesktopPatchOptions {
     experiments?: boolean;
+    linuxIcon?: Bytes;
     onProgress?: (progress: Progress) => void;
     onWarning?: (message: string) => void;
 }
@@ -100,7 +102,7 @@ export async function* desktopFiles(
     tar: Blob | ReadableStream<Bytes>,
     platform: keyof typeof platforms,
     arch: keyof typeof architectures,
-    { experiments = true, onProgress, onWarning }: DesktopPatchOptions = {}
+    { experiments = true, linuxIcon, onProgress, onWarning }: DesktopPatchOptions = {}
 ) {
     const executablePaths = executables[platform];
     const names = new Set<string>();
@@ -193,6 +195,16 @@ export async function* desktopFiles(
         let trailing = await reader.read();
         while (!trailing.done) {
             trailing = await reader.read();
+        }
+        if (platform === "linux") {
+            if (!linuxIcon) {
+                throw new Error("Missing Linux desktop icon.");
+            }
+            for (const entry of linuxDesktopFiles(total, linuxIcon)) {
+                if (!names.has(entry.name)) {
+                    yield entry;
+                }
+            }
         }
     } finally {
         await reader.cancel().catch(() => undefined);
