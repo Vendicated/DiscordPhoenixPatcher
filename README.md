@@ -38,6 +38,16 @@ It also enables Experiments in Settings by default. Uncheck the option on the we
 | macOS    | `Discord Development.app`              |
 | Windows  | `DiscordDevelopment.exe`               |
 
+#### macOS code signing
+
+Patching changes the app and invalidates Discord's signature. If the app crashes with a code signing error, quit it and run this command on the Mac, replacing the path with the location of your patched app:
+
+```sh
+codesign --force --sign - "/path/to/Discord Development.app"
+```
+
+This applies an ad-hoc signature to the app without signing its bundled helpers again. It also removes Discord's original entitlements, so some features may behave differently. The same command can be used for an app downloaded from the website after extracting the ZIP.
+
 To patch an already downloaded `full.distro` instead of downloading it again (works offline):
 
 ```sh
