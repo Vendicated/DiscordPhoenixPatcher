@@ -61,3 +61,22 @@ Run the following command. Adjust the architecture, density, package name, and o
 ```sh
 node scripts/patchAndroid.ts --architecture arm64_v8a --density xxhdpi --language en --package com.discord.phoenix --output phoenix.apk
 ```
+
+## Troubleshooting
+
+### QR login loops (code 20042)
+
+If signing in by scanning the QR code never completes — the captcha is solved, then the login fails and a fresh QR code appears — the logs show a failing `/users/@me/remote-auth/login` request with `code 20042` (invalid remote authentication ticket). This is a server-side rejection of the QR flow, so the patch cannot change it.
+
+Log in with your email and password instead of the QR code. That uses a different endpoint and is not affected.
+
+### macOS: "damaged and can't be opened" or crashes on launch
+
+Patching invalidates Discord's code signature, so macOS refuses to run the app or kills it a few seconds after launch. Re-sign the app and clear the quarantine flag:
+
+```sh
+codesign --force --deep --sign - "Discord Development.app"
+xattr -dr com.apple.quarantine "Discord Development.app"
+```
+
+Then open it once with right-click → Open in Finder, or allow it under System Settings → Privacy & Security.
