@@ -1,5 +1,5 @@
 import { patchPhoenixHost } from "../native/host.ts";
-import { type Bytes, text } from "../shared/binary.ts";
+import { type Bytes, text, utf8 } from "../shared/binary.ts";
 import type { Progress } from "../shared/progress.ts";
 import { compressFile, type Entry, pack, storeFile } from "../shared/zip.ts";
 import type { architectures, platforms } from "./download.ts";
@@ -11,6 +11,11 @@ const executables = {
     osx: ["Discord Development.app/Contents/MacOS/Discord Development", "Discord Phoenix.app/Contents/MacOS/Discord"],
     win: ["DiscordDevelopment.exe", "Discord.exe"]
 };
+
+// macOS development builds look for the media engine helper under a different name than the one they ship with.
+const mediaEngineHelper = "Discord Development Helper (Media Engine)";
+const expectedMediaEngineHelper = "Discord Phoenix (Media Engine)";
+const helpersPath = "Discord Development.app/Contents/Helpers/";
 
 const hostAbi = {
     x64: "x86_64",
@@ -104,6 +109,7 @@ export async function* desktopFiles(
 ) {
     const executablePaths = executables[platform];
     const names = new Set<string>();
+    const helperFiles: { name: string; bytes: Bytes; permissions: number }[] = [];
     const total = tar instanceof Blob ? tar.size : 0;
     const reader = (tar instanceof Blob ? tar.stream() : tar).getReader();
     const input = readTar(reader);
@@ -148,6 +154,7 @@ export async function* desktopFiles(
             }
             names.add(name);
 
+            const permissions = octalField(header.subarray(100, 108)) & 0o777;
             let file: ReadableStream<Bytes>;
             if (executablePaths.includes(name)) {
                 onProgress?.({ status: `Patching ${name}`, completed: start, total });
@@ -179,15 +186,31 @@ export async function* desktopFiles(
                         }
                     }
                 });
+            } else if (platform === "osx" && name.startsWith(`${helpersPath}${mediaEngineHelper}.app/`)) {
+                const bytes = await input.readBytes(size);
+                helperFiles.push({ name, bytes, permissions });
+                file = new Blob([bytes]).stream();
             } else {
                 file = input.stream(size);
             }
-            const permissions = octalField(header.subarray(100, 108)) & 0o777;
             yield { name, file, permissions, start };
             await input.skip(padding);
         }
         if (!executablePaths.some(path => names.has(path))) {
             throw new Error(`The archive is missing ${executablePaths.join(" or ")}.`);
+        }
+        if (![...names].some(name => name.startsWith(`${helpersPath}${expectedMediaEngineHelper}.app/`))) {
+            for (const { name, bytes, permissions } of helperFiles) {
+                const contents = name.endsWith("/Contents/Info.plist")
+                    ? utf8.encode(text.decode(bytes).replaceAll(mediaEngineHelper, expectedMediaEngineHelper))
+                    : bytes;
+                yield {
+                    name: name.replaceAll(mediaEngineHelper, expectedMediaEngineHelper),
+                    file: new Blob([contents]).stream(),
+                    permissions,
+                    start: offset
+                };
+            }
         }
         // Consume any trailing tar padding so a failed download still rejects the build.
         let trailing = await reader.read();
