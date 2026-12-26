@@ -23,6 +23,48 @@ function instructions(code: MappedSection) {
     return (offset: number) => data.getUint32(offset, true);
 }
 
+// Some builds follow the title switch with a range check instead of a visibility table.
+export function patchArm64VisibilityRange(code: MappedSection, titleBase: number, panels: number[]) {
+    const [experiments, overrides, developer] = panels;
+    if (overrides !== experiments + 1 || developer !== overrides + 1) {
+        return false;
+    }
+
+    const read = instructions(code);
+    const start = Math.max(0, titleBase - code.address);
+    const end = Math.min(start + 4096, code.bytes.length - 124);
+    const matches = [];
+    for (let offset = start; offset <= end; offset += 4) {
+        // SUB w8, w9, #first; CMP w8, #count; B.HS default; LSR x8, x1, #56
+        const sub = read(offset);
+        const first = immediate(sub);
+        if (
+            is(sub, 0xffc003ff, 0x51000128) &&
+            (first === experiments || first === overrides) &&
+            read(offset + 4) === (0x7100011f | ((developer + 1 - first) << 10)) &&
+            read(offset + 8) === 0x54000142 &&
+            read(offset + 12) === 0xd378fc28 &&
+            // The default case skips two other panels and returns true.
+            read(offset + 48) === (0x7100013f | ((experiments - 2) << 10)) &&
+            read(offset + 52) === 0x540000a0 &&
+            read(offset + 56) === (0x7100013f | ((developer + 1) << 10)) &&
+            read(offset + 60) === 0x540001e1 &&
+            read(offset + 120) === 0x52800028
+        ) {
+            matches.push(offset);
+        }
+    }
+    if (matches.length !== 1) {
+        return false;
+    }
+
+    // Exclude only Experiments from the restricted range.
+    const data = view(code.bytes);
+    data.setUint32(matches[0], 0x51000128 | (overrides << 10), true);
+    data.setUint32(matches[0] + 4, 0x7100011f | (2 << 10), true);
+    return true;
+}
+
 export function readArm64JumpTable(code: MappedSection, offset: number) {
     const read = instructions(code);
     if (offset > code.bytes.length - 32 || !is(read(offset), 0x9f000000, 0x90000000)) {

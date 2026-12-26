@@ -2,7 +2,7 @@ import { unwindFunctionLookup } from "../../native/elf.ts";
 import { type MappedSection, readNativeImage } from "../../native/image.ts";
 import { arm64References, x64References } from "../../native/references.ts";
 import { type Bytes, byteSequenceOffsets, utf8, view } from "../../shared/binary.ts";
-import { readArm64JumpTable, readArm64VisibilityDispatch } from "./arm64.ts";
+import { patchArm64VisibilityRange, readArm64JumpTable, readArm64VisibilityDispatch } from "./arm64.ts";
 import { readX64JumpTable, readX64VisibilityDispatch } from "./x64.ts";
 
 const titles = ["DESKTOP_EXPERIMENTS", "Build Overrides", "Developer Options"];
@@ -206,6 +206,9 @@ export function patchExperimentSettings(bytes: Bytes) {
         }
     }
 
+    if (!candidates.length && arm64 && patchArm64VisibilityRange(code, table.branchBase, panels)) {
+        return;
+    }
     if (candidates.length !== 1) {
         throw new Error("Could not uniquely identify the Phoenix Experiments settings visibility entry.");
     }

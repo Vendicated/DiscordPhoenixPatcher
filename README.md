@@ -2,7 +2,7 @@
 
 A tool to get a working Discord Phoenix build for both desktop and Android platforms.
 
-It downloads Phoenix from Discord's server, then applies a patch to remove the account access gate. The Phoenix build is otherwise identical to the official Discord release, apart from a small compatibility provider that restores Android rich presence (Discord's RPC service still reads a cache the Phoenix client no longer fills on fresh installs).
+It downloads Phoenix from Discord's server, then applies a patch to remove the account access gate.
 
 ## Website
 
@@ -28,7 +28,9 @@ Run the following command. Once done, it will print the folder containing the bu
 node scripts/patchDesktop.ts
 ```
 
-The desktop patcher enables Experiments in Settings by default. Uncheck the option on the website or pass `--no-experiments` in the CLI to skip it. If the Experiments patch fails, the build continues and shows a warning.
+The desktop patcher disables Phoenix's local build expiry timer. If your build has expired, run the patcher again and launch the new copy.
+
+It also enables Experiments in Settings by default. Uncheck the option on the website or pass `--no-experiments` in the CLI to skip it. If either patch fails, the build continues and shows a warning.
 
 | Platform | Executable inside the output directory |
 | -------- | -------------------------------------- |
@@ -51,6 +53,8 @@ node scripts/patchExperimentSettings.ts ./DiscordPhoenix.AppImage ./output
 ```
 
 ### Building for Android
+
+Discord 361.4 and 361.5 route Rich Presence requests to Phoenix’s built-in RPC service. The patcher no longer copies your session token into the legacy cache. If an older build [signed you out on restart](https://github.com/Vendicated/DiscordPhoenixPatcher/issues/72), update and sign in again.
 
 Run the following command. Adjust the architecture, density, package name, and output file as needed.
 

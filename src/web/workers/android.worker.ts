@@ -1,4 +1,3 @@
-import rpcDexUrl from "../../../rpc-cache/classes.dex?url";
 import { buildApk } from "../../android/build.ts";
 import { latestAlpha, selectedSplits } from "../../android/splits.ts";
 import type { Progress } from "../../shared/progress.ts";
@@ -127,10 +126,7 @@ self.onmessage = async ({ data }: MessageEvent<BuildRequest>) => {
         const splits = selectedSplits(architecture, density, language);
         notify({ downloads: splits.map(split => ({ split, loaded: 0, done: false })) });
         const files = await Promise.all(splits.map(split => downloadApk(version, split)));
-        const rpcDex = fetch(rpcDexUrl)
-            .then(response => response.arrayBuffer())
-            .then(bytes => new Uint8Array(bytes));
-        const apk = await buildApk(files, packageName, key, await rpcDex, notify);
+        const apk = await buildApk(files, packageName, key, notify);
         notify({ apk, filename: `${packageName}-${version}-${architecture}.apk` });
     } catch (error) {
         console.error(error);

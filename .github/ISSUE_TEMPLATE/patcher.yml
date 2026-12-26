@@ -1,0 +1,30 @@
+name: Patcher issue
+description: Report a problem with the Phoenix patcher. Do not report Discord bugs here.
+body:
+    - type: markdown
+      attributes:
+          value: |
+              ## Do not report Discord bugs here
+
+              We maintain the patcher. Discord develops Phoenix. We can't fix bugs in Discord's UI,
+              voice chat, screen sharing, or other features. We'll close those reports.
+
+              If the patcher fails or you think a patch caused a bug, tell us what happened below.
+    - type: checkboxes
+      attributes:
+          label: Before submitting
+          options:
+              - label: This issue is about the patcher or a bug caused by a patch.
+                required: true
+    - type: input
+      attributes:
+          label: Platform
+          description: Include your OS, CPU architecture, and whether you used the website or CLI.
+      validations:
+          required: true
+    - type: textarea
+      attributes:
+          label: What went wrong?
+          description: Include the steps to reproduce it and any error messages.
+      validations:
+          required: true
