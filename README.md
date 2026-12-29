@@ -44,6 +44,16 @@ To patch an already downloaded `full.distro` instead of downloading it again (wo
 node scripts/patchDesktop.ts --input full.distro --sha256 sha256-... --output discord-phoenix
 ```
 
+### Installing on Linux
+
+The built app has no launcher or icon. This script copies it to `~/.local/share/discord-phoenix` and adds an app grid entry with a recolored icon, so it also groups correctly in the dock:
+
+```sh
+scripts/installLinux.sh path/to/discord-phoenix-<version>-linux-x64
+```
+
+Without an argument it uses the newest `discord-phoenix-*-linux-*` folder in the current directory or `~/Downloads`. Run it again with a newer build to update, or with `--uninstall` to remove it. `--hue DEG` changes the icon color and `--icon FILE.png` picks the icon to recolor; without either it uses an installed Discord icon, or a generic one. Recoloring needs Python 3 with Pillow.
+
 ### Enabling Experiments
 
 You can also just enable experiments without patching the gate. This is useful if you already have Phoenix access and just want to enable Experiments.
