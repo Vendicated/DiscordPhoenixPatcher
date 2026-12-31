@@ -1,10 +1,11 @@
+import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createWriteStream, openAsBlob } from "node:fs";
 import { chmod, mkdir, mkdtemp, rename, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
-import { parseArgs } from "node:util";
+import { parseArgs, promisify } from "node:util";
 import { createBrotliDecompress } from "node:zlib";
 
 import { desktopFiles, type DesktopPatchOptions, desktopZip } from "../src/desktop/archive.ts";
@@ -21,6 +22,7 @@ import { checkOutput } from "./lib/output.ts";
 import { createProgressDisplay, trackBytes } from "./lib/progress.ts";
 
 const progress = createProgressDisplay();
+const execFileAsync = promisify(execFile);
 
 async function extractDesktop(
     tar: Blob,
@@ -222,6 +224,7 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
                 console.warn(message);
             }
         };
+        let signed = false;
         if (zip) {
             progress.message("Patching and compressing the app…");
             const archive = await desktopZip(tar, platform, arch, options);
@@ -231,11 +234,25 @@ Saves the patched app to a directory. Use --output FILE.zip to write a ZIP.
         } else {
             progress.message("Patching and extracting the app…");
             await writeDesktopDirectory(tar, platform, arch, destination, values.force, options);
+            if (platform === "osx" && process.platform === "darwin") {
+                progress.message("Signing the app ad-hoc…");
+                await execFileAsync("codesign", [
+                    "--force",
+                    "--deep",
+                    "--sign",
+                    "-",
+                    "--timestamp=none",
+                    join(destination, "Discord Development.app")
+                ]);
+                signed = true;
+            }
         }
         progress.update({ status: "Desktop patch complete", completed: 1, total: 1 });
         progress.finish();
-        if (platform === "osx") {
-            console.warn("Patching invalidates Discord's code signature. macOS may refuse to run the modified app.");
+        if (platform === "osx" && !signed) {
+            console.warn(
+                "Patching invalidates Discord's code signature. On macOS, run the included Sign and Launch.command, or codesign the app ad-hoc."
+            );
         }
         console.log(output);
     } finally {

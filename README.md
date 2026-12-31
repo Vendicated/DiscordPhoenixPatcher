@@ -24,6 +24,8 @@ pnpm dev
 
 Run the following command. Once done, it will print the folder containing the built app. Move this to a place you can remember, but keep all files together! Open the app by running the appropriate executable for your platform.
 
+On macOS, the CLI signs the patched app ad-hoc automatically. If you download a ZIP from the website instead, double-click `Sign and Launch.command` in the extracted folder once to sign and open it.
+
 ```sh
 node scripts/patchDesktop.ts
 ```
