@@ -99,23 +99,28 @@
             Once you downloaded the zip, extract it to a place you can easily access. Make sure to keep all files
             together!
         </p>
-        <p>
-            Run the app by opening
-            <strong>
-                {#if platform === "osx"}
-                    Discord Development.app
-                {:else if platform === "win"}
-                    DiscordDevelopment.exe
-                {:else}
-                    DiscordDevelopment
-                {/if}
-            </strong>
-        </p>
+        {#if platform === "osx"}
+            <p>
+                On macOS, double-click <strong>Sign and Launch.command</strong> in the extracted folder the first time. It
+                signs the patched app locally and opens it.
+            </p>
+        {:else}
+            <p>
+                Run the app by opening
+                <strong>
+                    {#if platform === "win"}
+                        DiscordDevelopment.exe
+                    {:else}
+                        DiscordDevelopment
+                    {/if}
+                </strong>
+            </p>
+        {/if}
     </div>
 
     <button type="submit" disabled={!!status}>Build patched desktop ZIP</button>
     {#if platform === "osx"}
-        <small>Patching invalidates Discord's code signature. macOS may refuse to run the modified app.</small>
+        <small>Patching invalidates Discord's code signature. Sign and Launch.command re-signs the app ad-hoc.</small>
     {/if}
     {#if status}
         <small role="status">{status}</small>

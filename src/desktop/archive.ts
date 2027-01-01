@@ -1,16 +1,53 @@
 import { patchPhoenixHost } from "../native/host.ts";
-import { type Bytes, text } from "../shared/binary.ts";
+import { type Bytes, text, utf8 } from "../shared/binary.ts";
 import type { Progress } from "../shared/progress.ts";
 import { compressFile, type Entry, pack, storeFile } from "../shared/zip.ts";
 import type { architectures, platforms } from "./download.ts";
 import { patchExperimentSettings } from "./experiments/settings.ts";
 import { patchBuildExpiry } from "./expiry.ts";
+import { patchKrispHostCheck } from "./krisp.ts";
 
 const executables = {
     linux: ["bin/DiscordDevelopment", "bin/discord-phoenix"],
     osx: ["Discord Development.app/Contents/MacOS/Discord Development", "Discord Phoenix.app/Contents/MacOS/Discord"],
     win: ["DiscordDevelopment.exe", "Discord.exe"]
 };
+
+const mediaCore = "Discord Development.app/Contents/Frameworks/libdiscord_media_core.dylib";
+const mediaHelper = "Discord Development.app/Contents/Helpers/Discord Development Helper (Media Engine).app";
+const phoenixMediaHelper = "Discord Development.app/Contents/Helpers/Discord Phoenix (Media Engine).app";
+const mediaHelperName = "Discord Development Helper (Media Engine)";
+const phoenixMediaHelperName = "Discord Phoenix (Media Engine)";
+
+function streamBytes(bytes: Bytes) {
+    let position = 0;
+    return new ReadableStream<Bytes>({
+        pull(controller) {
+            const chunk = bytes.subarray(position, position + 64 * 1024);
+            controller.enqueue(chunk);
+            position += chunk.length;
+            if (position === bytes.length) {
+                controller.close();
+            }
+        }
+    });
+}
+
+const signAndLaunch = `#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+codesign --force --deep --sign - --timestamp=none "Discord Development.app"
+xattr -dr com.apple.quarantine "Discord Development.app" 2>/dev/null || true
+open "Discord Development.app"
+`;
+
+function mapMediaHelperPath(name: string) {
+    if (!name.startsWith(mediaHelper + "/")) {
+        return name;
+    }
+    const suffix = name.slice(mediaHelper.length).replaceAll(mediaHelperName, phoenixMediaHelperName);
+    return phoenixMediaHelper + suffix;
+}
 
 const hostAbi = {
     x64: "x86_64",
@@ -168,22 +205,26 @@ export async function* desktopFiles(
                         onWarning?.(`Could not enable Experiments in ${name}. ${reason}`);
                     }
                 }
-                let position = 0;
-                file = new ReadableStream({
-                    pull(controller) {
-                        const chunk = bytes.subarray(position, position + 64 * 1024);
-                        controller.enqueue(chunk);
-                        position += chunk.length;
-                        if (position === bytes.length) {
-                            controller.close();
-                        }
-                    }
-                });
+                file = streamBytes(bytes);
+            } else if (platform === "osx" && name === mediaCore) {
+                onProgress?.({ status: `Patching ${name}`, completed: start, total });
+                const bytes = await input.readBytes(size);
+                try {
+                    patchKrispHostCheck(bytes);
+                } catch (error) {
+                    const reason = error instanceof Error ? error.message : String(error);
+                    onWarning?.(`Could not enable Krisp in ${name}. ${reason}`);
+                }
+                file = streamBytes(bytes);
+            } else if (platform === "osx" && name === mediaHelper + "/Contents/Info.plist") {
+                const bytes = await input.readBytes(size);
+                const patched = text.decode(bytes).replaceAll(mediaHelperName, phoenixMediaHelperName);
+                file = streamBytes(utf8.encode(patched));
             } else {
                 file = input.stream(size);
             }
             const permissions = octalField(header.subarray(100, 108)) & 0o777;
-            yield { name, file, permissions, start };
+            yield { name: platform === "osx" ? mapMediaHelperPath(name) : name, file, permissions, start };
             await input.skip(padding);
         }
         if (!executablePaths.some(path => names.has(path))) {
@@ -222,6 +263,9 @@ export async function desktopZip(
                 onProgress?.({ status, completed: start + bytesRead, total });
             })
         );
+    }
+    if (platform === "osx") {
+        entries.push(await storeFile("Sign and Launch.command", streamBytes(utf8.encode(signAndLaunch)), 0o100755));
     }
     onProgress?.({ status: "Finalizing the ZIP…", completed: total, total });
     const { files, directory, end } = pack(entries);
